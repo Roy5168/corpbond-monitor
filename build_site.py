@@ -106,7 +106,7 @@ WRAP_HTML = """<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 {csp}
-<title>台灣公司債市場觀測｜管理者版</title>
+<title>公司債儀表板｜管理者版</title>
 <style>
 :root{{color-scheme:light dark;--bg:#f4f6f9;--card:#fff;--ink:#14202e;--muted:#5d6b7a;--line:#d7dde5;--acc:#2f6fd1;--bad:#c0392b}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#0d131b;--card:#151d28;--ink:#e6edf5;--muted:#93a1b1;--line:#2a3646;--acc:#6aa3ff;--bad:#ff7b6b}}}}
@@ -128,7 +128,7 @@ body.busy .box{{visibility:hidden}}
 </head>
 <body>
 <form class="box" id="f" autocomplete="on">
-  <h1>台灣公司債市場觀測</h1>
+  <h1>公司債儀表板</h1>
   <p class="sub">管理者版（含匯入、匯出、批次估價與資料檢核）</p>
   <input type="text" name="username" value="admin" autocomplete="username" hidden>
   <label for="pw">密碼</label>
@@ -148,7 +148,7 @@ PLACEHOLDER = """<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>台灣公司債市場觀測｜管理者版</title></head>
+<title>公司債儀表板｜管理者版</title></head>
 <body style="font:15px/1.7 -apple-system,'PingFang TC',sans-serif;padding:24px">
 <p>管理者版尚未設定密碼（GitHub repo secret <code>ADMIN_PASSWORD</code>），暫不開放。</p>
 <p><a href="../">前往公開版</a></p></body></html>

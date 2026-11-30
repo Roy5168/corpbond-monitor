@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>台灣公司債市場觀測工具 V1.9.2</title>
+<title>公司債儀表板 V1.9.3</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -882,8 +882,8 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
   <div class="brand">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18"/><path d="M6 16c3.5-.8 5.5-6 8.5-7.6S19 7 21 7" stroke-width="2.2"/><circle cx="14.5" cy="8.4" r="1.9" fill="currentColor" stroke="none"/></svg></div>
   <div class="masthead">
-    <div class="kicker">Taiwan Corporate Bonds · Outright Transactions</div>
-    <h1>公司債市場觀測 <span class="verbadge" id="verBadge"></span> <span class="thin">／ 成交、天期、信評與公平價格</span></h1>
+    <div class="kicker">Taiwan Corporate Bond Dashboard</div>
+    <h1>公司債儀表板 <span class="verbadge" id="verBadge"></span> <span class="thin">／ 成交、天期、信評與公平價格</span></h1>
     <div class="metaline" id="metaLine"></div>
   </div>
   </div>
@@ -920,7 +920,7 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 
 <section id="tab-week" class="hidden" role="tabpanel" aria-labelledby="tabbtn-week">
   <div class="printhead printonly">
-    <div><div class="ph-kicker">Taiwan Corporate &amp; Financial Bonds · Weekly Report</div>
+    <div><div class="ph-kicker">Taiwan Corporate Bond Dashboard · Weekly Report</div>
       <div class="ph-title" id="wPrintTitle"></div></div>
     <div class="ph-meta" id="wPrintMeta"></div>
   </div>
@@ -1092,11 +1092,12 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 </div>
 <!--ADMIN{--><div id="drop">放開以匯入資料檔（.xlsx / .csv / .json）</div><!--}ADMIN--><div id="tip"></div>
 
-<script>/* 公司債市場觀測工具：所有資料與運算均在瀏覽器本機完成。 */
+<script>/* 公司債儀表板：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.9.2',APP_DATE='2026-11-30';
+const APP_VERSION='V1.9.3',APP_DATE='2026-11-30';
 const CHANGELOG=[
+  {v:'V1.9.3',d:'2026-11-30',t:['工具更名為「公司債儀表板」（英文 Taiwan Corporate Bond Dashboard；原名公司債市場觀測）：網頁標題、報頭標題與英文小標、週報列印頁英文小標、管理者版密碼頁一併更新。網址、功能與週報報告名稱不變']},
   {v:'V1.9.2',d:'2026-11-30',t:['發行公司名稱統一：同一發行人代號的各種寫法（櫃買簡稱、底稿全名、公平價格檔全名）統一為全名，排行與搜尋不再把同一家拆成兩家（例：華新／華新麗華股份有限公司）',
     '發行公司各天期成交總覽：補列的「只有參考報價」券，等級欄改放觀測站信評（原為櫃買曲線級別）',
     '理論價格計算：「與櫃買中心公平價格比較」一律以原券票面利率、付息次數與到期日計算；上方參數改過時加註並提供「重新帶入此券參數」按鈕',
