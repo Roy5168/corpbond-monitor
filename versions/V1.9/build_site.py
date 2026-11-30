@@ -49,8 +49,8 @@ function b64(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.leng
 function ub64(buf){ var u=new Uint8Array(buf), s=''; for(var i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
 var P=JSON.parse(ct), SALT=b64(P.salt), IV=b64(P.iv), DATA=b64(P.data);
 // 以名稱取 Storage：瀏覽器封鎖網站資料時，連讀 window.sessionStorage 屬性都會丟例外
-function store(n,v){ try{ var k=window[n]; if(v==null) k.removeItem(KEY_ITEM); else k.setItem(KEY_ITEM,v); }catch(e){} }
-function load(n){ try{ return window[n].getItem(KEY_ITEM); }catch(e){ return null; } }
+function store(n,v){ try{ var k=window[n]; if(v==null) k.removeItem(KEY_ITEM); else { k.setItem(KEY_ITEM,v); if(n==='sessionStorage') k.setItem('corpbond.admin.at',String(Date.now())); } }catch(e){} }
+function load(n,item){ try{ return window[n].getItem(item||KEY_ITEM); }catch(e){ return null; } }
 function open(raw){
   return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
     .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM', iv:IV}, key, DATA); })
@@ -69,16 +69,20 @@ if(!window.crypto || !crypto.subtle){
   msg.textContent='這個瀏覽器不支援網頁加密功能（需以 https 開啟），無法解鎖。'; btn.disabled=true; return;
 }
 // 先試記住的金鑰（本分頁或勾過「記住」的裝置）
+// 「忘記這台裝置」會記下撤銷時間：比撤銷早解鎖的分頁金鑰一律作廢（sessionStorage 是各分頁各自一份，無法從別的分頁刪除）
+var revoked=+(load('localStorage','corpbond.admin.revoked')||0), at=+(load('sessionStorage','corpbond.admin.at')||0);
+if(revoked && at<revoked) store('sessionStorage',null);
 var saved=load('sessionStorage')||load('localStorage');
 if(saved){
-  document.body.classList.add('busy');
+  document.body.classList.add('busy'); btn.disabled=true;   // 自動解鎖進行中不接受表單送出，避免兩次換頁
   Promise.resolve().then(function(){ return open(b64(saved)); }).then(show, function(){   // b64 在 Promise 內：損毀的金鑰也走失敗路徑
     store('sessionStorage',null); store('localStorage',null);     // 密碼已更換或金鑰損毀，作廢
-    document.body.classList.remove('busy'); pw.focus();
+    document.body.classList.remove('busy'); btn.disabled=false; pw.focus();
   });
 } else pw.focus();
 form.addEventListener('submit', function(e){
   e.preventDefault();
+  if(btn.disabled) return;
   if(!pw.value){ pw.focus(); return; }
   btn.disabled=true; msg.className=''; msg.textContent='驗證中…';
   var raw;

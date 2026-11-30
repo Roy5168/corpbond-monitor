@@ -72,7 +72,7 @@ trigger_github() {
     done
     waited=0
     # 找不到 run 不直接算失敗：GitHub 佇列忙時 run 可能晚出現；等一段時間後照樣 pull，最後以有沒有抓齊今天資料判斷
-    [[ -z "${id}" ]] && { echo "已觸發 GitHub 更新，但 3 分鐘內找不到新的 run，再等 4 分鐘後直接取回"; sleep 240; return 0; }
+    [[ -z "${id}" ]] && { echo "已觸發 GitHub 更新，但 3 分鐘內找不到新的 run，再等 4 分鐘後直接取回"; GH_WARN="觸發後找不到 GitHub 的 run"; sleep 240; return 0; }
     echo "已觸發 GitHub 更新（run ${id}），等待完成…"
     while (( waited < 1200 )); do
         sleep 20; waited=$((waited + 20))
@@ -102,7 +102,7 @@ PY
 
 attempt=0; FINAL_RC=0
 while :; do
-    attempt=$((attempt + 1)); GH_FAIL=""
+    attempt=$((attempt + 1)); GH_FAIL=""; GH_WARN=""
     if wait_for_network; then
         trigger_github
         cd "${APP}" && /usr/bin/git pull --ff-only --quiet origin main
@@ -124,6 +124,8 @@ while :; do
     fi
     if (( attempt > ${#RETRY_WAITS[@]} )); then
         echo "今天沒有新資料（休市、尚未發布，或當天無成交）"
+        # 找不到 run 只在最後仍沒有今天資料時才通知（休市日 GitHub 正常時不會走到這裡）
+        GH_FAIL="${GH_FAIL:-${GH_WARN}}"
         [[ -n "${GH_FAIL}" ]] && { alert "更新失敗（${GH_FAIL}），請查看 GitHub Actions"; FINAL_RC=2; }
         break
     fi

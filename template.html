@@ -2033,6 +2033,7 @@ function download(name,text,mime){
   var blob=new Blob([text],{type:(mime||'text/csv')+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
 }
 function exportCSV(kind){
+  if(!ADMIN)return;   // 一般版不提供匯出（介面已移除，這裡再擋直接呼叫）
   var tag=stamp();
   if(kind==='daily'){
     var rows=dailyRows().map(function(r){var b=BONDS[r.bi];return[DATES[S.date],b.code,b.name,b.issuer,b.type,b.currency,b.rating,b.coupon==null?'':b.coupon,b.ratingBasis,tenorOf(r.rem).k,r.rem,r.dur,r.yield,r.ylo,r.yhi,r.face,r.amount,r.price,r.market,r.govSpread];});
@@ -2173,6 +2174,7 @@ function rememberData(){
 const REMEMBER_NOTE={skip:'（資料量超過瀏覽器儲存上限，這次不會被記住；重新整理會回到 HTML 內建資料）',
   fail:'（瀏覽器儲存空間不足，這次不會被記住；重新整理會回到 HTML 內建資料）',ok:'',off:''};
 async function importFairFile(file,msgId){
+  if(!ADMIN)return;
   var msg=document.getElementById(msgId);msg.innerHTML='讀取中…';
   try{
     if(file.size>150e6)throw new Error('檔案超過 150 MB 上限');
@@ -2350,6 +2352,7 @@ function normalizePayload(p,source){
   return p;
 }
 async function importFile(file){
+  if(!ADMIN)return;
   var msg=gid('impMsg');msg.innerHTML='讀取中…';
   try{
     if(file.size>150e6)throw new Error('檔案超過 150 MB 上限');var p;
@@ -2565,6 +2568,7 @@ function batchPrice(list,dateISO){
 }
 function batchLine(r){return String(r.bank||0).padStart(4,'0')+r.code.slice(0,6).padEnd(6,' ')+String(Math.round(r.price*1000)).padStart(8,'0')+' '.repeat(12);}
 async function importBatchFile(file){
+  if(!ADMIN)return;
   var msg=gid('batchMsg');
   try{
     var buf=await file.arrayBuffer(),txt;
@@ -2596,6 +2600,7 @@ function renderBatch(){
   ],esgOnly?rows.filter(function(r){return ESG[r.code];}):rows,S.sortBatch||(S.sortBatch={k:'code',dir:1}),null);
 }
 function exportBatch(kind){
+  if(!ADMIN)return;
   var esgOnly=gid('batchEsgOnly').checked,rows=esgOnly?BATCH.rows.filter(function(r){return ESG[r.code];}):BATCH.rows,tag=BATCH.qdate.replace(/-/g,'')+(esgOnly?'_ESG':'');if(!rows.length)return;
   if(kind==='txt'){
     var lines=rows.filter(function(r){return r.price!=null;}).map(batchLine);
@@ -2984,7 +2989,8 @@ function init(){
   var iff=gid('ioFairFile');gid('ioFairBtn').onclick=function(){iff.click();};iff.onchange=function(e){if(e.target.files[0])importFairFile(e.target.files[0],'ioFairMsg');iff.value='';};
   /* 網頁管理者版勾過「在這台裝置記住」時，清掉存下的解密金鑰（包裝頁 build_site.py 的 corpbond.admin.key） */
   if(location.protocol==='file:'){var af=gid('adminForget').parentElement;if(af)af.style.display='none';}   // 本機檔與網站不同源，這顆鈕只對網頁管理者版有效
-  gid('adminForget').onclick=function(){['localStorage','sessionStorage'].forEach(function(n){try{window[n].removeItem('corpbond.admin.key');}catch(e){}});gid('adminForgetMsg').textContent='已清除；下次開啟管理者版需重新輸入密碼。';};
+  gid('adminForget').onclick=function(){['localStorage','sessionStorage'].forEach(function(n){try{window[n].removeItem('corpbond.admin.key');}catch(e){}});try{localStorage.setItem('corpbond.admin.revoked',String(Date.now()));}catch(e){}   /* 其他已解鎖分頁的 sessionStorage 金鑰也作廢（包裝頁比對解鎖時間） */
+    gid('adminForgetMsg').textContent='已清除；下次開啟管理者版需重新輸入密碼。';};
   gid('resetBtn').onclick=function(){LS.del();loadData(JSON.parse(JSON.stringify(BUILTIN)));gid('impMsg').innerHTML='<span class="ok">已還原為 HTML 內建資料。</span>';};
   if(ADMIN){var drop=gid('drop');addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('on');});addEventListener('dragleave',function(e){if(e.relatedTarget===null)drop.classList.remove('on');});addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');var f=e.dataTransfer.files[0];if(f){setTab('io');if(/bndcrvpx/i.test(f.name))importFairFile(f,'ioFairMsg');else if(/\.txt$/i.test(f.name))importBatchFile(f);else importFile(f);}});}   // 一般版不接受拖放匯入
   addEventListener('keydown',function(e){if(S.tab!=='daily'||['INPUT','SELECT'].indexOf(e.target.tagName)>=0)return;if(e.key==='ArrowLeft'&&S.date>0){S.date--;renderDaily();}if(e.key==='ArrowRight'&&S.date<ND-1){S.date++;renderDaily();}});

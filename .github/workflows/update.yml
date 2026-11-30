@@ -52,8 +52,8 @@ jobs:
           DATES: ${{ github.event.inputs.dates }}
         run: |
           set +e -f          # -f：期間輸入不做萬用字元展開
-          if [ -n "${DATES}" ] && ! printf '%s' "${DATES}" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{4}-[0-9]{2}-[0-9]{2}( --[a-z]+)*$'; then
-            echo "補抓期間格式不符（須起訖兩個日期，例：2026-11-03 2026-11-04；單日請起訖同一天，可加 --force）：${DATES}"; exit 1; fi
+          if [ -n "${DATES}" ] && ! printf '%s' "${DATES}" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{4}-[0-9]{2}-[0-9]{2}( --(force|ratings|issues))*$'; then
+            echo "補抓期間格式不符（須起訖兩個日期，例：2026-11-03 2026-11-04；單日請起訖同一天，可加 --force／--ratings／--issues）：${DATES}"; exit 1; fi
           python update.py $DATES
           rc=$?
           echo "rc=${rc}" >> "$GITHUB_OUTPUT"
