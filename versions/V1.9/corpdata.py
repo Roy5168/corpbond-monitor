@@ -412,7 +412,7 @@ def write_quotes(rows, path: Path | None = None):
                     if fh.read() == text:
                         continue
             atomic_write(f, lambda fh: fh.write(text), encoding="utf-8-sig", newline="")
-        if QUOTES.exists():            # 舊的單一檔已轉成分年檔
+        if rows and QUOTES.exists():   # 舊的單一檔已轉成分年檔（沒有資料時不動舊檔）
             QUOTES.unlink()
         return len(rows)
     path.parent.mkdir(parents=True, exist_ok=True)

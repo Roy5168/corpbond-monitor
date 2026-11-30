@@ -239,9 +239,9 @@ def refresh_issues_if_needed(records, force=False):
             issues[c] = {"missing": True, "checked": date.today().isoformat()}
     cd.ISSUES.parent.mkdir(parents=True, exist_ok=True)
     cd.write_text_atomic(cd.ISSUES, json.dumps(issues, ensure_ascii=False, indent=1))
-    return True
     print(f"  發行資料快取共 {len(issues)} 券（{cd.ISSUES.name}）"
           + (f"；仍查不到：{'、'.join(still)}" if still else ""))
+    return True
 
 
 MOPS_D1 = "https://mopsov.twse.com.tw/server-java/t120sb02_d1"

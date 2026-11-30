@@ -2,6 +2,7 @@
 <html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
 <title>台灣公司債市場觀測工具 V1.9</title>
@@ -2982,6 +2983,7 @@ function init(){
   gid('batchExport').onclick=function(){exportBatch('txt');};gid('batchEsgOnly').onchange=function(){if(BATCH.rows.length)renderBatch();};gid('batchCsv').onclick=function(){exportBatch('csv');};
   var iff=gid('ioFairFile');gid('ioFairBtn').onclick=function(){iff.click();};iff.onchange=function(e){if(e.target.files[0])importFairFile(e.target.files[0],'ioFairMsg');iff.value='';};
   /* 網頁管理者版勾過「在這台裝置記住」時，清掉存下的解密金鑰（包裝頁 build_site.py 的 corpbond.admin.key） */
+  if(location.protocol==='file:'){var af=gid('adminForget').parentElement;if(af)af.style.display='none';}   // 本機檔與網站不同源，這顆鈕只對網頁管理者版有效
   gid('adminForget').onclick=function(){['localStorage','sessionStorage'].forEach(function(n){try{window[n].removeItem('corpbond.admin.key');}catch(e){}});gid('adminForgetMsg').textContent='已清除；下次開啟管理者版需重新輸入密碼。';};
   gid('resetBtn').onclick=function(){LS.del();loadData(JSON.parse(JSON.stringify(BUILTIN)));gid('impMsg').innerHTML='<span class="ok">已還原為 HTML 內建資料。</span>';};
   if(ADMIN){var drop=gid('drop');addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('on');});addEventListener('dragleave',function(e){if(e.relatedTarget===null)drop.classList.remove('on');});addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');var f=e.dataTransfer.files[0];if(f){setTab('io');if(/bndcrvpx/i.test(f.name))importFairFile(f,'ioFairMsg');else if(/\.txt$/i.test(f.name))importBatchFile(f);else importFile(f);}});}   // 一般版不接受拖放匯入

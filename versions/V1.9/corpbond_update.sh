@@ -64,14 +64,15 @@ trigger_github() {
     before=" $("${GH}" run list -R "${REPO}" -w update.yml -e workflow_dispatch -L 20 --json databaseId -q '.[].databaseId' 2>/dev/null | tr '\n' ' ') "
     out="$("${GH}" workflow run update.yml -R "${REPO}" 2>&1)" || { echo "觸發 GitHub 更新失敗：${out}"; GH_FAIL="無法觸發 GitHub 更新"; return 1; }
     id="$(printf '%s' "${out}" | /usr/bin/grep -oE 'runs/[0-9]+' | head -1 | cut -d/ -f2)"
-    while [[ -z "${id}" ]] && (( waited < 120 )); do
+    while [[ -z "${id}" ]] && (( waited < 180 )); do
         sleep 6; waited=$((waited + 6))
         for c in $("${GH}" run list -R "${REPO}" -w update.yml -e workflow_dispatch -L 5 --json databaseId -q '.[].databaseId' 2>/dev/null); do
             [[ "${before}" == *" ${c} "* ]] || { id="${c}"; break; }
         done
     done
     waited=0
-    [[ -z "${id}" ]] && { echo "已觸發 GitHub 更新，但 2 分鐘內找不到新的 run"; GH_FAIL="找不到觸發的 run"; sleep 240; return 1; }
+    # 找不到 run 不直接算失敗：GitHub 佇列忙時 run 可能晚出現；等一段時間後照樣 pull，最後以有沒有抓齊今天資料判斷
+    [[ -z "${id}" ]] && { echo "已觸發 GitHub 更新，但 3 分鐘內找不到新的 run，再等 4 分鐘後直接取回"; sleep 240; return 0; }
     echo "已觸發 GitHub 更新（run ${id}），等待完成…"
     while (( waited < 1200 )); do
         sleep 20; waited=$((waited + 20))
@@ -86,7 +87,18 @@ trigger_github() {
     GH_FAIL="run ${id} 逾 20 分鐘未完成"
 }
 
-has_today() { /usr/bin/grep -q "^${TODAY}," "${APP}/data/records.csv"; }
+# 今天是否已抓齊：fetched.json 當日紀錄要有成交、有公平價格、兩個市場日檔都取得且沒有失敗標記
+# （只看 records.csv 有今天的列不夠：可能只抓到一個市場、或公平價格還沒上架）
+has_today() {
+    "${PY}" - "${APP}/data/fetched.json" "${TODAY}" <<'PY'
+import json, sys
+try:
+    e = json.load(open(sys.argv[1], encoding="utf-8")).get(sys.argv[2]) or {}
+except Exception:
+    sys.exit(1)
+sys.exit(0 if e.get("rows") and e.get("fair") and e.get("mk", 0) >= 2 and not e.get("failed") else 1)
+PY
+}
 
 attempt=0; FINAL_RC=0
 while :; do
