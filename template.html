@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>台灣公司債市場觀測工具 V1.8.6</title>
+<title>台灣公司債市場觀測工具 V1.9</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -1085,8 +1085,11 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 <script>/* 公司債市場觀測工具：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.8.6',APP_DATE='2026-11-13';
+const APP_VERSION='V1.9',APP_DATE='2026-11-30';
 const CHANGELOG=[
+  {v:'V1.9',d:'2026-11-30',t:['上線 GitHub 網頁版（roy5168.github.io/corpbond-monitor）：每個營業日 17:00 起自動抓櫃買與公開資訊觀測站資料並更新',
+    '分一般版（公開，不含匯入、匯出、批次估價與資料檢核）與管理者版（/admin/，密碼加密，功能完整）',
+    '公平價格歷史改依年份分檔（quotes_YYYY.csv）；本機排程改為觸發 GitHub 更新後取回資料']},
   {v:'V1.8.6',d:'2026-11-13',t:['週報「本週成交標的明細」改為同一發行公司排在一起（公司依本週成交面額合計由大到小，同公司內依成交面額），新增發行公司欄並以分隔線區隔；匯出 CSV 同此排序']},
   {v:'V1.8.5',d:'2026-11-13',t:['第四輪 GPT＋Antigravity 檢查修正：觀測站維護頁不再當成無資料而覆蓋信評快照；知道評等但無對應曲線時不再退回全市場估價',
     '觀測站補的票面利率改為數值（週報、月明細不再顯示空白）；JSON 匯入拒絕重複交易；記住資料失敗或匯入後取消勾選時清除舊資料',
@@ -2915,7 +2918,7 @@ function loadData(payload){
 }
 function init(){
   if(!ADMIN)document.querySelectorAll('[data-tab="io"],#tab-io,[data-export],#drop,#fairImportBtn,#fairFile').forEach(function(e){e.remove();});
-  if(!ADMIN){var ib=document.getElementById('tabbtn-info');if(ib)ib.dataset.no='07';}
+  if(!ADMIN){var ib=document.getElementById('tabbtn-info');if(ib){ib.dataset.no='07';ib.innerHTML=ib.innerHTML.replace('資料說明與檢核','資料說明');}}
   document.getElementById('fMarket').onchange=function(e){S.market=+e.target.value;S.date=latestDateForFilter();bondOptions(document.getElementById('bSearch').value);render();};
   document.getElementById('fEsg').onchange=function(e){S.esg=e.target.value;S.date=latestDateForFilter();bondOptions(document.getElementById('bSearch').value);render();};
   document.getElementById('fType').onchange=function(e){S.type=e.target.value;S.date=latestDateForFilter();bondOptions(document.getElementById('bSearch').value);render();};

@@ -102,7 +102,7 @@ LaunchAgent `com.juuen.corpbond-update`：週一至週五 17:00 執行 `~/script
 log 在 `~/scripts/corpbond-logs/run-日期.log`，失敗會跳系統通知並記到 `ALERT.txt`。電腦睡著錯過 17:00 時，醒來後 launchd 會補跑一次；關機則不會。
 停用：`launchctl bootout gui/$(id -u)/com.juuen.corpbond-update`；立即手動跑：`launchctl kickstart gui/$(id -u)/com.juuen.corpbond-update`。
 
-## 版本控管（2026-10-14 起，目前 V1.8.6）
+## 版本控管（2026-10-14 起，目前 V1.9）
 
 
 
@@ -168,6 +168,7 @@ log 在 `~/scripts/corpbond-logs/run-日期.log`，失敗會跳系統通知並�
   本地日期（`localISO`）；批次估價補齊每行一券號清單的到期日／票面（公平價格→成交→觀測站）、發行日晚於評價日改由到期日回推、算不出時退回內插、永續債至少降一級。
   不採：排程腳本 curl 未帶 TWCA 憑證（本機實測 macOS curl 驗證正常，歷次排程皆成功）。
 
+- V1.9（2026-11-30）：上線 GitHub 網頁版 <https://roy5168.github.io/corpbond-monitor/>（版本庫 Roy5168/corpbond-monitor，本資料夾即 git 版本庫）。GitHub Actions `update.yml` 週一至五 17:00／17:30／18:00／19:00（cron 備援）跑 update.py → `build_site.py _site` → 資料寫回 → 部署 Pages；update.py 結束代碼 2 時照常發布、最後 report 工作標示失敗。一般版 `/`（`render_html(payload,'public')` 移除 `<!--ADMIN{-->…<!--}ADMIN-->`：匯入匯出分頁、匯出鈕、公平價格匯入鈕、資料檢核、拖放）；管理者版 `/admin/` 以 repo secret `ADMIN_PASSWORD` PBKDF2＋AES-GCM 整頁加密（沿用公債工具 build_site）。template 加 `EDITION`／`ADMIN` 常數與 `gid()`（一般版取不到的元素回傳空元素）。公平價格改 `data/quotes_YYYY.csv` 分年（`quote_files()`／`quotes_mtime()`，內容不變的年份不重寫）。本機 `~/scripts/corpbond_update.sh` 改為 `gh workflow run` 觸發、等完成、`git pull --ff-only`、`update.py --rebuild`，**本機不再自己抓櫃買**（兩邊各抓會讓資料分岔）。改程式推上去前先 pull（機器人會 commit 資料）。
 - V1.8.6（2026-11-13）：週報成交標的明細依發行公司分組（排序鍵 `grp`＝公司名次×100000＋面額名次，`S.sortWeek` 預設 grp；sortableTable 新增欄位 `cls` 與第 6 參數 rowCls，分組交界列 `gstart` 上框線）；列印取前 34 檔仍依面額篩選後再分組；週報 CSV 同排序。
 - V1.8.5（2026-11-13 第四輪 GPT＋Antigravity 檢查）：`parse_mops_bonds` 只有「查無符合條件之資料」才回空，其他無表格回應（維護／限流頁）丟例外 → 該月不覆寫、記 NET_ISSUES；MOPS 票面用 `num()` 轉數值；`rating_history` 首次申報前補同發行公司評等不再要求等級不同（例行複評維持原評等也補；成交當時評等多 5 筆有紀錄）；無新資料路徑也跑 `refresh_issues_if_needed`（回傳是否變更，納入重產條件），`stale_html` 也比 quotes.csv／issues.json；強制重抓時 missing 標記以全部需要的券重記（原本 unknown 為空會清光、下次重查約 100 檔）；`fetch_issues` 檢查回應為 list[dict]；COCurve 404 頁／缺檔與 ESG 格式不符列 NET_ISSUES（已確認 COCurve 與公平價格同在 17:00 前上架）；排程腳本轉送 `"$@"` 並保留 update.py 結束代碼。網頁：已知級別但無該級以上曲線、無同發行行 → 不估價（不退回 marketY）；normalizePayload 拒絕重複（日×券×市場）；rememberData 存不下時 LS.del；#impRemember onchange；refreshRatings 以內建 mopsRating／cocurve／esg／issuerMap 合併蓋過舊快照；issuerRatingOf 帶 MR 機構名稱、優先未到期券；批次清單日期用 isISO 判斷再回填；僅公平價格券的發行公司匯出；bondOptions 非 TWD 幣別不混入公平價格券；issuerRows 只列最新公平價格檔仍有的券；parseFairText 資料日 isISO。不採：當月信評每次執行試抓一次（每天一次排程、約 15 秒，月中可能已申報）；選到其他市場有成交的券顯示目前篩選下 0 成交（符合篩選）。
 - V1.8.4（2026-11-13 第三輪 GPT＋Antigravity 檢查）：排程鎖改 `/usr/bin/lockf -k -t 0 update.lockf`（核心鎖，程序結束自動釋放；取代 mkdir＋PID）；櫃買休市日回 HTTP 200 的 `/errors`「404 -」頁，`is_tpex_404()` 只認此頁為無檔，其他非日檔內容算失敗補抓（公平價格同）；`fetch_issues()` 回傳（資料, 全部端點成功），有端點失敗不記 missing；MOPS 下載失敗列入 NET_ISSUES（exit 2）；MOPS 半成品月份檢查涵蓋所有月份；`rebuild_and_report` 空資料不重產；無新資料時也跑 `--issues`、資料檔比 HTML 新會重產；build_payload 先建 issuer_map 再回填公平價格發行公司（11493/11493）、以 MOPS 補已下櫃券到期日／發行日／票面；weekly_pdf 先印 `.tmp.pdf` 驗 `%PDF-`＋`%%EOF` 才取代。網頁：批次估價限 B／G 且 TWD、券號 5～6 碼、票面 0 視同缺值並回填、價格須 >0、無同級曲線且無同發行行時以 interpC（該級以上最高殖利率）為下限；ratingAt 無月報時評等日晚於成交日回「無成交當時評等紀錄」；fairQuoteObject 只取報價日以前成交、同日兩市場面額加權；issuerRows 利差改與成交當日參考報價相減；tenorOf 由大往小比下界；mergeQuotes 補空白發行公司；記住資料時同步勾選 #impRemember；理論價格計算付息次數依觀測站、切到無報價券清除比較卡、2/29 預設到期日；CSV 匯入 0% 殖利率保留、ratingUrl 用 cleanUrl。不採：永續債 struct 豁免（MOPS 無永續債資料，repay 只有兩種值）、首月借用評等日（屬不引用未來資訊的取捨）、refreshRatings 以內建覆蓋（設計如此）、合併市場別 CSV 匯回（非原始明細格式）。
