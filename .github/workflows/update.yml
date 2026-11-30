@@ -1,0 +1,94 @@
+name: 每日更新並發布
+
+on:
+  schedule:
+    # 台灣時間 17:00、17:30、18:00、19:00（週一至週五）；櫃買偶爾晚發布，抓到後面幾次就不會再有新資料
+    # 注意：GitHub 的排程實測常延遲數小時，主要改由本機 17:00 的 launchd 工作用 gh 觸發（workflow_dispatch），這裡只當備援
+    - cron: "0 9 * * 1-5"
+    - cron: "30 9 * * 1-5"
+    - cron: "0 10 * * 1-5"
+    - cron: "0 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "補抓期間（例：2026-11-03 2026-11-04），空白＝從資料最後一天補到今天"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["template.html", "corpdata.py", "update.py", "build_site.py", ".github/workflows/update.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      rc: ${{ steps.fetch.outputs.rc }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # 排隊等候的 run 要拿最新的 main，否則前一個 run 寫回資料後這裡 push 會被拒
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install xlrd==2.0.2 cryptography==46.0.5
+
+      # update.py 結束代碼 2＝部分資料（某日檔、觀測站、參考利率、ESG）下載失敗：已抓到的照樣寫回並發布，最後再標示失敗
+      - name: 抓櫃買日檔、公平價格、參考利率、ESG 名單、發行資料與觀測站信評
+        id: fetch
+        env:
+          DATES: ${{ github.event.inputs.dates }}
+        run: |
+          set +e
+          python update.py $DATES
+          rc=$?
+          echo "rc=${rc}" >> "$GITHUB_OUTPUT"
+          if [ "${rc}" -ne 0 ] && [ "${rc}" -ne 2 ]; then exit "${rc}"; fi
+          exit 0
+
+      - name: 產生一般版（/）與管理者版（/admin/，以 ADMIN_PASSWORD 加密）
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: python build_site.py _site
+
+      - name: 資料有變動才寫回版本庫
+        run: |
+          git config user.name "corpbond-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "資料沒有變動"; else
+            git commit -m "資料更新至 $(tail -n +2 data/records.csv | cut -d, -f1 | sort | tail -1)" && git push; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  report:
+    needs: [update, deploy]
+    if: needs.update.outputs.rc != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "部分資料下載失敗（update.py 結束代碼 ${{ needs.update.outputs.rc }}），已抓到的資料照常發布，下次執行會自動補抓。"
+          exit 1

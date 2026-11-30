@@ -1,0 +1,13 @@
+# 產出檔（網頁由 GitHub Actions 每日產生後直接部署，不進版本庫）
+公司債市場觀測.html
+公司債市場觀測 v2.html
+_site/
+out/
+# 本機備份與暫存
+JSON/
+公司債市場資料備份_*.json
+data/quotes.csv
+__pycache__/
+.DS_Store
+*.tmp
+.*.tmp
