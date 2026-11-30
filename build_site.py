@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import shutil
 import html as htmlmod
 import os
 import re
@@ -185,6 +186,11 @@ def main(argv):
     (outdir / "admin").mkdir(parents=True, exist_ok=True)
     (outdir / "index.html").write_text(cd.render_html(payload, "public"), encoding="utf-8")
     (outdir / ".nojekyll").write_text("", encoding="utf-8")
+    manual = Path(__file__).parent / "manual" / "index.html"   # 互動式使用手冊（靜態檔，原始檔在 ~/Documents/CorpManual）
+    if manual.exists():
+        (outdir / "manual").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(manual, outdir / "manual" / "index.html")
+        print(f"使用手冊：{outdir / 'manual' / 'index.html'}")
 
     pw = os.environ.get("ADMIN_PASSWORD", "")
     admin = outdir / "admin" / "index.html"

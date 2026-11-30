@@ -16,7 +16,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["template.html", "corpdata.py", "update.py", "build_site.py", ".github/workflows/update.yml"]
+    paths: ["template.html", "corpdata.py", "update.py", "build_site.py", "manual/**", ".github/workflows/update.yml"]
 
 permissions:
   contents: write

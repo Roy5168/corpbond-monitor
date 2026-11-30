@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>台灣公司債市場觀測工具 V1.9</title>
+<title>台灣公司債市場觀測工具 V1.9.1</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -109,6 +109,14 @@ h1 .thin{color:rgba(220,235,250,.6);font-weight:400;font-size:.68em;letter-spaci
 .metaline{font-family:var(--mono);font-size:calc(11px*var(--fz,1));color:rgba(200,222,245,.7);letter-spacing:.01em}
 .metaline b{color:#fff;font-weight:600}
 .hdr-r{display:flex;gap:10px;align-items:center;z-index:1}
+/* 畫面字級：報頭「字級」切換（標準／大／特大）設定 html[data-fs]；週報列印改用 printStyle（--fz 固定 1），不受影響 */
+html[data-fs="l"]{--fz:1.242} html[data-fs="xl"]{--fz:1.404}
+@media print{html[data-fs]{--fz:1.08}}
+.hdr-r{flex-wrap:wrap;justify-content:flex-end} .hdr-r .btn,.hdr-r .seg .lab{white-space:nowrap} .hdr-r a.btn{text-decoration:none}
+.hdr-r .seg{background:rgba(5,12,22,.35);border-color:rgba(140,190,240,.3);backdrop-filter:blur(6px)}
+.hdr-r .seg .lab{color:rgba(220,235,250,.85);font-size:calc(12px*var(--fz,1))}
+.hdr-r .seg .btn.sm:not([aria-pressed="true"]){color:#fff}
+.hdr-r .seg .btn.sm:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.12)}
 .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:calc(10.5px*var(--fz,1));letter-spacing:.16em;
   color:rgba(210,232,252,.85);padding:6px 11px;border:1px solid rgba(140,190,240,.25);border-radius:999px;background:rgba(5,12,22,.35)}
 .status i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2.2s infinite}
@@ -878,7 +886,7 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
     <div class="metaline" id="metaLine"></div>
   </div>
   </div>
-  <div class="hdr-r"><span class="status"><i></i>TPEx DATA FEED</span><button class="btn glass" id="themeBtn" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>明／暗</button></div>
+  <div class="hdr-r"><span class="status"><i></i>TPEx DATA FEED</span><div class="seg" id="fsPick" role="group" aria-label="字級"><span class="lab">字級</span><button class="btn sm" data-fs="m" aria-pressed="true" title="標準字級">標準</button><button class="btn sm" data-fs="l" aria-pressed="false" title="大字級">大</button><button class="btn sm" data-fs="xl" aria-pressed="false" title="特大字級">特大</button></div><a class="btn glass" id="manualLink" href="https://roy5168.github.io/corpbond-monitor/manual/" target="_blank" rel="noopener" title="在新分頁開啟互動式使用手冊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>使用手冊</a><button class="btn glass" id="themeBtn" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>明／暗</button></div>
 </header>
 
 <div class="filters">
@@ -976,7 +984,7 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 </section>
 
 <section id="tab-tenor" class="hidden" role="tabpanel" aria-labelledby="tabbtn-tenor">
-  <div class="card"><div class="cardhead"><h2>各天期成交殖利率</h2><div class="row"><div class="seg" id="tenorRating" role="group" aria-label="信評等級"><span class="lab">信評等級</span></div><div class="seg" id="tenorWin" role="group" aria-label="觀察區間"><span class="lab">觀察區間</span><button class="btn sm" data-win="3M">3M</button><button class="btn sm" data-win="6M">6M</button><button class="btn sm" data-win="YTD">YTD</button><button class="btn sm" data-win="1Y">1Y</button><button class="btn sm" data-win="MAX">Max</button></div><!--ADMIN{--><button class="btn sm" data-export="tenor">匯出 CSV</button><!--}ADMIN--></div></div><div class="sub">以各交易日、各天期內的成交面額加權；無成交日不連線。信評等級依各評等機構等級歸併為 AAA／AA／A／BBB 等類別（與每日總覽散布圖同一套），選定後只計入該類別的券；信評等級與觀察區間同時套用於下方成交面額圖、期間統計與匯出 CSV。圖表下方的色塊圖例可點選，自行選擇要顯示的天期（只影響本圖）。</div><div class="legend compact" id="tenorLegend"></div><div class="chart" id="tenorChart"></div></div>
+  <div class="card"><div class="cardhead"><h2>各天期成交殖利率</h2><div class="row"><div class="seg" id="tenorRating" role="group" aria-label="信評等級"><span class="lab">信評等級</span></div><div class="seg" id="tenorWin" role="group" aria-label="觀察區間"><span class="lab">觀察區間</span><button class="btn sm" data-win="3M">3M</button><button class="btn sm" data-win="6M">6M</button><button class="btn sm" data-win="YTD">YTD</button><button class="btn sm" data-win="1Y">1Y</button><button class="btn sm" data-win="MAX">Max</button></div><!--ADMIN{--><button class="btn sm" data-export="tenor">匯出 CSV</button><!--}ADMIN--></div></div><div class="sub">以各交易日、各天期內的成交面額加權；連續 3 個以上交易日無成交才斷線（只空 1～2 個交易日仍會連起來）。信評等級依各評等機構等級歸併為 AAA／AA／A／BBB 等類別（與每日總覽散布圖同一套），選定後只計入該類別的券；信評等級與觀察區間同時套用於下方成交面額圖、期間統計與匯出 CSV。圖表下方的色塊圖例可點選，自行選擇要顯示的天期（只影響本圖）。</div><div class="legend compact" id="tenorLegend"></div><div class="chart" id="tenorChart"></div></div>
   <div class="card"><h2>各天期每日成交面額</h2><div class="sub">單位為億元原幣；不同幣別不應直接相加，因此圖表會套用上方幣別篩選。</div><div class="chart" id="tenorVolChart"></div></div>
   <div class="card"><h2>期間統計</h2><div class="scrollx"><table id="tenorTable"></table></div></div>
 </section>
@@ -1086,8 +1094,11 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 <script>/* 公司債市場觀測工具：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.9',APP_DATE='2026-11-30';
+const APP_VERSION='V1.9.1',APP_DATE='2026-11-30';
 const CHANGELOG=[
+  {v:'V1.9.1',d:'2026-11-30',t:['報頭新增「字級：標準／大／特大」切換，表格、說明與圖表文字一起放大，瀏覽器會記住選擇；週報列印版不受影響',
+    '報頭新增「使用手冊」連結（新分頁開啟網站上的互動式使用手冊 /manual/）',
+    '修正（撰寫使用手冊時發現）：走勢圖橫軸跨年時「年/月」標籤會互相重疊；天期走勢說明更正為連續 3 個以上交易日無成交才斷線']},
   {v:'V1.9',d:'2026-11-30',t:['上線 GitHub 網頁版（roy5168.github.io/corpbond-monitor）：每個營業日 17:00 起自動抓櫃買與公開資訊觀測站資料並更新',
     '分一般版（公開，不含匯入、匯出、批次估價與資料檢核）與管理者版（/admin/，密碼加密，功能完整）',
     '公平價格歷史改依年份分檔（quotes_YYYY.csv）；本機排程改為觸發 GitHub 更新後取回資料']},
@@ -1230,7 +1241,8 @@ function latestDateForFilter(){
 /* SVG */
 const NS='http://www.w3.org/2000/svg';
 function PRINTING(){return document.body.classList.contains('printing');}
-var SCREEN_FZ=1.12;   /* 與 CSS --fz 一致：螢幕上圖表文字同步放大 */
+var SCREEN_FZ=1.12;   /* 螢幕上圖表文字放大倍率（標準字級）；字級切換時乘上 FS_K */
+var FS_K={m:1,l:1.15,xl:1.3};
 function E(tag,attrs,txt){var e=document.createElementNS(NS,tag);attrs=attrs||{};Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});if(txt!=null)e.textContent=txt;return e;}
 const tip=document.getElementById('tip');
 function showTip(evt,html){
@@ -1260,8 +1272,9 @@ function drawGrid(f,ys,yfmt,sy,xticks){
 }
 function dateTicks(sx,x0,x1){
   x0=x0||0;x1=x1==null?ND-1:x1;
-  var out=[],cur='',last=-1e9,span=x1-x0;
-  DATES.forEach(function(d,i){if(i<x0||i>x1)return;var m=d.slice(0,7);if(m!==cur){cur=m;var x=sx(i);if(x-last>36){out.push({x:x,label:(span>260||d.slice(5,7)==='01'?d.slice(2,4)+'/':'')+d.slice(5,7)+'月'});last=x;}}});return out;
+  var out=[],cur='',last=-1e9,lastW=0,span=x1-x0;
+  var lw=function(s){return (s.length-1)*6.3+11;};   /* 11px 字的概略寬度：「25/03月」比「03月」寬，間距要依標籤長度判斷，否則會重疊 */
+  DATES.forEach(function(d,i){if(i<x0||i>x1)return;var m=d.slice(0,7);if(m!==cur){cur=m;var x=sx(i),lab=(span>260||d.slice(5,7)==='01'?d.slice(2,4)+'/':'')+d.slice(5,7)+'月',w=lw(lab);if(x-last>=(lastW+w)/2+8){out.push({x:x,label:lab});last=x;lastW=w;}}});return out;
 }
 function pointHover(f,hits,tipfn,clickfn){
   if(!hits.length)return;
@@ -2981,6 +2994,11 @@ function init(){
   document.getElementById('wPrint').onclick=function(){enterPrint();print();};
   addEventListener('beforeprint',enterPrint);addEventListener('afterprint',exitPrint);
   document.querySelectorAll('[data-export]').forEach(function(b){b.onclick=function(){exportCSV(b.dataset.export);};});
+  /* 字級切換：CSS 由 html[data-fs] 改 --fz，圖表由 SCREEN_FZ 重畫；只記偏好，不涉資料 */
+  var fsSet=function(v){if(!FS_K[v])v='m';if(v==='m')document.documentElement.removeAttribute('data-fs');else document.documentElement.setAttribute('data-fs',v);SCREEN_FZ=1.12*FS_K[v];
+    document.querySelectorAll('#fsPick [data-fs]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.fs===v));});};
+  try{fsSet(localStorage.getItem('corpbond.fs'));}catch(e){fsSet('m');}
+  document.querySelectorAll('#fsPick [data-fs]').forEach(function(b){b.onclick=function(){fsSet(b.dataset.fs);try{localStorage.setItem('corpbond.fs',b.dataset.fs);}catch(e){}render();};});
   document.getElementById('themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('data-theme'),next=cur==='dark'?'light':cur==='light'?'dark':(matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',next);render();};
   var imp=gid('impFile');gid('impBtn').onclick=function(){imp.click();};imp.onchange=function(e){if(e.target.files[0])importFile(e.target.files[0]);imp.value='';};
   var ff=gid('fairFile');gid('fairImportBtn').onclick=function(){ff.click();};ff.onchange=function(e){if(e.target.files[0])importFairFile(e.target.files[0],'fairNotice');ff.value='';};
