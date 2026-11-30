@@ -127,9 +127,7 @@ def main(argv):
     if not HTML.exists():
         sys.exit("找不到 公司債市場觀測.html，請先執行 update.py。")
     # 週次依 data/records.csv 決定，但列印的是 HTML 內嵌資料：資料檔較新時先重產 HTML，避免檔名與內容週次不符
-    srcs = [RECORDS] + cd.quote_files() + [HERE / "data" / "bonds.json", HERE / "data" / "issues.json",
-            HERE / "data" / "esg_bonds.json"] + sorted((HERE / "data" / "mops_ratings").glob("*.json"))
-    if any(p.exists() and p.stat().st_mtime > HTML.stat().st_mtime for p in srcs):
+    if cd.data_mtime() > HTML.stat().st_mtime:
         print("資料檔比 HTML 新，先重新產生 HTML…")
         subprocess.run([sys.executable, str(HERE / "update.py"), "--rebuild"], check=True)
     mon, fri = pick_week(argv[0] if argv else None)

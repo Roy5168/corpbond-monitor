@@ -352,7 +352,17 @@ def write_store(rows, path: Path = STORE):
 def quote_files():
     """公平價格檔：依年份分檔 data/quotes_YYYY.csv（單檔不超過 GitHub 50 MB 警告線）；舊的單一 quotes.csv 仍可讀。"""
     files = sorted(QUOTES.parent.glob("quotes_[0-9][0-9][0-9][0-9].csv"))
-    return ([QUOTES] if QUOTES.exists() else []) + files
+    return files + ([QUOTES] if QUOTES.exists() else [])     # 分年檔在前：轉檔中斷留下舊檔時，同鍵以分年檔（較新）為準
+
+
+def data_files():
+    """會影響 HTML 內容的所有資料檔（判斷「資料檔比 HTML 新、要重產」用）。"""
+    return ([STORE, BONDMETA, ISSUES, ESG] + quote_files()
+            + sorted(COCURVE_DIR.glob("*.json")) + sorted(MOPS_DIR.glob("*.json")))
+
+
+def data_mtime():
+    return max((f.stat().st_mtime for f in data_files() if f.exists()), default=0.0)
 
 
 def quotes_mtime():
@@ -397,8 +407,10 @@ def write_quotes(rows, path: Path | None = None):
             for r in sorted(rs, key=lambda r: (r["d"], r["code"])):
                 w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in QFIELDS})
             text = buf.getvalue()
-            if f.exists() and f.read_text(encoding="utf-8-sig") == text:
-                continue
+            if f.exists():
+                with f.open(encoding="utf-8-sig", newline="") as fh:    # newline=""：保留 csv 的 CRLF，才比得出內容相同
+                    if fh.read() == text:
+                        continue
             atomic_write(f, lambda fh: fh.write(text), encoding="utf-8-sig", newline="")
         if QUOTES.exists():            # 舊的單一檔已轉成分年檔
             QUOTES.unlink()

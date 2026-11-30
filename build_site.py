@@ -48,8 +48,9 @@ var form=document.getElementById('f'), pw=document.getElementById('pw'),
 function b64(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
 function ub64(buf){ var u=new Uint8Array(buf), s=''; for(var i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
 var P=JSON.parse(ct), SALT=b64(P.salt), IV=b64(P.iv), DATA=b64(P.data);
-function store(k,v){ try{ if(v==null) k.removeItem(KEY_ITEM); else k.setItem(KEY_ITEM,v); }catch(e){} }
-function load(k){ try{ return k.getItem(KEY_ITEM); }catch(e){ return null; } }
+// 以名稱取 Storage：瀏覽器封鎖網站資料時，連讀 window.sessionStorage 屬性都會丟例外
+function store(n,v){ try{ var k=window[n]; if(v==null) k.removeItem(KEY_ITEM); else k.setItem(KEY_ITEM,v); }catch(e){} }
+function load(n){ try{ return window[n].getItem(KEY_ITEM); }catch(e){ return null; } }
 function open(raw){
   return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
     .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM', iv:IV}, key, DATA); })
@@ -68,11 +69,11 @@ if(!window.crypto || !crypto.subtle){
   msg.textContent='這個瀏覽器不支援網頁加密功能（需以 https 開啟），無法解鎖。'; btn.disabled=true; return;
 }
 // 先試記住的金鑰（本分頁或勾過「記住」的裝置）
-var saved=load(sessionStorage)||load(localStorage);
+var saved=load('sessionStorage')||load('localStorage');
 if(saved){
   document.body.classList.add('busy');
-  open(b64(saved)).then(show, function(){
-    store(sessionStorage,null); store(localStorage,null);     // 密碼已更換，舊金鑰作廢
+  Promise.resolve().then(function(){ return open(b64(saved)); }).then(show, function(){   // b64 在 Promise 內：損毀的金鑰也走失敗路徑
+    store('sessionStorage',null); store('localStorage',null);     // 密碼已更換或金鑰損毀，作廢
     document.body.classList.remove('busy'); pw.focus();
   });
 } else pw.focus();
@@ -83,8 +84,8 @@ form.addEventListener('submit', function(e){
   var raw;
   derive(pw.value).then(function(bits){ raw=bits; return open(bits); }).then(function(html){
     var k=ub64(raw);
-    store(sessionStorage,k);
-    if(rem.checked) store(localStorage,k); else store(localStorage,null);
+    store('sessionStorage',k);
+    if(rem.checked) store('localStorage',k); else store('localStorage',null);
     show(html);
   }, function(){
     btn.disabled=false; msg.className='bad'; msg.textContent='密碼錯誤，請再試一次。'; pw.select();
@@ -183,6 +184,8 @@ def main(argv):
 
     pw = os.environ.get("ADMIN_PASSWORD", "")
     admin = outdir / "admin" / "index.html"
+    if pw and len(pw) < 12:
+        print("⚠ ADMIN_PASSWORD 少於 12 字：管理者版密文公開在網站上，可被離線暴力猜，建議改用更長的密碼")
     if pw:
         admin.write_text(encrypt_page(cd.render_html(payload, "full"), pw), encoding="utf-8")
         print(f"管理者版（已加密）：{admin}")

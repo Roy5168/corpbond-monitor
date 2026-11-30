@@ -635,8 +635,7 @@ def main(argv):
     if not state["added"] and not state["updated"] and not state["qadded"] and not state["qupdated"]:
         print("這段期間沒有抓到任何新資料（可能都是休市日，或櫃買尚未發布）。")
         # 上次回補中斷（資料檔已 checkpoint、HTML 未重產）時，資料檔比 HTML 新也要重產
-        stale_html = not cd.DEFAULT_OUT.exists() or any(
-            f.exists() and f.stat().st_mtime > cd.DEFAULT_OUT.stat().st_mtime for f in (cd.STORE, cd.ISSUES)) or cd.quotes_mtime() > cd.DEFAULT_OUT.stat().st_mtime
+        stale_html = not cd.DEFAULT_OUT.exists() or cd.data_mtime() > cd.DEFAULT_OUT.stat().st_mtime
         if rated or esg_changed or curve_changed or issues_changed or stale_html:
             rebuild_and_report(state["records"], state["quotes"], f"本機資料檔（{cd.STORE.name}）＋信評／ESG／參考利率更新")
         if state["failures"]:
