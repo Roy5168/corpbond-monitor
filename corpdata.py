@@ -696,6 +696,43 @@ def resolve_issuer(short, code, bondmeta, issuer_code=None, code_map=None):
     return short or ""
 
 
+def issuer_canonicalizer(bondmeta, issues, rating_months, extra_names=()):
+    """同一發行人代號的各種寫法（OpenAPI 簡稱、底稿全名、公平價格檔全名）統一成一個名稱，
+    排行與搜尋才不會把同一家拆成兩家（例：B60439「華新麗華股份有限公司」與 B60440「華新」）。
+    代號來源：底稿 issueUrl 的 issuer_stock_code、OpenAPI issuerCode、觀測站月報 issuerCode。
+    名稱優先序：含「股份有限公司」＞含「公司」＞其他；同級取出現券數多者，再取較長者。
+    查不到代號或全部只有簡稱的券維持原名（至少同代號的券名稱一致）。回傳 f(code, name)。"""
+    import collections
+    sc_of = {}
+    for c, m in bondmeta.items():
+        mm = re.search(r"issuer_stock_code=([0-9A-Za-z]+)", m.get("issueUrl") or "")
+        if mm:
+            sc_of[c] = mm.group(1)
+    for c, e in issues.items():
+        if e.get("issuerCode") and not e.get("missing"):
+            sc_of.setdefault(c, str(e["issuerCode"]))
+    for ym in sorted(rating_months, reverse=True):
+        for c, e in rating_months[ym].items():
+            if not c.startswith("_") and isinstance(e, dict) and e.get("issuerCode"):
+                sc_of.setdefault(c, str(e["issuerCode"]))
+    seen = collections.defaultdict(lambda: collections.defaultdict(set))   # 代號 → 名稱 → 券號集合
+    for c, m in bondmeta.items():
+        if m.get("issuer") and c in sc_of:
+            seen[sc_of[c]][m["issuer"].strip()].add(c)
+    for c, n in extra_names:
+        if n and c in sc_of:
+            seen[sc_of[c]][n.strip()].add(c)
+    canon = {}
+    for sc, names in seen.items():
+        def rank(n):
+            return ("股份有限公司" in n, "公司" in n, len(names[n]), len(n))
+        canon[sc] = max(names, key=rank)
+    def f(code, name):
+        sc = sc_of.get(code)
+        return canon.get(sc, name) if sc else name
+    return f
+
+
 def merge(old, new, keyfn=key):
     """以鍵覆蓋合併；回傳合併結果與新增/更新筆數。"""
     m = {keyfn(r): r for r in old}
@@ -867,8 +904,16 @@ def build_payload(records, quotes, bondmeta, src_label,
     for q in sorted(quotes, key=lambda q: q["d"]):
         if q["issuer"]:
             issuer_of[q["code"]] = q["issuer"]
+    # 同一發行人代號統一名稱（底稿、OpenAPI、公平價格檔的寫法常不同：「華新」／「華新麗華股份有限公司」）
+    canon = issuer_canonicalizer(bondmeta, issues, rating_months,
+                                 [(c, n) for c, n in issuer_of.items()] + [(b["code"], b["issuer"]) for b in bonds])
+    for b in bonds:
+        if b["issuer"]:
+            b["issuer"] = canon(b["code"], b["issuer"])
+    issuer_map = {c: canon(c, n) for c, n in issuer_map.items()}
+    issuer_of = {c: canon(c, n) for c, n in issuer_of.items()}
     qrows = [[q["d"], q["code"], q["maturity"], q["coupon"], q["curve"],
-              q["fair"], q["yld"], q["name"], q["issuer"] or issuer_of.get(q["code"], "")]
+              q["fair"], q["yld"], q["name"], canon(q["code"], q["issuer"] or issuer_of.get(q["code"], ""))]
              for q in sorted(embed, key=lambda q: (q["d"], q["code"]))]
 
     currency_face = {}

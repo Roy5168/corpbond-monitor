@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>台灣公司債市場觀測工具 V1.9.1</title>
+<title>台灣公司債市場觀測工具 V1.9.2</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -166,7 +166,8 @@ select:focus-visible,input:focus-visible,.btn:focus-visible,.tab:focus-visible{o
 .cal .cal-btn{font-family:var(--mono);min-width:128px;text-align:left;color:var(--ink)}
 .cal .cal-btn::after{content:"▾";color:var(--accent);margin-left:auto}
 .cal-pop{position:absolute;z-index:60;top:calc(100% + 6px);left:0;background:var(--surface);border:1px solid color-mix(in oklab,var(--accent) 35%,var(--border));border-radius:10px;
-  box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 4px color-mix(in oklab,var(--accent) 8%,transparent);padding:12px;width:266px}
+  box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 4px color-mix(in oklab,var(--accent) 8%,transparent);padding:12px;width:calc(266px*var(--fz,1))}
+.cal-head>span{white-space:nowrap} .cal-head>span:nth-child(2){text-align:center;line-height:1.3}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--mono);font-size:calc(13px*var(--fz,1));font-weight:600;color:var(--ink)}
 .cal-head button{background:var(--surface2);border:1px solid var(--border);border-radius:5px;color:var(--ink2);cursor:pointer;padding:1px 8px;font-size:calc(12px*var(--fz,1));line-height:1.5}
 .cal-head button:hover{color:var(--ink);border-color:var(--accent)}
@@ -1094,8 +1095,13 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 <script>/* 公司債市場觀測工具：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.9.1',APP_DATE='2026-11-30';
+const APP_VERSION='V1.9.2',APP_DATE='2026-11-30';
 const CHANGELOG=[
+  {v:'V1.9.2',d:'2026-11-30',t:['發行公司名稱統一：同一發行人代號的各種寫法（櫃買簡稱、底稿全名、公平價格檔全名）統一為全名，排行與搜尋不再把同一家拆成兩家（例：華新／華新麗華股份有限公司）',
+    '發行公司各天期成交總覽：補列的「只有參考報價」券，等級欄改放觀測站信評（原為櫃買曲線級別）',
+    '理論價格計算：「與櫃買中心公平價格比較」一律以原券票面利率、付息次數與到期日計算；上方參數改過時加註並提供「重新帶入此券參數」按鈕',
+    '月統計表的月份列可用鍵盤（Tab＋Enter）選取；小月曆標題列不再擠成兩行（寬度隨字級放大），靠近畫面右緣時改為靠右對齊、不再超出畫面',
+    '面額未滿 1 億時多顯示小數位（外幣國際債不再顯示 0.0）']},
   {v:'V1.9.1',d:'2026-11-30',t:['報頭新增「字級：標準／大／特大」切換，表格、說明與圖表文字一起放大，瀏覽器會記住選擇；週報列印版不受影響',
     '報頭新增「使用手冊」連結（新分頁開啟網站上的互動式使用手冊 /manual/）',
     '修正（撰寫使用手冊時發現）：走勢圖橫軸跨年時「年/月」標籤會互相重疊；天期走勢說明更正為連續 3 個以上交易日無成交才斷線']},
@@ -1334,10 +1340,12 @@ function sortableTable(el,cols,rows,state,onRowClick,rowCls){
   el.querySelectorAll('th.sortable').forEach(function(th){function go(){var nk=th.dataset.k;if(state.k===nk)state.dir*=-1;else{state.k=nk;state.dir=1;}sortableTable(el,cols,rows,state,onRowClick,rowCls);}th.onclick=go;th.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
   if(onRowClick)el.querySelectorAll('tbody tr[data-bi]').forEach(function(tr){function go(){onRowClick(+tr.dataset.bi);}tr.onclick=go;tr.onkeydown=function(e){if(e.key==='Enter'){go();}};});
 }
+/* 面額（億元原幣）：外幣國際債單筆常只有幾百萬美元，固定小數 1 位會變成 0.0；未滿 1 億多顯示 1 位、未滿 0.1 億多顯示 2 位 */
+function fmtAmt(v){var a=Math.abs(+v||0);return fmt(v,a===0||a>=1?1:a>=0.1?2:3);}
 function rankBars(host,items,unit){
   if(!items.length){host.innerHTML='<div class="empty">目前條件沒有資料</div>';return;}
   var mx=Math.max.apply(null,items.map(function(x){return x.value;}));
-  host.innerHTML='<div class="ranklist">'+items.map(function(x){return'<div class="rankrow"><div class="rankname" title="'+esc(x.name)+'">'+esc(x.name)+'</div><div class="ranktrack"><div class="rankfill" style="width:'+((x.value/mx)*100).toFixed(1)+'%"></div></div><div class="rankval">'+fmt(x.value,1)+' '+esc(unit||'')+'</div></div>';}).join('')+'</div>';
+  host.innerHTML='<div class="ranklist">'+items.map(function(x){return'<div class="rankrow"><div class="rankname" title="'+esc(x.name)+'">'+esc(x.name)+'</div><div class="ranktrack"><div class="rankfill" style="width:'+((x.value/mx)*100).toFixed(1)+'%"></div></div><div class="rankval">'+fmtAmt(x.value)+' '+esc(unit||'')+'</div></div>';}).join('')+'</div>';
 }
 function aggregateDay(rows){
   var by=new Map();rows.forEach(function(o){var r=by.get(o.bi)||{bi:o.bi,face:0,amount:0,ys:0,ylo:Infinity,yhi:-Infinity,ps:0,rem:o.rem,dur:o.dur,trades:0,markets:new Set(),gov:[]};r.face+=o.face;r.amount+=o.amount;r.ys+=o.yield*o.face;r.ylo=Math.min(r.ylo,o.ylo);r.yhi=Math.max(r.yhi,o.yhi);r.ps+=o.price*o.face;r.rem=o.rem;r.dur=o.dur;r.trades+=o.trades;r.markets.add(MK[o.mi]);if(finite(o.govSpread))r.gov.push(o.govSpread);by.set(o.bi,r);});
@@ -1504,7 +1512,8 @@ function renderMonth(){
   document.getElementById('mTable').innerHTML='<thead><tr><th class="l" rowspan="2">月份</th><th class="grp sep" colspan="5">3 年期（剩餘 2.5～3.5 年）</th><th class="grp sep" colspan="5">5 年期（剩餘 4.5～5.5 年）</th><th class="sep" rowspan="2">5Y−3Y<br>利差(bp)</th></tr><tr>'+
     [0,1].map(function(i){return'<th class="sep">加權平均殖利率</th><th>較上月(bp)</th><th>成交面額</th><th>檔數</th><th>殖利率區間</th>';}).join('')+'</tr></thead><tbody>'+
     rows.slice().reverse().map(function(r){return'<tr data-m="'+r.month+'" class="'+(r.partial?'partial':'')+'"><td class="l">'+esc(r.month)+(r.partial?' <span class="sub">月中</span>':'')+'</td>'+cells(r['3Y'],true)+cells(r['5Y'],true)+'<td class="sep">'+(finite(r.spread)?bp(r.spread):'—')+'</td></tr>';}).join('')+'</tbody>';
-  document.querySelectorAll('#mTable tbody tr[data-m]').forEach(function(tr){tr.onclick=function(){S.monthSel=tr.dataset.m;renderMonth();document.getElementById('mdCard').scrollIntoView({behavior:'smooth',block:'start'});};});
+  document.querySelectorAll('#mTable tbody tr[data-m]').forEach(function(tr){function go(){S.monthSel=tr.dataset.m;renderMonth();document.getElementById('mdCard').scrollIntoView({behavior:'smooth',block:'start'});}
+    tr.tabIndex=0;tr.setAttribute('role','button');tr.style.cursor='pointer';tr.onclick=go;tr.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});   // 鍵盤也能選月份
   renderMonthDetail(rows);
 }
 
@@ -1768,7 +1777,7 @@ function renderDaily(){
   var face=rows.reduce(function(a,r){return a+r.face;},0),wy=wavg(rows,function(r){return r.yield;},function(r){return r.face;}),pface=prevRows.reduce(function(a,r){return a+r.face;},0),pwy=wavg(prevRows,function(r){return r.yield;},function(r){return r.face;});
   var issuers=new Set(rows.map(function(r){return BONDS[r.bi].issuer;}).filter(Boolean)),rated=rows.filter(function(r){return ratingGroup(BONDS[r.bi].rating)!=='未取得';}).length;
   document.getElementById('dailyKpis').innerHTML=
-    '<div class="kpi"><div class="k">成交面額</div><div class="v">'+fmt(face,1)+'</div><div class="d">億元原幣'+(prev!=null?'｜較 '+esc(DATES[prev])+' '+(face-pface>=0?'+':'')+fmt(face-pface,1):'')+'</div></div>'+
+    '<div class="kpi"><div class="k">成交面額</div><div class="v">'+fmtAmt(face)+'</div><div class="d">億元原幣'+(prev!=null?'｜較 '+esc(DATES[prev])+' '+(face-pface>=0?'+':'')+fmtAmt(face-pface):'')+'</div></div>'+
     '<div class="kpi"><div class="k">加權平均成交殖利率</div><div class="v">'+pct(wy)+'</div><div class="d">'+(finite(wy)&&finite(pwy)?'較前一有成交日 '+bp((wy-pwy)*100)+' bp；券別組合可能不同':'無前期可比資料')+'</div></div>'+
     '<div class="kpi"><div class="k">成交券數</div><div class="v">'+rows.length+'</div><div class="d">去除同券跨市場重複</div></div>'+
     '<div class="kpi"><div class="k">發行公司</div><div class="v">'+issuers.size+'</div><div class="d">當日有成交公司數</div></div>';
@@ -1831,7 +1840,7 @@ function renderTenor(){
   stackedBarChart(document.getElementById('tenorVolChart'),bars,{h:220,x0:x0,x1:x1,pad:{r:84}});   // 左右留白與上方殖利率圖相同，兩圖日期才會上下對齊
   var stats=series.map(function(s){var allRows=filteredRecords().filter(function(o){return o.di>=x0&&o.di<=x1&&(S.tenorRating==='*'||tenorRatingOf(o)===S.tenorRating)&&tenorOf(o.rem)===TENORS[s.ti];}),face=allRows.reduce(function(a,o){return a+o.face;},0),first=s.pts[0],last=s.pts[s.pts.length-1];return{order:s.ti,tenor:s.name,range:TENORS[s.ti].range,face:face,wy:wavg(allRows,function(o){return o.yield;},function(o){return o.face;}),days:s.pts.length,ratio:s.pts.length+'/'+(x1-x0+1),first:first?first.y:null,last:last?last.y:null,change:first&&last?(last.y-first.y)*100:null};});
   sortableTable(document.getElementById('tenorTable'),[
-    {k:'tenor',label:'天期',l:true},{k:'range',label:'剩餘年期區間',l:true},{k:'face',label:'成交面額(億)',fmt:function(r){return fmt(r.face,1);}},
+    {k:'tenor',label:'天期',l:true},{k:'range',label:'剩餘年期區間',l:true},{k:'face',label:'成交面額(億)',fmt:function(r){return fmtAmt(r.face);}},
     {k:'wy',label:'加權殖利率',fmt:function(r){return pct(r.wy);}},{k:'ratio',label:'有成交日數／期間日數'},
     {k:'first',label:'期初殖利率',fmt:function(r){return pct(r.first);}},{k:'last',label:'期末殖利率',fmt:function(r){return pct(r.last);}},{k:'change',label:'期末－期初(bp)',fmt:function(r){return bp(r.change);}}
   ],stats,{k:'order',dir:1});
@@ -1888,7 +1897,8 @@ function issuerRows(issuer){
     latest.forEach(function(q){
       if(qLast&&q[0]<qLast)return;   // 最新公平價格檔已沒有的券（已到期／下櫃）不算在外流通
       var rem=yearsBetween(q[0],q[2]);if(!finite(rem))return;
-      list.push({bi:-1,code:q[1],name:q[7]||'',rating:q[4]||'',coupon:q[3],rem:rem,tenor:tenorOf(rem).k,
+      var mr=((DATA&&DATA.mopsRating)||(BUILTIN&&BUILTIN.mopsRating)||{})[q[1]];   // 等級欄放信評（觀測站債券評等，沒有則發行公司評等），不放櫃買曲線級別
+      list.push({bi:-1,code:q[1],name:q[7]||'',rating:mr?(mr[1]||mr[3]||''):'',coupon:q[3],rem:rem,tenor:tenorOf(rem).k,
         maturity:q[2],days:0,face:0,lastDate:'',lastYield:null,fair:q[6],fairDate:q[0],spread:null});
     });
   }
@@ -1958,7 +1968,7 @@ function renderBond(){
     '<div class="metric"><div class="mk">發行資料</div><div class="mv">'+(issueUrl?'<a href="'+esc(issueUrl)+'" target="_blank" rel="noopener noreferrer">開啟官方逐券頁</a>':'—')+'</div></div></div>';
   var face=rows.reduce(function(a,r){return a+r.face;},0),wy=wavg(rows,function(r){return r.yield;},function(r){return r.face;}),last=rows[rows.length-1]||null,latestQuote=quotes[quotes.length-1]||null,exact=last?qmap.get(DATES[last.di]):null;
   document.getElementById('bondKpis').innerHTML=
-    '<div class="kpi"><div class="k">期間成交面額</div><div class="v">'+fmt(face,1)+'</div><div class="d">億元原幣</div></div>'+
+    '<div class="kpi"><div class="k">期間成交面額</div><div class="v">'+fmtAmt(face)+'</div><div class="d">億元原幣</div></div>'+
     '<div class="kpi"><div class="k">期間加權殖利率</div><div class="v">'+pct(wy)+'</div><div class="d">'+rows.length+' 個有成交日</div></div>'+
     '<div class="kpi"><div class="k">最近成交殖利率</div><div class="v">'+pct(last&&last.yield)+'</div><div class="d">'+(last?esc(DATES[last.di]):'—')+'</div></div>'+
     '<div class="kpi"><div class="k">最新參考報價殖利率</div><div class="v">'+pct(latestQuote&&latestQuote[6])+'</div><div class="d">'+(latestQuote?esc(latestQuote[0])+'｜公平價格 '+fmt(latestQuote[5],4):'未納入公平價格檔')+'</div></div>'+
@@ -2730,7 +2740,9 @@ function renderCalc(){
     '<tr style="font-weight:600"><td colspan="5" class="l">含息價合計</td><td>'+p.dirty.toFixed(6)+'</td></tr></tbody>';
   var q0=CALC.sel?CALC.map.get(CALC.sel):null;
   if(q0){
-    var m=cPriceFromYield(+cEl('cCoupon').value,+cEl('cFreq').value,q0[6],q0[0],q0[2]);
+    var B=CALC.base||{coupon:(+q0[3]).toFixed(4),freq:'1',maturity:q0[2]};
+    var edited=Math.abs(+cEl('cCoupon').value-+B.coupon)>1e-9||cEl('cFreq').value!==B.freq||cEl('cMaturity').value!==B.maturity;
+    var m=cPriceFromYield(+B.coupon,+B.freq,q0[6],q0[0],q0[2]);   // 原券票面、付息次數與到期日，不受上方手動修改影響
     var diff=m?(m.ex-q0[5]):null;
     cEl('cCompareCard').style.display='';
     cEl('cCompare').innerHTML='<div class="metricgrid">'+
@@ -2738,7 +2750,8 @@ function renderCalc(){
       '<div class="metric"><div class="lab">櫃買公平殖利率／百元價</div><div>'+(+q0[6]).toFixed(4)+'%／'+(+q0[5]).toFixed(4)+'</div></div>'+
       '<div class="metric"><div class="lab">本公式以公平殖利率重算（交割日＝資料日）</div><div>'+(m?m.ex.toFixed(4):'—')+'</div></div>'+
       '<div class="metric"><div class="lab">差異</div><div>'+(diff==null?'—':(diff>0?'+':'')+diff.toFixed(4))+'</div></div>'+
-      '</div><div class="hint">公平價格檔之百元價由櫃買中心殖利率曲線內插後計算，另有其內部進位程序；一般差異在 ±0.01 以內，僅供交叉檢核。</div>';
+      '</div><div class="hint">公平價格檔之百元價由櫃買中心殖利率曲線內插後計算，另有其內部進位程序；一般差異在 ±0.01 以內，僅供交叉檢核。</div>'+
+      (edited?'<div class="notice" style="margin-top:8px">上方票面利率、付息次數或到期日已手動修改；本比較仍以 '+esc(CALC.sel)+' 原本的參數計算，與上方試算結果無關。<button type="button" class="btn sm" data-calc-reload="1" style="margin-left:8px">重新帶入此券參數</button></div>':'');
   }else cEl('cCompareCard').style.display='none';
 }
 function calcOptions(filter){
@@ -2754,6 +2767,7 @@ function calcPickBond(code){
     cEl('cCoupon').value=(+q[3]).toFixed(4);
     cEl('cMaturity').value=q[2];
     var mf=((DATA&&DATA.mopsRating)||(BUILTIN&&BUILTIN.mopsRating)||{})[code];cEl('cFreq').value=mf&&[2,4].indexOf(+mf[6])>=0?String(+mf[6]):'1';   // 付息次數依觀測站
+    CALC.base={coupon:cEl('cCoupon').value,freq:cEl('cFreq').value,maturity:q[2]};   // 帶入值：比較卡片一律用原券參數，並判斷使用者是否改過
     cEl('cYield').value=(+q[6]).toFixed(4);
     document.querySelector('[name=cMode][value=Y]').checked=true;
   }
@@ -2875,7 +2889,7 @@ function mountCal(id,opts){
     var ym=view.y+'-'+pad(view.m+1),start=(new Date(Date.UTC(view.y,view.m,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(view.y,view.m+1,0)).getUTCDate();
     var n=dates.filter(function(d){return d.slice(0,7)===ym;}).length;
     var h='<div class="cal-head"><span><button type="button" data-nav="-12" title="前一年">«</button> <button type="button" data-nav="-1" title="前一月">‹</button></span>'+
-      '<span>'+view.y+' 年 '+(view.m+1)+' 月<span style="color:var(--muted);font-weight:400"> · '+n+' 天有資料</span></span>'+
+      '<span>'+view.y+' 年 '+(view.m+1)+' 月<small style="display:block;color:var(--muted);font-weight:400">'+n+' 天有資料</small></span>'+
       '<span><button type="button" data-nav="1" title="後一月">›</button> <button type="button" data-nav="12" title="後一年">»</button></span></div><div class="cal-grid">';
     ['一','二','三','四','五','六','日'].forEach(function(w){h+='<div class="wd">'+w+'</div>';});
     for(var i=0;i<start;i++)h+='<div class="dd other"></div>';
@@ -2885,7 +2899,9 @@ function mountCal(id,opts){
   }
   var card=host.closest('.card');
   function hide(){pop.hidden=true;btn.setAttribute('aria-expanded','false');if(card)card.style.zIndex='';if(CAL.open===hide)CAL.open=null;}
-  function show(){if(CAL.open&&CAL.open!==hide)CAL.open();view=null;draw();pop.hidden=false;btn.setAttribute('aria-expanded','true');if(card)card.style.zIndex='80';CAL.open=hide;var sel=pop.querySelector('.dd.sel')||pop.querySelector('.dd.has');if(sel)sel.focus();}
+  function show(){if(CAL.open&&CAL.open!==hide)CAL.open();view=null;draw();pop.hidden=false;btn.setAttribute('aria-expanded','true');
+    pop.style.left='';pop.style.right='';var pr=pop.getBoundingClientRect();if(pr.right>innerWidth-8){pop.style.left='auto';pop.style.right='0';}   // 靠近畫面右緣（或字級放大）時改成靠右對齊，避免超出畫面
+    if(card)card.style.zIndex='80';CAL.open=hide;var sel=pop.querySelector('.dd.sel')||pop.querySelector('.dd.has');if(sel)sel.focus();}
   function pick(d){hide();opts.onPick(d);}
   btn.onclick=function(e){e.stopPropagation();pop.hidden?show():hide();};
   pop.onclick=function(e){e.stopPropagation();var t=e.target.closest('[data-nav],[data-d],[data-latest]');if(!t)return;
@@ -2974,6 +2990,7 @@ function init(){
   document.getElementById('cYield').addEventListener('input',function(){document.querySelector('[name=cMode][value=Y]').checked=true;renderCalc();});
   document.getElementById('cPrice').addEventListener('input',function(){document.querySelector('[name=cMode][value=P]').checked=true;renderCalc();});
   document.querySelectorAll('[name=cMode]').forEach(function(r){r.addEventListener('change',renderCalc);});
+  document.getElementById('cCompare').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&CALC.sel)calcPickBond(CALC.sel);});   // 還原原券帶入值
   (function(){
     var today=localISO();
     document.getElementById('cSettle').value=today;
