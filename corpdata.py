@@ -822,6 +822,8 @@ def build_payload(records, quotes, bondmeta, src_label,
         iss_c = issues.get(c) or {}
         b["coupon"] = (q["coupon"] if q and q.get("coupon") is not None
                        else iss_c.get("coupon") if not iss_c.get("missing") else None)
+        if b["coupon"] is not None and not (0 <= b["coupon"] < 100):
+            b["coupon"] = None      # 櫃買 OpenAPI 對部分國際債的票面利率填 999.999999（無資料代碼），不可當成利率
         # 信評：公開資訊觀測站債券發行資料（每月申報，含評等變動）優先於 bonds.json 底稿；
         # 底稿是 2026-08 的快照，之後的升降評（例：B501A5 遠東新 2026-08-24 twA → twA+）不會反映
         e = ratings.get(c)
