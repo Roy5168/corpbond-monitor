@@ -657,7 +657,7 @@ def main(argv):
         exit_if_net_issues()
         return
     if state["skipped"]:
-        print(f"  （{state['skipped']} 筆日檔資料列缺殖利率或剩餘年期，未納入）")
+        print(f"  （{state['skipped']} 筆日檔資料列面額為 0 或缺剩餘年期，未納入）")
     print(f"\n交易明細：新增 {state['added']} 筆、更新 {state['updated']} 筆，"
           f"資料檔共 {len(state['records'])} 筆（{cd.STORE}）")
     print(f"公平價格：新增 {state['qadded']} 筆、更新 {state['qupdated']} 筆，"
