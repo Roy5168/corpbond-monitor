@@ -47,6 +47,19 @@ def _ssl_context():
 
 SSL_CTX = _ssl_context()
 
+
+# 公開資訊觀測站 mopsov.twse.com.tw 約 2026-11-28 起只接受 TLS 1.2 的 AES256-GCM-SHA384
+# （RSA 金鑰交換、無前向保密）；Python 預設套件不含這組，握手被拒（SSLV3_ALERT_HANDSHAKE_FAILURE，
+# 本機與 GitHub 皆重現，11 月信評月報因此下載失敗）。只對觀測站另建 context 補上這兩組 RSA-GCM 套件，
+# 憑證與主機名稱照常完整驗證；櫃買仍用預設 SSL_CTX。
+def _mops_ssl_context():
+    ctx = _ssl_context()
+    ctx.set_ciphers(":".join(c["name"] for c in ctx.get_ciphers()) + ":AES256-GCM-SHA384:AES128-GCM-SHA256")
+    return ctx
+
+
+MOPS_SSL_CTX = _mops_ssl_context()
+
 BASE = "https://www.tpex.org.tw/storage/bond_zone/tradeinfo/govbond"
 FAIR_BASE = "https://www.tpex.org.tw/storage/bloomberg"
 FILE_CODE = {cd.MARKETS[0]: "BDdcs001", cd.MARKETS[1]: "BDdys01a"}
@@ -257,7 +270,7 @@ def post(url: str, fields: dict, timeout=240, retries=3):
         req = urllib.request.Request(url, data=data, headers={"User-Agent": UA,
                                      "Content-Type": "application/x-www-form-urlencoded"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            with urllib.request.urlopen(req, timeout=timeout, context=MOPS_SSL_CTX) as resp:
                 return resp.read()
         except (urllib.error.HTTPError,) + TRANSIENT as e:
             last = e
