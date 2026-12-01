@@ -149,8 +149,9 @@ def parse_daily_xls(blob: bytes, market: str, expect_date: str | None = None):
                        yhi=num(v[9]), ylo=num(v[10]), yavg=num(v[11]),
                        amt=None if amt is None else amt / 1e8,
                        face=num(v[15]), trades=0, spread=None)
-        # 網頁端要求 face>0、殖利率與剩餘年期為數值，缺一就跳過（與彙整檔的略過規則一致）
-        if row["face"] is None or row["face"] <= 0 or row["yavg"] is None or row["rem"] is None:
+        # 面額>0、剩餘年期為數值才收。殖利率空白（日檔為「-」，多為外幣國際債）照收：
+        # 面額與筆數計入，殖利率留空、網頁殖利率統計不納入（V1.9.4 起；以前整筆略過會漏列成交）
+        if row["face"] is None or row["face"] <= 0 or row["rem"] is None:
             skipped += 1
             continue
         if row["ylo"] is None:
@@ -224,28 +225,26 @@ def yield_from_price(coupon, freq, ex_price, settle, maturity):
     return (lo + hi) / 2
 
 
-# 官方殖利率欄偶爾有明顯錯值（例：B94654 於 2026-08 列 4.07%，與公平價格反推的
-# 2.38% 差 1.7%）。以「與價格反推值差超過 1%」認定為資料錯誤、改用反推值；
-# 門檻取 1% 是因為分次還本／可提前買回的結構券用一次還本公式反推本來就會差
-# 0.3%～0.7%（2026-08-26 實測 17 檔），那些官方值是對的，不能動。
+# 官方殖利率與「公平價格以一次還本公式反推」的殖利率相差超過 1 個百分點時只標示、不改寫。
+# V1.9.3 以前會改用反推值，但分次還本券（例：B801AP P09中鋼1B 官方 1.97%、反推 0.96%）
+# 差距會在 1% 上下游移，改寫反而把正確的官方數字換掉（2026-11-30 實例）。
+# 一律保留官方值；反推值另行內嵌（網頁顯示 ⚠ 與提示），不能視為同一個官方數字。
 FAIR_YIELD_TOL = 1.0
 
 
-def sanitize_fair_yield(row):
-    """檢查一筆公平價格的殖利率欄；有修正時回傳原值，否則回傳 None。"""
+def fair_yield_check(row):
+    """回傳一次還本公式反推的殖利率（與官方值差超過 FAIR_YIELD_TOL 時），否則 None；不修改 row。"""
     from datetime import date
 
     try:
         settle = date.fromisoformat(row["d"])
         mat = date.fromisoformat(row["maturity"])
-    except ValueError:
+    except (ValueError, TypeError):
         return None
     implied = yield_from_price(row["coupon"], 1, row["fair"], settle, mat)
-    if implied is None or abs(implied - row["yld"]) <= FAIR_YIELD_TOL:
+    if implied is None or row["yld"] is None or abs(implied - row["yld"]) <= FAIR_YIELD_TOL:
         return None
-    official = row["yld"]
-    row["yld"] = rnd(implied, 4)
-    return official
+    return rnd(implied, 4)
 
 
 # ────────────── 讀取：櫃買公平價格 CSV（Big5） ──────────────
@@ -255,8 +254,8 @@ FAIR_TITLE = "公司債及金融債公平價格"
 def parse_fair_csv(blob: bytes, expect_date: str | None = None):
     """解析 bndcrvpx_YYYYMMDD.csv。休市日拿到的不是這份 CSV，回 (None, [], [])。
 
-    回傳 (資料日, 資料列, 修正清單)；修正清單是 (券號, 官方殖利率, 修正後) 的
-    tuple，列出殖利率欄與公平價格明顯矛盾、已改用公式反推值的券。
+    回傳 (資料日, 資料列, 差異清單)；差異清單是 (券號, 官方殖利率, 公式反推值) 的
+    tuple，列出官方殖利率與公平價格反推值相差超過 1 個百分點的券（官方值不改）。
     """
     import io
 
@@ -290,9 +289,9 @@ def parse_fair_csv(blob: bytes, expect_date: str | None = None):
                          name=str(r[1]).strip(), issuer=""))
     fixed = []
     for row in rows:
-        official = sanitize_fair_yield(row)
-        if official is not None:
-            fixed.append((row["code"], official, row["yld"]))
+        implied = fair_yield_check(row)
+        if implied is not None:
+            fixed.append((row["code"], row["yld"], implied))
     return day, rows, fixed
 
 
@@ -913,7 +912,8 @@ def build_payload(records, quotes, bondmeta, src_label,
     issuer_map = {c: canon(c, n) for c, n in issuer_map.items()}
     issuer_of = {c: canon(c, n) for c, n in issuer_of.items()}
     qrows = [[q["d"], q["code"], q["maturity"], q["coupon"], q["curve"],
-              q["fair"], q["yld"], q["name"], canon(q["code"], q["issuer"] or issuer_of.get(q["code"], ""))]
+              q["fair"], q["yld"], q["name"], canon(q["code"], q["issuer"] or issuer_of.get(q["code"], "")),
+              fair_yield_check(q)]   # 第 10 欄：官方殖利率與公式反推差逾 1% 時的反推值（只標示，不取代官方值）
              for q in sorted(embed, key=lambda q: (q["d"], q["code"]))]
 
     currency_face = {}

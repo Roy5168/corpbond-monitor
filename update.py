@@ -147,9 +147,9 @@ def fetch_fair(d: date):
     except Exception as e:                            # noqa: BLE001
         print(f"  ! {d} 公平價格解析失敗：{e}")
         return [], True
-    for code, official, corrected in fixed:
-        print(f"  ! {d} {code} 官方殖利率欄 {official}% 與公平價格不符，"
-              f"已依公式改為 {corrected}%")
+    for code, official, implied in fixed:
+        print(f"  ! {d} {code} 官方殖利率 {official}% 與公平價格以一次還本公式反推的 {implied}% "
+              f"差逾 1 個百分點（保留官方值，網頁標示 ⚠）")
     if not day:
         print(f"  ! {d} 公平價格下載到非預期內容（可能是維護頁）；下次執行會自動補抓")
         return [], True
