@@ -1255,7 +1255,7 @@ function fillCurrency(){
 }
 function updateFilterNote(){
   var recs=filteredRecords(),bs=new Set(recs.map(function(o){return o.bi;})),iss=new Set(Array.from(bs).map(function(i){return BONDS[i].issuer;}).filter(Boolean));
-  document.getElementById('filterNote').textContent='目前篩選：'+fmt(recs.reduce(function(a,o){return a+o.face;},0),1)+' 億元原幣｜'+bs.size+' 檔券｜'+iss.size+' 家發行公司';
+  document.getElementById('filterNote').textContent=(function(t){return'目前篩選：'+amtV(t)+' '+amtU(t)+'原幣｜';})(recs.reduce(function(a,o){return a+o.face;},0))+bs.size+' 檔券｜'+iss.size+' 家發行公司';
 }
 function latestDateForFilter(){
   for(var i=ND-1;i>=0;i--)if(recordsOn(i).length)return i;
@@ -1345,7 +1345,7 @@ function stackedBarChart(host,bars,opts){
   drawGrid(f,niceTicks(0,hi,4),function(v){return fmt(v,0);},sy,dateTicks(sx,x0,x1));
   var bw=Math.max(2,Math.min(10,f.iw/(x1-x0+1)-1.5)),hits=[];
   bars.forEach(function(b){var base=0;b.v.forEach(function(v,k){if(!v)return;var y0=sy(base+v),y1=sy(base);f.svg.appendChild(E('rect',{x:sx(b.x)-bw/2,y:y0,width:bw,height:Math.max(1,y1-y0),rx:1,fill:cssv(TENORS[k].c)}));base+=v;});hits.push({x:sx(b.x),y:sy(base),p:{x:b.x,y:base,v:b.v}});});
-  pointHover(f,hits,function(h){var lines=['<b>'+esc(DATES[h.p.x])+'</b>'];h.p.v.forEach(function(v,i){if(v)lines.push(esc(TENORS[i].k)+'：'+fmt(v,1)+' 億');});return lines.join('<br>');});
+  pointHover(f,hits,function(h){var lines=['<b>'+esc(DATES[h.p.x])+'</b>'];h.p.v.forEach(function(v,i){if(v)lines.push(esc(TENORS[i].k)+'：'+faceU(v,1,'億'));});return lines.join('<br>');});
 }
 function legendHtml(items){return items.map(function(x){return'<span><i style="background:'+esc(cssv(x.color)||x.color)+'"></i>'+esc(x.name)+'</span>';}).join('');}
 
@@ -1652,8 +1652,8 @@ function weekHighlights(st){
   if(tmax&&tmax.face>0)out.push({h:'成交集中於 <b>'+esc(tmax.k)+'</b> '+faceU(tmax.face,1,'億')+'（'+fmt(tmax.share,1)+'%）'+spTxt.replace(/(中位數 )(\S+ bp)/,'$1<b>$2</b>')+'。',
     t:'成交集中於 '+tmax.k+' '+faceU(tmax.face,1,'億')+'（'+fmt(tmax.share,1)+'%）'+spTxt+'。'});
   var nw=rows.filter(function(r){return r.flag==='新發行';});
-  if(nw.length)out.push({h:'新發行券 <b>'+nw.length+' 檔</b>成交共 <b>'+fmt(nw.reduce(function(a,r){return a+r.face;},0),1)+' 億</b>：'+nw.slice(0,4).map(function(r){return bl(r)+' '+faceU(r.face,1,'億')+' @'+pct(r.yield);}).join('、')+(nw.length>4?' 等':'')+'。',
-    t:'新發行券 '+nw.length+' 檔成交共 '+fmt(nw.reduce(function(a,r){return a+r.face;},0),1)+' 億：'+nw.slice(0,4).map(function(r){return r.code+' '+r.name+' '+faceU(r.face,1,'億')+' @'+pct(r.yield);}).join('、')+(nw.length>4?' 等':'')+'。'});
+  if(nw.length)out.push({h:'新發行券 <b>'+nw.length+' 檔</b>成交共 <b>'+faceU(nw.reduce(function(a,r){return a+r.face;},0),1,'億')+'</b>：'+nw.slice(0,4).map(function(r){return bl(r)+' '+faceU(r.face,1,'億')+' @'+pct(r.yield);}).join('、')+(nw.length>4?' 等':'')+'。',
+    t:'新發行券 '+nw.length+' 檔成交共 '+faceU(nw.reduce(function(a,r){return a+r.face;},0),1,'億')+'：'+nw.slice(0,4).map(function(r){return r.code+' '+r.name+' '+faceU(r.face,1,'億')+' @'+pct(r.yield);}).join('、')+(nw.length>4?' 等':'')+'。'});
   var cm=rows.filter(function(r){return finite(r.chg)&&r.face>=1&&r.prevDate>=addDays(W.lo,-90);}).sort(function(a,b){return Math.abs(b.chg)-Math.abs(a.chg);})[0];
   if(cm)out.push({h:'殖利率較前次成交變動最大（面額 1 億以上、前次成交在 90 日內）：'+bl(cm)+' <b>'+bp(cm.chg)+' bp</b>（'+esc(cm.prevDate)+' '+pct(cm.prevYield)+' → 本週 '+pct(cm.yield)+'）。',
     t:'殖利率較前次成交變動最大（面額 1 億以上、前次成交在 90 日內）：'+cm.code+' '+cm.name+' '+bp(cm.chg)+' bp（'+cm.prevDate+' '+pct(cm.prevYield)+' → 本週 '+pct(cm.yield)+'）。'});
@@ -1862,10 +1862,10 @@ function renderTenor(){
   document.getElementById('tenorLegend').innerHTML=series.map(function(s){
     return'<span class="tog" role="button" tabindex="0" aria-pressed="'+(!hidden.has(s.name))+'" data-tenor="'+esc(s.name)+'" title="點選以顯示或隱藏此天期"><i style="background:'+esc(cssv(s.color)||s.color)+'"></i>'+esc(s.name)+'</span>';
   }).join('')+(hidden.size?'<button type="button" class="lnk" data-tenor-all="1">全部顯示</button>':'');
-  timeChart(document.getElementById('tenorChart'),series.filter(function(s){return !hidden.has(s.name);}).map(function(s){return Object.assign({},s,{maxGap:3});}),{h:310,x0:x0,x1:x1,tip:function(h){return'<b>'+esc(DATES[h.p.x])+'</b><br>'+esc(h.s.name)+'：'+pct(h.p.y)+'<br>面額 '+fmt(h.p.v,1)+' 億';}});
+  timeChart(document.getElementById('tenorChart'),series.filter(function(s){return !hidden.has(s.name);}).map(function(s){return Object.assign({},s,{maxGap:3});}),{h:310,x0:x0,x1:x1,tip:function(h){return'<b>'+esc(DATES[h.p.x])+'</b><br>'+esc(h.s.name)+'：'+pct(h.p.y)+'<br>面額 '+faceU(h.p.v,1,'億');}});
   var bars=[];for(var d=x0;d<=x1;d++){var sums=TENORS.map(function(){return 0;});tenorRecordsOn(d).forEach(function(o){sums[TENORS.indexOf(tenorOf(o.rem))]+=o.face;});if(sums.some(function(v){return v>0;}))bars.push({x:d,v:sums});}
   stackedBarChart(document.getElementById('tenorVolChart'),bars,{h:220,x0:x0,x1:x1,pad:{r:84}});   // 左右留白與上方殖利率圖相同，兩圖日期才會上下對齊
-  var stats=series.map(function(s){var allRows=filteredRecords().filter(function(o){return o.di>=x0&&o.di<=x1&&(S.tenorRating==='*'||tenorRatingOf(o)===S.tenorRating)&&tenorOf(o.rem)===TENORS[s.ti];}),face=allRows.reduce(function(a,o){return a+o.face;},0),first=s.pts[0],last=s.pts[s.pts.length-1];return{order:s.ti,tenor:s.name,range:TENORS[s.ti].range,face:face,wy:wavg(allRows,function(o){return o.yield;},function(o){return o.face;}),days:s.pts.length,ratio:s.pts.length+'/'+(x1-x0+1),first:first?first.y:null,last:last?last.y:null,change:first&&last?(last.y-first.y)*100:null};});
+  var stats=series.map(function(s){var allRows=filteredRecords().filter(function(o){return o.di>=x0&&o.di<=x1&&(S.tenorRating==='*'||tenorRatingOf(o)===S.tenorRating)&&tenorOf(o.rem)===TENORS[s.ti];}),face=allRows.reduce(function(a,o){return a+o.face;},0),first=s.pts[0],last=s.pts[s.pts.length-1];return{order:s.ti,tenor:s.name,range:TENORS[s.ti].range,face:face,wy:wavg(allRows,function(o){return o.yield;},function(o){return o.face;}),days:new Set(allRows.map(function(o){return o.di;})).size,ratio:new Set(allRows.map(function(o){return o.di;})).size+'/'+(x1-x0+1),first:first?first.y:null,last:last?last.y:null,change:first&&last?(last.y-first.y)*100:null};});
   sortableTable(document.getElementById('tenorTable'),[
     {k:'tenor',label:'天期',l:true},{k:'range',label:'剩餘年期區間',l:true},{k:'face',label:'成交面額(億)',fmt:function(r){return fmtAmt(r.face);}},
     {k:'wy',label:'加權殖利率',fmt:function(r){return pct(r.wy);}},{k:'ratio',label:'有成交日數／期間日數'},
@@ -1913,7 +1913,7 @@ function issuerRows(issuer){
       maturity:b.maturityDate||'',days:rows.length,
       face:rows.reduce(function(a,r){return a+r.face;},0),
       lastDate:last?DATES[last.di]:'',lastYield:last?last.yield:null,
-      fair:lq?lq[6]:null,fairDate:lq?lq[0]:'',
+      fair:lq?lq[6]:null,fairImp:lq&&finite(lq[9])?lq[9]:null,fairDate:lq?lq[0]:'',
       spread:(function(){if(!last)return null;var d=DATES[last.di],sq=q.find(function(x){return x[0]===d;});return sq&&finite(last.yield)?(last.yield-sq[6])*100:null;})()};   // 與「成交當日」參考報價相減，不跨日
   }).filter(function(r){return r.days>0;});
   if(!S.issuerTraded){
@@ -1926,7 +1926,7 @@ function issuerRows(issuer){
       var rem=yearsBetween(q[0],q[2]);if(!finite(rem))return;
       var mr=((DATA&&DATA.mopsRating)||(BUILTIN&&BUILTIN.mopsRating)||{})[q[1]];   // 等級欄放信評（觀測站債券評等，沒有則發行公司評等），不放櫃買曲線級別
       list.push({bi:-1,code:q[1],name:q[7]||'',rating:mr?(mr[1]||mr[3]||''):'',coupon:q[3],rem:rem,tenor:tenorOf(rem).k,
-        maturity:q[2],days:0,face:0,lastDate:'',lastYield:null,fair:q[6],fairDate:q[0],spread:null});
+        maturity:q[2],days:0,face:0,lastDate:'',lastYield:null,fair:q[6],fairImp:finite(q[9])?q[9]:null,fairDate:q[0],spread:null});
     });
   }
   return list.sort(function(a,b){return a.rem-b.rem;});
@@ -1963,7 +1963,7 @@ function renderIssuer(issuer){
     {k:'maturity',label:'到期日',l:true,fmt:function(r){return esc(r.maturity||'—');}},
     {k:'lastDate',label:'最近成交日',l:true,fmt:function(r){return esc(r.lastDate||'—');}},
     {k:'lastYield',label:'最近成交殖利率(%)',fmt:function(r){return finite(r.lastYield)?r.lastYield.toFixed(4):'—';}},
-    {k:'fair',label:'最新參考報價(%)',fmt:function(r){return finite(r.fair)?r.fair.toFixed(4):'—';}},
+    {k:'fair',label:'最新參考報價(%)',html:true,fmt:function(r){return fyHtml(r.fair,r.fairImp);}},
     {k:'spread',label:'成交－參考(bp)',fmt:function(r){return bp(r.spread);}},
     {k:'face',label:'期間成交面額(億)',fmt:function(r){return fmtFace(r.face,2);}},
     {k:'days',label:'有成交日數'}
@@ -1973,7 +1973,7 @@ function renderBond(){
   var pick=document.getElementById('bPick');
   if(S.bond<0||!BONDS[S.bond]){
     var q0=S.selCode?CALC.map.get(S.selCode):null;
-    document.getElementById('bondIdentity').innerHTML=q0?'<div class="metricgrid"><div class="metric"><div class="mk">債券</div><div class="mv"><b>'+esc(q0[1])+'</b>｜'+esc(q0[7]||'—')+'</div></div><div class="metric"><div class="mk">發行公司</div><div class="mv">'+esc(q0[8]||'—')+'</div></div>'+(ESG[q0[1]]?'<div class="metric"><div class="mk">ESG 債券</div><div class="mv">'+esc(ESG[q0[1]][0])+(ESG[q0[1]][1]?'（'+esc(ESG[q0[1]][1])+'）':'')+'</div></div>':'')+'<div class="metric"><div class="mk">票面利率／到期日</div><div class="mv">'+(+q0[3]).toFixed(4)+'%｜'+esc(q0[2])+'</div></div><div class="metric"><div class="mk">公平價格（'+esc(q0[0])+'）</div><div class="mv">'+(+q0[5]).toFixed(4)+'｜殖利率 '+(+q0[6]).toFixed(4)+'%</div></div></div><div class="notice">此券在本工具資料期間內沒有成交紀錄，以下成交圖表為空；可切換到「理論價格計算」帶入此券參數。</div>':'<div class="empty">目前篩選沒有可檢視債券</div>';
+    document.getElementById('bondIdentity').innerHTML=q0?'<div class="metricgrid"><div class="metric"><div class="mk">債券</div><div class="mv"><b>'+esc(q0[1])+'</b>｜'+esc(q0[7]||'—')+'</div></div><div class="metric"><div class="mk">發行公司</div><div class="mv">'+esc(q0[8]||'—')+'</div></div>'+(ESG[q0[1]]?'<div class="metric"><div class="mk">ESG 債券</div><div class="mv">'+esc(ESG[q0[1]][0])+(ESG[q0[1]][1]?'（'+esc(ESG[q0[1]][1])+'）':'')+'</div></div>':'')+'<div class="metric"><div class="mk">票面利率／到期日</div><div class="mv">'+(+q0[3]).toFixed(4)+'%｜'+esc(q0[2])+'</div></div><div class="metric"><div class="mk">公平價格（'+esc(q0[0])+'）</div><div class="mv">'+(+q0[5]).toFixed(4)+'｜殖利率 '+fyHtml(+q0[6],q0[9],'%')+'</div></div></div><div class="notice">此券在本工具資料期間內沒有成交紀錄，以下成交圖表為空；可切換到「理論價格計算」帶入此券參數。</div>':'<div class="empty">目前篩選沒有可檢視債券</div>';
     if(q0){renderIssuer(q0[8]||'');document.getElementById('bondKpis').innerHTML='';['bondYieldChart','bondVolChart'].forEach(function(id){document.getElementById(id).innerHTML='<div class="empty">無成交資料</div>';});document.getElementById('bondTable').innerHTML='';return;}
     document.getElementById('bondKpis').innerHTML='';
     ['bondYieldChart','bondVolChart'].forEach(function(id){document.getElementById(id).innerHTML='<div class="empty">無資料</div>';});
@@ -2004,7 +2004,7 @@ function renderBond(){
   var qpts=quotes.map(function(q){var di=DATES.indexOf(q[0]);return di>=0?{x:di,y:q[6],fair:q[5],curve:q[4]}:null;}).filter(Boolean);
   var fair={name:'櫃買中心參考報價',short:'參考',color:'--a-cold',pts:qpts,dash:'5 4',maxGap:5,r:4};
   document.getElementById('bondLegend').innerHTML=legendHtml([{name:'成交殖利率',color:'--a-bond'},{name:'櫃買中心參考報價殖利率',color:'--a-cold'}]);
-  timeChart(document.getElementById('bondYieldChart'),[own,fair],{h:300,tip:function(h){var d=DATES[h.p.x];if(h.s===fair)return'<b>'+esc(d)+'</b><br>參考報價殖利率 '+pct(h.p.y)+'<br>公平價格 '+fmt(h.p.fair,4)+'｜'+esc(h.p.curve);return'<b>'+esc(d)+'</b><br>成交殖利率 '+pct(h.p.y)+'<br>面額 '+fmt(h.p.v,1)+' 億';}});
+  timeChart(document.getElementById('bondYieldChart'),[own,fair],{h:300,tip:function(h){var d=DATES[h.p.x];if(h.s===fair)return'<b>'+esc(d)+'</b><br>參考報價殖利率 '+pct(h.p.y)+'<br>公平價格 '+fmt(h.p.fair,4)+'｜'+esc(h.p.curve);return'<b>'+esc(d)+'</b><br>成交殖利率 '+pct(h.p.y)+'<br>面額 '+faceU(h.p.v,1,'億');}});
   var bars=rows.map(function(r){var v=TENORS.map(function(){return 0;});v[TENORS.indexOf(tenorOf(r.rem))]=r.face;return{x:r.di,v:v};});
   stackedBarChart(document.getElementById('bondVolChart'),bars,{h:190});
   var tableRows=rows.map(function(r){var q=qmap.get(DATES[r.di]);return Object.assign({},r,{date:DATES[r.di],fair:q?q[6]:null,fairImp:q&&finite(q[9])?q[9]:null,fairPrice:q?q[5]:null,curve:q?q[4]:null,spread:q&&finite(r.yield)?(r.yield-q[6])*100:null});});

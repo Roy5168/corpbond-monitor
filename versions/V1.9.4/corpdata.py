@@ -162,6 +162,8 @@ def parse_daily_xls(blob: bytes, market: str, expect_date: str | None = None):
             row["pavg"] = 0.0
         if row["dur"] is None:
             row["dur"] = 0.0
+        if row["amt"] is None:            # 與 read_store 一致（金額空白視為 0），內嵌 JSON 才不會出現 null
+            row["amt"] = 0.0
         rows.append(canon(row))
     return day, rows, skipped
 
