@@ -5087,7 +5087,7 @@
  "B99201": {
   "issuer": "三商美邦",
   "issuerCode": "2867",
-  "name": "P03三商1",
+  "name": "P03玉壽1",
   "issue": "2014-12-29",
   "maturity": null,
   "tenor": 99.0,
@@ -5096,7 +5096,7 @@
  "B99202": {
   "issuer": "三商美邦",
   "issuerCode": "2867",
-  "name": "P05三商1",
+  "name": "P05玉壽1",
   "issue": "2016-11-24",
   "maturity": null,
   "tenor": 99.0,
@@ -5105,7 +5105,7 @@
  "B99203": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P10三商1",
+  "name": "P10玉壽1",
   "issue": "2021-09-10",
   "maturity": null,
   "tenor": 99.0,
@@ -5114,7 +5114,7 @@
  "B99205": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P13三商1B",
+  "name": "P13玉壽1B",
   "issue": "2024-09-27",
   "maturity": "2034-09-27",
   "tenor": 10.0,
@@ -5123,7 +5123,7 @@
  "B99204": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P13三商1A",
+  "name": "P13玉壽1A",
   "issue": "2024-09-27",
   "maturity": "2034-09-27",
   "tenor": 10.0,
@@ -5132,7 +5132,7 @@
  "B99206": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P13三商2",
+  "name": "P13玉壽2",
   "issue": "2024-11-11",
   "maturity": "2034-11-11",
   "tenor": 10.0,
@@ -5141,7 +5141,7 @@
  "B99207": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P14三商1",
+  "name": "P14玉壽1",
   "issue": "2025-04-24",
   "maturity": "2035-04-24",
   "tenor": 10.0,
@@ -5150,7 +5150,7 @@
  "B99209": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P14三商2B",
+  "name": "P14玉壽2B",
   "issue": "2025-08-06",
   "maturity": "2035-08-06",
   "tenor": 10.0,
@@ -5159,7 +5159,7 @@
  "B99208": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P14三商2A",
+  "name": "P14玉壽2A",
   "issue": "2025-08-06",
   "maturity": "2035-08-06",
   "tenor": 10.0,
@@ -5168,7 +5168,7 @@
  "B99210": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P14三商3",
+  "name": "P14玉壽3",
   "issue": "2025-10-23",
   "maturity": "2035-10-23",
   "tenor": 10.0,
@@ -5177,7 +5177,7 @@
  "B99212": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P14三商4B",
+  "name": "P14玉壽4B",
   "issue": "2025-12-30",
   "maturity": "2035-12-30",
   "tenor": 10.0,
@@ -5186,7 +5186,7 @@
  "B99211": {
   "issuer": "三商壽",
   "issuerCode": "2867",
-  "name": "P14三商4A",
+  "name": "P14玉壽4A",
   "issue": "2025-12-30",
   "maturity": "2035-12-30",
   "tenor": 10.0,
@@ -15029,624 +15029,687 @@
   "tenor": 1.0,
   "coupon": 14.9
  },
- "B401DQ": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "G110AT": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19204": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B85410": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B95122": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F06706": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B63528": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B618BT": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F16203": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B702AR": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B9AT01": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B64611": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F16608": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F20601": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B712FV": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F05448": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B95552": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B50166": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18925": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B9A503": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B63110": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B64487": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B20163": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F10724": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B85407": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B644BB": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F20001": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903XC": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19103": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B69109": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F16610": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B402BE": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B91013": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F08719": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F10726": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B87501": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F15304": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B618BZ": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18926": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F14254": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F14251": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F11320": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B401DD": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B9AN01": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F20301": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19104": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B99904": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B30441": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18928": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19301": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903XN": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B618C9": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "G13433": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F02276": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F07407": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903YD": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18717": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B20165": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B92356": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F13777": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903Y9": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B95457": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903WP": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B99906": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B71310": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B644CL": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B30444": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19601": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B50167": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F10317": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F02662": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B402B8": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F11318": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "G19983": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19502": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B6A303": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F16202": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B84810": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B402BC": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B702AN": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B20161": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F12204": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B9AD04": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B702AG": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F20501": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F14247": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B92355": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F07408": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F05833": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F02285": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19205": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B644CG": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19302": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B50173": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B9A505": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F13418": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B97630": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B20159": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903XG": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F02661": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B50163": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B98909": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B69801": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B95121": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18927": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F02275": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19801": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903WV": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F11319": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "G139AF": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F06804": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B644BV": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B67006": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903YS": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F14252": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F20701": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18715": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F14623": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B97920": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18923": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F15309": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903Y6": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B618C6": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B92357": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B801AL": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903WS": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F13774": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F19203": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F10324": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F16609": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F10325": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F18924": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F20401": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B618BQ": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B99903": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F03245": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B644C1": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F17603": {
-  "missing": true,
-  "checked": "2026-12-01"
+ "B69207": {
+  "issuer": "新美齊",
+  "issuerCode": "2442",
+  "name": "P15新美齊1",
+  "issue": "2026-12-10",
+  "maturity": "2031-12-10",
+  "tenor": 5.0,
+  "coupon": 2.76
+ },
+ "B86709": {
+  "issuer": "聯上",
+  "issuerCode": "4113",
+  "name": "P15聯上3",
+  "issue": "2026-12-08",
+  "maturity": "2031-12-08",
+  "tenor": 5.0,
+  "coupon": 2.76
+ },
+ "B9AR05": {
+  "issuer": "元大期貨",
+  "issuerCode": "6023",
+  "name": "P15元大期4",
+  "issue": "2026-12-10",
+  "maturity": "2031-12-10",
+  "tenor": 5.0,
+  "coupon": 3.23
+ },
+ "G12815": {
+  "issuer": "凱基銀行",
+  "issuerCode": "2837",
+  "name": "P15凱基銀1",
+  "issue": "2026-12-08",
+  "maturity": null,
+  "tenor": 99.0,
+  "coupon": 5.0
+ },
+ "G11851": {
+  "issuer": "兆豐銀行",
+  "issuerCode": "5843",
+  "name": "P15兆豐銀2",
+  "issue": "2026-12-08",
+  "maturity": "2029-12-08",
+  "tenor": 3.0,
+  "coupon": 2.4
+ },
+ "F012JG": {
+  "issuer": "中信銀",
+  "issuerCode": "5841",
+  "name": "S26CTBC166",
+  "issue": "2026-12-07",
+  "maturity": "2027-12-13",
+  "tenor": 1.0,
+  "coupon": 11.83
+ },
+ "F012JH": {
+  "issuer": "中信銀",
+  "issuerCode": "5841",
+  "name": "S26CTBC167",
+  "issue": "2026-12-07",
+  "maturity": "2027-12-13",
+  "tenor": 1.0,
+  "coupon": 11.75
  },
  "F11205": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
- "F09304": {
+ "B903WV": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
- "F13773": {
+ "B69109": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
- "B618BW": {
+ "B9AT01": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
- "F05832": {
+ "G110AT": {
   "missing": true,
-  "checked": "2026-12-01"
- },
- "F20101": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B93542": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F10326": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F05831": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B903YP": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "G189AM": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "F13772": {
-  "missing": true,
-  "checked": "2026-12-01"
- },
- "B801AQ": {
-  "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
  "G13505": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
+ },
+ "B903WS": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F10726": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B618BZ": {
+  "missing": true,
+  "checked": "2026-12-08"
  },
  "F18713": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
  },
- "B50168": {
+ "F05833": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
+ },
+ "F19205": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18715": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B87501": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B95121": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F10317": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18925": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F20101": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F16202": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B91013": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B618BW": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F14251": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F12204": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B95457": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19204": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F13418": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B97920": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B85407": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18928": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18927": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B85410": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B702AR": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F13774": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F05831": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F20501": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903Y9": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F02285": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B644BB": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B99903": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903YP": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18924": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F15309": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B20165": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B712FV": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B98909": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19801": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B644CL": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B50163": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F02275": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B9AD04": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F20401": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B92356": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F06706": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903YD": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B402BE": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18923": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903WP": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903YS": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F10326": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B9A505": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F02276": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F20301": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F20701": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B30441": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18717": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "G139AF": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B6A303": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F07407": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19103": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F10325": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903XN": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B644C1": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B97630": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B95122": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "G13433": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B99904": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F13773": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F13777": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B402B8": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903XG": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B9AN01": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B401DD": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B92355": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903XC": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B20161": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B618C9": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F10724": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F16203": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B801AQ": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F09304": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F16608": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B618BT": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19502": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B84810": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B50166": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F06804": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "G189AM": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F03245": {
+  "missing": true,
+  "checked": "2026-12-08"
  },
  "F13776": {
   "missing": true,
-  "checked": "2026-12-01"
+  "checked": "2026-12-08"
+ },
+ "F20001": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B702AN": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F15304": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B644BV": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B30444": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F18926": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19601": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F17603": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B20163": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B702AG": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F16609": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F05832": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B69801": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B67006": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B95552": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F14623": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B63528": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B801AL": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F11318": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19104": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F14254": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B9A503": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B402BC": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B618BQ": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F11319": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "G19983": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B401DQ": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B50167": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F16610": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B64611": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B92357": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19302": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19203": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B99906": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F20601": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F11320": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F08719": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F14247": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B50173": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B903Y6": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B63110": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F07408": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F10324": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B93542": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B644CG": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B64487": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B71310": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F02662": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F05448": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B50168": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B618C6": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F14252": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F13772": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F02661": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "F19301": {
+  "missing": true,
+  "checked": "2026-12-08"
+ },
+ "B20159": {
+  "missing": true,
+  "checked": "2026-12-08"
  }
 }
