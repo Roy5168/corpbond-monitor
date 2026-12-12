@@ -8,7 +8,7 @@
 "standard": "SLBP",
 "currency": "新台幣",
 "amount": "80",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "140201": {
 "name": "遠東新E1永",
@@ -19,7 +19,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "140202": {
 "name": "遠東新E2永",
@@ -30,7 +30,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "75561": {
 "name": "意德士一永",
@@ -41,7 +41,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "1",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "99588": {
 "name": "世紀鋼八永",
@@ -52,7 +52,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "A15201": {
 "name": "115央債乙1",
@@ -63,7 +63,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "4",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50170": {
 "name": "P11遠東新1",
@@ -74,7 +74,7 @@
 "standard": "SLBP",
 "currency": "新台幣",
 "amount": "25",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50172": {
 "name": "P11遠東新3",
@@ -85,7 +85,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "9",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50175": {
 "name": "P12遠東新3",
@@ -96,7 +96,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "25",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50177": {
 "name": "P12遠東新5",
@@ -107,7 +107,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "21",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50179": {
 "name": "P12遠東新7",
@@ -118,7 +118,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "12.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50181": {
 "name": "P13遠東新1",
@@ -129,7 +129,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "16",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50187": {
 "name": "P13遠東新7",
@@ -140,7 +140,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "11.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50190": {
 "name": "P14遠東新1",
@@ -151,7 +151,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "18",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B50191": {
 "name": "P14遠東新2",
@@ -162,7 +162,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "7",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B501A2": {
 "name": "P14遠東新12",
@@ -173,7 +173,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "16",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B501A6": {
 "name": "P15遠東新4",
@@ -184,7 +184,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "27.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B60909": {
 "name": "P11世界1B",
@@ -195,7 +195,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618C4": {
 "name": "P09台積6B",
@@ -206,7 +206,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "56",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618C5": {
 "name": "P09台積6C",
@@ -217,7 +217,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "48",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618CV": {
 "name": "P11台積1A",
@@ -228,7 +228,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "21",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618CW": {
 "name": "P11台積1B",
@@ -239,7 +239,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "33",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618D1": {
 "name": "P11台積3",
@@ -250,7 +250,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "61",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618D3": {
 "name": "P11台積4B",
@@ -261,7 +261,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "101",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618D4": {
 "name": "P11台積4C",
@@ -272,7 +272,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "12",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618D5": {
 "name": "P11台積4D",
@@ -283,7 +283,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "14",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DA": {
 "name": "P11台積6A",
@@ -294,7 +294,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "57",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DB": {
 "name": "P11台積6B",
@@ -305,7 +305,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DC": {
 "name": "P11台積6C",
@@ -316,7 +316,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "35",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DD": {
 "name": "P12台積1A",
@@ -327,7 +327,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "122",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DE": {
 "name": "P12台積1B",
@@ -338,7 +338,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "23",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DF": {
 "name": "P12台積1C",
@@ -349,7 +349,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "48",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DG": {
 "name": "P12台積2A",
@@ -360,7 +360,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "131",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DH": {
 "name": "P12台積2B",
@@ -371,7 +371,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "23",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DJ": {
 "name": "P12台積2C",
@@ -382,7 +382,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "53",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DT": {
 "name": "P13台積1A",
@@ -393,7 +393,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "120",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DU": {
 "name": "P13台積1B",
@@ -404,7 +404,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "108",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DV": {
 "name": "P13台積2A",
@@ -415,7 +415,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "49",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DW": {
 "name": "P13台積2B",
@@ -426,7 +426,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "66",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DX": {
 "name": "P14台積1A",
@@ -437,7 +437,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "120",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DY": {
 "name": "P14台積1B",
@@ -448,7 +448,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "72",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618DZ": {
 "name": "P14台積2A",
@@ -459,7 +459,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "125",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E1": {
 "name": "P14台積2B",
@@ -470,7 +470,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "16",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E2": {
 "name": "P14台積3A",
@@ -481,7 +481,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "83",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E3": {
 "name": "P14台積3B",
@@ -492,7 +492,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "40",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E5": {
 "name": "P14台積4B",
@@ -503,7 +503,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "40",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E6": {
 "name": "P14台積5A",
@@ -514,7 +514,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "140",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E7": {
 "name": "P14台積5B",
@@ -525,7 +525,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "30",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618E8": {
 "name": "P14台積5C",
@@ -536,7 +536,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "65",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618EB": {
 "name": "P15台積2A",
@@ -547,7 +547,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "137",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618EC": {
 "name": "P15台積2B",
@@ -558,7 +558,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "47",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618ED": {
 "name": "P15台積3A",
@@ -569,7 +569,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "140",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618EE": {
 "name": "P15台積3B",
@@ -580,7 +580,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "45",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618EF": {
 "name": "P15台積4A",
@@ -591,7 +591,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "124",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B618EG": {
 "name": "P15台積4B",
@@ -602,7 +602,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "24",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B638BF": {
 "name": "P10聯電1C",
@@ -613,7 +613,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "21",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B638BH": {
 "name": "P12聯電1",
@@ -624,7 +624,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "100",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B638BJ": {
 "name": "P14聯電1A",
@@ -635,7 +635,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B644D3": {
 "name": "P12鴻海4A",
@@ -646,7 +646,7 @@
 "standard": "SLBP",
 "currency": "新台幣",
 "amount": "14",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B644D4": {
 "name": "P12鴻海4B",
@@ -657,7 +657,7 @@
 "standard": "SLBP",
 "currency": "新台幣",
 "amount": "9",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B68125": {
 "name": "P13南科1",
@@ -668,7 +668,7 @@
 "standard": "GBP/永續經濟活動認定參考指引",
 "currency": "新台幣",
 "amount": "40",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B71890": {
 "name": "P06中油1C",
@@ -679,7 +679,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "28",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B718BT": {
 "name": "P15中油4B",
@@ -690,7 +690,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "23",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B801AS": {
 "name": "P13中鋼1",
@@ -701,7 +701,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15.7",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903AO": {
 "name": "P14台電1B",
@@ -712,7 +712,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "44",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903BI": {
 "name": "P14台電1C",
@@ -723,7 +723,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "28",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903CI": {
 "name": "P14台電2B",
@@ -734,7 +734,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "47.1",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903DI": {
 "name": "P14台電3B",
@@ -745,7 +745,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "34",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903DO": {
 "name": "P14台電3C",
@@ -756,7 +756,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "35",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903EO": {
 "name": "P14台電4B",
@@ -767,7 +767,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "50",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903FO": {
 "name": "P14台電5A",
@@ -778,7 +778,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "105",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903GI": {
 "name": "P14台電5B",
@@ -789,7 +789,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "44",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903GO": {
 "name": "P14台電5C",
@@ -800,7 +800,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "12",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903I1": {
 "name": "P14台電6C",
@@ -811,7 +811,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "68",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903I5": {
 "name": "P15台電2B",
@@ -822,7 +822,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "44.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903I8": {
 "name": "P15台電3B",
@@ -833,7 +833,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "41",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903IB": {
 "name": "P15台電4B",
@@ -844,7 +844,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "32.2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903IC": {
 "name": "P15台電4C",
@@ -855,7 +855,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "11",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903IE": {
 "name": "P15台電5B",
@@ -866,7 +866,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "29.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903IF": {
 "name": "P15台電5C",
@@ -877,7 +877,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "9",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903IH": {
 "name": "P15台電6B",
@@ -888,7 +888,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "35.7",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903II": {
 "name": "P15台電6C",
@@ -899,7 +899,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903WL": {
 "name": "P06台電3C",
@@ -910,7 +910,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "27",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903WQ": {
 "name": "P07台電1D",
@@ -921,7 +921,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "24",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903X8": {
 "name": "P08台電4C",
@@ -932,7 +932,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "58.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903XL": {
 "name": "P09台電4B",
@@ -943,7 +943,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "64",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903XM": {
 "name": "P09台電4C",
@@ -954,7 +954,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "24",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903XY": {
 "name": "P10台電3B",
@@ -965,7 +965,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "64",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903Y2": {
 "name": "P10台電4C",
@@ -976,7 +976,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903Y8": {
 "name": "P11台電2C",
@@ -987,7 +987,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "32",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903YJ": {
 "name": "P11台電5B",
@@ -998,7 +998,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "32",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903Z3": {
 "name": "P12台電3C",
@@ -1009,7 +1009,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "48",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZA": {
 "name": "P12台電5B",
@@ -1020,7 +1020,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "48",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZD": {
 "name": "P12台電6B",
@@ -1031,7 +1031,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "43",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZJ": {
 "name": "P13台電2B",
@@ -1042,7 +1042,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "49.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZM": {
 "name": "P13台電3B",
@@ -1053,7 +1053,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "30.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZQ": {
 "name": "P13台電4B",
@@ -1064,7 +1064,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "38",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZS": {
 "name": "P13台電5A",
@@ -1075,7 +1075,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "80",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZT": {
 "name": "P13台電5B",
@@ -1086,7 +1086,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "22.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZU": {
 "name": "P13台電5C",
@@ -1097,7 +1097,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "24",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZV": {
 "name": "P13台電6A",
@@ -1108,7 +1108,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "80",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZW": {
 "name": "P13台電6B",
@@ -1119,7 +1119,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "30",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZX": {
 "name": "P13台電6C",
@@ -1130,7 +1130,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "46",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B903ZZ": {
 "name": "P13台電7B",
@@ -1141,7 +1141,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "30",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94172": {
 "name": "P12台灣大1",
@@ -1152,7 +1152,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "65",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94173": {
 "name": "P13台灣大1",
@@ -1163,7 +1163,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94174": {
 "name": "P14台灣大1",
@@ -1174,7 +1174,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "37",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94175": {
 "name": "P15台灣大1",
@@ -1185,7 +1185,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "41",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94654": {
 "name": "P11遠傳1",
@@ -1196,7 +1196,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "27",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94655": {
 "name": "P11遠傳2",
@@ -1207,7 +1207,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "18",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94656": {
 "name": "P12遠傳1A",
@@ -1218,7 +1218,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "16",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94657": {
 "name": "P12遠傳1B",
@@ -1229,7 +1229,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94658": {
 "name": "P12遠傳2",
@@ -1240,7 +1240,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "23",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94659": {
 "name": "P12遠傳3A",
@@ -1251,7 +1251,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "13",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94660": {
 "name": "P12遠傳3B",
@@ -1262,7 +1262,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B94665": {
 "name": "P15遠傳1",
@@ -1273,7 +1273,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B948A4": {
 "name": "P14高鐵1",
@@ -1284,7 +1284,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B95125": {
 "name": "P10中租1A",
@@ -1295,7 +1295,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "31",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B95126": {
 "name": "P10中租1B",
@@ -1306,7 +1306,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "9",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B95127": {
 "name": "P10中租1C",
@@ -1317,7 +1317,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B98412": {
 "name": "P11奇美1",
@@ -1328,7 +1328,7 @@
 "standard": "SLBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B98413": {
 "name": "P12奇美1",
@@ -1339,7 +1339,7 @@
 "standard": "SLBP",
 "currency": "新台幣",
 "amount": "21",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B9AG07": {
 "name": "P11中華電1",
@@ -1350,7 +1350,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "35",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "B9AG08": {
 "name": "P14中華電1",
@@ -1361,7 +1361,7 @@
 "standard": "SBG",
 "currency": "新台幣",
 "amount": "35",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F00810": {
 "name": "P21DB5",
@@ -1372,7 +1372,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F00812": {
 "name": "P21DB7",
@@ -1383,7 +1383,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F00816": {
 "name": "P22DB4",
@@ -1394,7 +1394,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "4.6",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02271": {
 "name": "P22SG6",
@@ -1405,7 +1405,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "澳幣",
 "amount": "1.49",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02272": {
 "name": "P22SG7",
@@ -1416,7 +1416,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "澳幣",
 "amount": "0.98",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02274": {
 "name": "P22SG9",
@@ -1438,7 +1438,7 @@
 "standard": "GBP/SBP/SBG/EU GBS",
 "currency": "澳幣",
 "amount": "0.55",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02280": {
 "name": "P23SG3",
@@ -1449,7 +1449,7 @@
 "standard": "GBP/SBP/SBG/EU GBS",
 "currency": "美元",
 "amount": "1.05",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02282": {
 "name": "P23SG5",
@@ -1460,7 +1460,7 @@
 "standard": "GBP/SBP/SBG/EU GBS",
 "currency": "美元",
 "amount": "0.8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02659": {
 "name": "P24CACIB3",
@@ -1471,7 +1471,7 @@
 "standard": "GBP",
 "currency": "人民幣",
 "amount": "1.98",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02660": {
 "name": "24CACIB4",
@@ -1482,7 +1482,7 @@
 "standard": "GBP",
 "currency": "紐西蘭幣",
 "amount": "0.11",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F02811": {
 "name": "P17ESUN1",
@@ -1493,7 +1493,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "0.6",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F05436": {
 "name": "P21NATIX3",
@@ -1504,7 +1504,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "1.8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F05444": {
 "name": "P22NATIX6",
@@ -1515,7 +1515,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "0.8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F05448": {
 "name": "P23NATIX4",
@@ -1526,7 +1526,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "1",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F06706": {
 "name": "P26KEBHN1",
@@ -1537,7 +1537,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "3",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F06804": {
 "name": "P23KEC1",
@@ -1548,7 +1548,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "3",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F07109": {
 "name": "P22SCB6",
@@ -1559,7 +1559,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "0.4",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F07111": {
 "name": "P23SCB2",
@@ -1570,7 +1570,7 @@
 "standard": "GBP/SBP/SBG/CBS",
 "currency": "澳幣",
 "amount": "0.7",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F07112": {
 "name": "P24SCB1",
@@ -1581,7 +1581,7 @@
 "standard": "GBP/SBP/SBG/CBS",
 "currency": "美元",
 "amount": "0.2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F07113": {
 "name": "P24SCB2",
@@ -1592,7 +1592,7 @@
 "standard": "GBP/SBP/SBG/CBS",
 "currency": "美元",
 "amount": "0.4",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F07114": {
 "name": "P25SCB1",
@@ -1603,7 +1603,7 @@
 "standard": "GBP/SBP/SBG/CBS",
 "currency": "美元",
 "amount": "0.2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F09304": {
 "name": "P25EDF1",
@@ -1614,7 +1614,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F12501": {
 "name": "P17BSP1",
@@ -1625,7 +1625,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "0.45",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F14102": {
 "name": "P18TSIB2",
@@ -1636,7 +1636,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "0.2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F15309": {
 "name": "P21GSFCI6",
@@ -1647,7 +1647,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "0.75",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F15315": {
 "name": "P22GSFCI2",
@@ -1658,7 +1658,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "1",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F15601": {
 "name": "P08ORSTD1",
@@ -1680,7 +1680,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "80",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F15603": {
 "name": "P09ORSTD1",
@@ -1691,7 +1691,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "40",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F15604": {
 "name": "P09ORSTD2",
@@ -1702,7 +1702,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "30",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F15605": {
 "name": "P09ORSTD3",
@@ -1713,7 +1713,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "80",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F16202": {
 "name": "P23SHB1",
@@ -1724,7 +1724,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F16203": {
 "name": "P24SHB1",
@@ -1735,7 +1735,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "4",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F17301": {
 "name": "P21CHILE1",
@@ -1746,7 +1746,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "美元",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "F20101": {
 "name": "P25KHNP1",
@@ -1757,7 +1757,7 @@
 "standard": "GBP",
 "currency": "美元",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10172": {
 "name": "P12上海1",
@@ -1779,7 +1779,7 @@
 "standard": "SBG",
 "currency": "新台幣",
 "amount": "21",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10179": {
 "name": "P14上海3",
@@ -1790,7 +1790,7 @@
 "standard": "SBG",
 "currency": "新台幣",
 "amount": "4",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102B4": {
 "name": "P10玉銀1B",
@@ -1801,7 +1801,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102B5": {
 "name": "P11玉銀1",
@@ -1812,7 +1812,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "11",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BA": {
 "name": "P12玉銀1",
@@ -1823,7 +1823,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "19",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BB": {
 "name": "P12玉銀2",
@@ -1834,7 +1834,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BC": {
 "name": "P13玉銀1",
@@ -1845,7 +1845,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "16",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BD": {
 "name": "P13玉銀2A",
@@ -1856,7 +1856,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BE": {
 "name": "P13玉銀2B",
@@ -1867,7 +1867,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "6",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BF": {
 "name": "P14玉銀1A",
@@ -1878,7 +1878,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "6.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BG": {
 "name": "P14玉銀1B",
@@ -1889,7 +1889,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "2.1",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BH": {
 "name": "P14玉銀1C",
@@ -1900,7 +1900,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "4.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G102BK": {
 "name": "P14玉銀3",
@@ -1911,7 +1911,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "23.1",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10324": {
 "name": "P15高銀1",
@@ -1922,7 +1922,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CE": {
 "name": "P12北富銀3",
@@ -1933,7 +1933,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "13",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CG": {
 "name": "P13北富銀1",
@@ -1944,7 +1944,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CJ": {
 "name": "P13北富銀3",
@@ -1955,7 +1955,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CK": {
 "name": "P14北富銀1A",
@@ -1966,7 +1966,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "25",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CL": {
 "name": "P14北富銀1B",
@@ -1977,7 +1977,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "25",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CP": {
 "name": "P15北富銀1A",
@@ -1988,7 +1988,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "28",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G107CQ": {
 "name": "P15北富銀1B",
@@ -1999,7 +1999,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "22",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10828": {
 "name": "P11元大銀1",
@@ -2010,7 +2010,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10832": {
 "name": "P13元大銀1",
@@ -2021,7 +2021,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10833": {
 "name": "P14元大銀1",
@@ -2032,7 +2032,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10836": {
 "name": "P15元大銀1",
@@ -2043,7 +2043,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G10924": {
 "name": "P14聯邦1",
@@ -2054,7 +2054,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G110AZ": {
 "name": "P11永豐銀2",
@@ -2065,7 +2065,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G110B3": {
 "name": "P14永豐銀1",
@@ -2076,7 +2076,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G110B5": {
 "name": "P15永豐銀1",
@@ -2087,7 +2087,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G11839": {
 "name": "P11兆豐銀1",
@@ -2098,7 +2098,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G11844": {
 "name": "P12兆豐銀1",
@@ -2109,7 +2109,7 @@
 "standard": "SBG",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G11845": {
 "name": "P13兆豐銀1",
@@ -2120,7 +2120,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G11846": {
 "name": "P13兆豐銀2",
@@ -2131,7 +2131,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G11849": {
 "name": "P14兆豐銀1",
@@ -2142,7 +2142,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G11850": {
 "name": "P15兆豐銀1",
@@ -2153,7 +2153,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12138": {
 "name": "P14台企銀2",
@@ -2164,7 +2164,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12139": {
 "name": "P15台企銀1",
@@ -2175,7 +2175,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12444": {
 "name": "P11合庫3",
@@ -2186,7 +2186,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "25",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12446": {
 "name": "P12合庫1",
@@ -2197,7 +2197,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "25",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12449": {
 "name": "P13合庫3",
@@ -2208,7 +2208,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12450": {
 "name": "P14合庫1",
@@ -2219,7 +2219,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "11",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12735": {
 "name": "P11土銀2",
@@ -2230,7 +2230,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "16",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12738": {
 "name": "P13土銀1",
@@ -2241,7 +2241,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12741": {
 "name": "P14土銀3",
@@ -2252,7 +2252,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G12743": {
 "name": "P15土銀1",
@@ -2263,7 +2263,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13506": {
 "name": "P12臺銀1",
@@ -2274,7 +2274,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13507": {
 "name": "P13臺銀1",
@@ -2285,7 +2285,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13702": {
 "name": "P07法興1B",
@@ -2296,7 +2296,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13703": {
 "name": "P07法興1C",
@@ -2307,7 +2307,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "2",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13706": {
 "name": "P08法興1C",
@@ -2318,7 +2318,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "13",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13707": {
 "name": "P08法興1D",
@@ -2329,7 +2329,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13716": {
 "name": "P09法興2B",
@@ -2340,7 +2340,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13717": {
 "name": "P09法興2C",
@@ -2351,7 +2351,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13804": {
 "name": "P11法巴銀1",
@@ -2362,7 +2362,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "17",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13805": {
 "name": "P11法巴銀2",
@@ -2373,7 +2373,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13806": {
 "name": "P12法巴銀1",
@@ -2384,7 +2384,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "18",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13807": {
 "name": "P13法巴銀1",
@@ -2395,7 +2395,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "18",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13808": {
 "name": "P14法巴銀1",
@@ -2406,7 +2406,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "16.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13809": {
 "name": "P14法巴銀2",
@@ -2417,7 +2417,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G13810": {
 "name": "P15法巴銀1",
@@ -2428,7 +2428,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14003": {
 "name": "P10匯理1",
@@ -2439,7 +2439,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "17",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14004": {
 "name": "P11匯理1",
@@ -2450,7 +2450,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "14",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14005": {
 "name": "P12匯理1",
@@ -2461,7 +2461,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14006": {
 "name": "P13匯理1",
@@ -2472,7 +2472,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14007": {
 "name": "P13匯理2",
@@ -2483,7 +2483,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "20",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14008": {
 "name": "P14匯理1",
@@ -2494,7 +2494,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14009": {
 "name": "P14匯理2",
@@ -2505,7 +2505,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14010": {
 "name": "P15匯理1",
@@ -2516,7 +2516,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14011": {
 "name": "P15匯理2",
@@ -2527,7 +2527,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "6",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14012": {
 "name": "P15匯理3",
@@ -2538,7 +2538,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14013": {
 "name": "P15匯理4",
@@ -2549,7 +2549,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10.5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14101": {
 "name": "P13法外貿1",
@@ -2560,7 +2560,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "12",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14102": {
 "name": "P15法外貿1",
@@ -2571,7 +2571,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "13",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14940": {
 "name": "P12彰銀1",
@@ -2582,7 +2582,7 @@
 "standard": "SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14941": {
 "name": "P13彰銀1",
@@ -2593,7 +2593,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14942": {
 "name": "P14彰銀1",
@@ -2604,7 +2604,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G14943": {
 "name": "P15彰銀1",
@@ -2615,7 +2615,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G159A3": {
 "name": "P10一銀1",
@@ -2637,7 +2637,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G159A8": {
 "name": "P12一銀1",
@@ -2648,7 +2648,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G159A9": {
 "name": "P13一銀1",
@@ -2659,7 +2659,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G159AB": {
 "name": "P14一銀1",
@@ -2670,7 +2670,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G159AC": {
 "name": "P15一銀1",
@@ -2681,7 +2681,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "G189AZ": {
 "name": "P14華銀1",
@@ -2692,7 +2692,7 @@
 "standard": "GBP/SBG",
 "currency": "新台幣",
 "amount": "10",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HA1302": {
 "name": "113北建債2",
@@ -2703,7 +2703,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "8",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HA1303": {
 "name": "113北建債3",
@@ -2714,7 +2714,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "11",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HA1305": {
 "name": "113北建債5",
@@ -2725,7 +2725,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "7",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HA1306": {
 "name": "113北建債6",
@@ -2736,7 +2736,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "47",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HA1501": {
 "name": "115北建債1",
@@ -2747,7 +2747,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "50",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1401": {
 "name": "114高市債1",
@@ -2758,7 +2758,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "5",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1402": {
 "name": "114高市債2",
@@ -2769,7 +2769,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "11",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1403": {
 "name": "114高市債3",
@@ -2780,7 +2780,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "9",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1404": {
 "name": "114高市債4",
@@ -2791,7 +2791,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "17",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1405": {
 "name": "114高市債5",
@@ -2802,7 +2802,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "27",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1406": {
 "name": "114高市債6",
@@ -2813,7 +2813,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "32",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1502": {
 "name": "115高市債2",
@@ -2824,7 +2824,7 @@
 "standard": "GBP",
 "currency": "新台幣",
 "amount": "18",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HB1505": {
 "name": "115高市債5",
@@ -2835,7 +2835,7 @@
 "standard": "SBP",
 "currency": "新台幣",
 "amount": "26",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HF1401": {
 "name": "114桃建債1",
@@ -2846,7 +2846,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "12",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HF1402": {
 "name": "114桃建債2",
@@ -2857,7 +2857,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "3",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HF1403": {
 "name": "114桃建債3",
@@ -2868,7 +2868,7 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "15",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 },
 "HF1404": {
 "name": "114桃建債4",
@@ -2879,6 +2879,6 @@
 "standard": "GBP/SBP/SBG",
 "currency": "新台幣",
 "amount": "30",
-"seen": "2026-12-11"
+"seen": "2026-12-12"
 }
 }
