@@ -15711,5 +15711,86 @@
  "B20159": {
   "missing": true,
   "checked": "2026-12-08"
+ },
+ "B948A5": {
+  "issuer": "台灣高鐵",
+  "issuerCode": "2633",
+  "name": "P15高鐵1",
+  "issue": "2026-12-14",
+  "maturity": "2029-12-14",
+  "tenor": 3.0,
+  "coupon": 2.23
+ },
+ "B98616": {
+  "issuer": "玉山金",
+  "issuerCode": "2884",
+  "name": "P15玉控2",
+  "issue": "2026-12-15",
+  "maturity": "2029-12-15",
+  "tenor": 3.0,
+  "coupon": 2.5
+ },
+ "B96535": {
+  "issuer": "元大金",
+  "issuerCode": "2885",
+  "name": "P15元金2B",
+  "issue": "2026-12-14",
+  "maturity": "2031-12-14",
+  "tenor": 5.0,
+  "coupon": 2.66
+ },
+ "B96534": {
+  "issuer": "元大金",
+  "issuerCode": "2885",
+  "name": "P15元金2A",
+  "issue": "2026-12-14",
+  "maturity": "2029-12-14",
+  "tenor": 3.0,
+  "coupon": 2.55
+ },
+ "B9AZ01": {
+  "issuer": "凱基期貨",
+  "issuerCode": "7970",
+  "name": "P15凱基期1",
+  "issue": "2026-12-15",
+  "maturity": "2031-12-15",
+  "tenor": 5.0,
+  "coupon": 3.25
+ },
+ "B903IK": {
+  "issuer": "台電",
+  "issuerCode": "9963",
+  "name": "P15台電7B",
+  "issue": "2026-12-15",
+  "maturity": "2033-12-15",
+  "tenor": 7.0,
+  "coupon": 2.27
+ },
+ "B903IL": {
+  "issuer": "台電",
+  "issuerCode": "9963",
+  "name": "P15台電7C",
+  "issue": "2026-12-15",
+  "maturity": "2036-12-15",
+  "tenor": 10.0,
+  "coupon": 2.34
+ },
+ "B903IJ": {
+  "issuer": "台電",
+  "issuerCode": "9963",
+  "name": "P15台電7A",
+  "issue": "2026-12-15",
+  "maturity": "2031-12-15",
+  "tenor": 5.0,
+  "coupon": 2.25
+ },
+ "F012JJ": {
+  "issuer": "中信銀",
+  "issuerCode": "5841",
+  "name": "S26CTBC168",
+  "issue": "2026-12-14",
+  "maturity": "2027-08-20",
+  "tenor": 0.67,
+  "coupon": 19.6
  }
 }
