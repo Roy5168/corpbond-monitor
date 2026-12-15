@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>公司債儀表板 V1.9.4</title>
+<title>公司債儀表板 V1.9.5</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -1074,7 +1074,7 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 </section>
 <!--ADMIN{--><section id="tab-io" class="hidden" role="tabpanel" aria-labelledby="tabbtn-io">
   <div class="card"><h2>資料更新</h2><div class="sub">每個營業日下午 5 點起，GitHub 自動向櫃買中心與公開資訊觀測站抓取當日資料並更新網頁版（<a href="https://roy5168.github.io/corpbond-monitor/" target="_blank" rel="noopener noreferrer">roy5168.github.io/corpbond-monitor</a>）；櫃買較晚發布時會在 17:30、18:00、19:00 再試。本機的 HTML 由排程自動取回同一份資料後重新產生。</div><ul class="doc"><li>本機手動更新：<code>bash ~/scripts/corpbond_update.sh</code>（觸發 GitHub 更新、等它完成後取回資料並重產本機 HTML）。只想重新產生本機 HTML 而不連網：<code>python3 ~/Documents/CorpBond/update.py --rebuild</code>。</li><li>補抓特定期間：在 GitHub 的 Actions 頁手動執行「每日更新並發布」並填入期間（例：<code>2026-08-01 2026-08-27</code>）。</li><li>抓的是櫃買買賣斷日檔 <code>BDdcs001</code>（營業處所，含幣別與公債利差欄）與 <code>BDdys01a</code>（等殖成交系統），只留非公債（券號 B／G／F 開頭），並排除處所檔中的附條件交易表；公平價格抓官方 <code>bndcrvpx_YYYYMMDD.csv</code>（Big5）。</li><li>休市日、尚未發布的日子沒有日檔，會自動略過；同一天重抓會覆蓋原值，不會產生重複資料。</li><li>累積資料存在 <code>data/</code>：records.csv（交易明細）、quotes_YYYY.csv（公平價格全歷史，依年份分檔；頁面只內嵌最近 10 個資料日）、bonds.json（逐券信評與發行資料底稿）。</li><li>若之前勾過「記住本次資料」，只要新產生的內建資料比較新，本頁會自動改用新的。</li></ul><div class="row" style="margin-top:10px"><button class="btn sm" id="adminForget">網頁管理者版：忘記這台裝置的密碼</button><span class="sub" id="adminForgetMsg"></span></div></div>
-  <div class="card"><h2>匯入交易與信評資料</h2><div class="sub">支援本工具的 JSON 備份、CSV 原始明細、<code>update.py</code> 累積的 <code>data/records.csv</code>（信評與發行資料會自動以本頁現有資料回填），以及附件相同格式且含「交易明細」與「信評對照」工作表的 xlsx。</div><div class="row" style="margin-top:12px"><button class="btn" id="impBtn">選擇交易資料</button><input type="file" id="impFile" accept=".xlsx,.csv,.json" hidden><label><input type="checkbox" id="impRemember"> 記住本次資料</label><button class="btn danger" id="resetBtn">還原 HTML 內建資料</button></div><div class="notice" id="impMsg">尚未匯入其他資料。</div></div>
+  <div class="card"><h2>匯入交易與信評資料</h2><div class="sub">支援本工具的 JSON 備份、CSV 原始明細、<code>update.py</code> 累積的 <code>data/records.csv</code>（信評與發行資料會自動以本頁現有資料回填），以及附件相同格式且含「交易明細」與「信評對照」工作表的 xlsx。</div><div class="row" style="margin-top:12px"><button class="btn" id="impBtn">選擇交易資料</button><input type="file" id="impFile" accept=".xlsx,.csv,.json" hidden><label title="完整資料以明文存在這個瀏覽器；共用電腦請勿勾選"><input type="checkbox" id="impRemember"> 記住本次資料</label><button class="btn danger" id="resetBtn">還原 HTML 內建資料</button><button class="btn sm" id="wipeBtn">清除本機記住的資料與金鑰</button></div><div class="hint">「記住本次資料」會把完整資料以明文存在這個瀏覽器（同一網站的其他頁面也讀得到），共用電腦請勿勾選；取消勾選即刪除。「清除本機記住的資料與金鑰」一併刪除記住的資料與網頁管理者版金鑰，並讀回確認。</div><div class="notice" id="impMsg">尚未匯入其他資料。</div></div>
   <div class="card"><h2>匯入櫃買中心公平價格 CSV</h2><div class="sub">支援官方 <code>bndcrvpx_YYYYMMDD.csv</code>（可逐日匯入）與 <code>update.py</code> 累積的 <code>data/quotes_YYYY.csv</code>（含該年全部資料日，數十 MB 亦可）；相同資料日與券號會以後匯入者取代。</div><div class="row" style="margin-top:12px"><button class="btn" id="ioFairBtn">選擇公平價格 CSV</button><input type="file" id="ioFairFile" accept=".csv" hidden></div><div class="notice" id="ioFairMsg">內建公平價格資料可直接使用。</div></div>
   <div class="card"><h2>批次估價匯出（金融債／公司債清單）</h2><div class="sub">選擇券號清單（央行 <code>YYYYMMDD_CBC02.txt</code> 格式，或每行一個券號的文字檔），依選定資料日（預設為最新一個公平價格資料日，不受清單檔名日期影響；可用下方小月曆改選其他日期）的櫃買公平價格彙整各券百元價格，匯出「發行者銀行代號＋債券代號＋百元價格」文字檔。</div>
     <ul class="doc"><li>有公平價格：直接採用，超過 100 元以 100 元計。</li><li>無公平價格時比照櫃買公平價格算法：以櫃買「公司債參考利率」（COCurve，twAAA／twAA／twA／twBBB）兩評等間直線切割出各級曲線，拔靴成零息曲線後逐筆現金流折現（付息日依發行日推算，ACT/ACT；法巴採 ACT/365F），價格取小數 4 位。曲線級別依櫃買規則：債券評等優先，無則發行人評等，觀測站「有無債券擔保」為次順位者降一級。永續債以該級別 10 年參考利率視同永續年金。當日沒有參考利率檔時，改用公平價格檔同級別殖利率內插。曲線級別：債券本身有評等用債券評等；只有發行人評等時，依同行已有報價券判斷主順位或次順位（次順位降一級）；永續債降一級。外商銀行無中華信評者，惠譽台灣 XX(twn) 直接對應 twXX，國際評等依 S&P 國內尺度對照（A+／A1 以上對 twAAA；A 對 twAA+、A- 對 twAA、BBB+ 對 twAA-，取對照區間較低者）。推定不出曲線級別時才用以下方式：</li><li>有到期日但無公平價格：以同發行行其他券的公平價格殖利率依剩餘年期內插；超出同發行行報價的天期範圍時，以最近一檔對全體曲線的利差加到該天期的全體曲線上；同發行行沒有報價時直接用全體同券種曲線（剩餘年期最接近的 15 檔中位數）。再按票面利率、到期日以年付息計算理論價格，超過 100 元以 100 元計。</li><li>永續債（無到期日）：視同永續年金，價格＝票面利率 ÷ 長天期殖利率 × 100，超過 100 元以 100 元計。長天期殖利率優先取推定曲線級別的 10 年期殖利率（該級別報價不到 10 年時，以最長一檔對報價最多級別曲線的利差延伸；並維持低評等殖利率不低於高評等）；推定不出時＝全體同券種最長 15 檔的中位數，加上同發行行最長天期那檔對全體曲線的利差（同發行行無報價則不加）。</li><li>勾選「只匯出 ESG 債券」時，預覽表與兩種匯出都只含櫃買永續發展債券名單內的券（綠色、社會責任、可持續發展、可持續發展連結），檔名加註 _ESG。</li><li>匯出格式每行 30 字元：銀行代號 4 碼＋債券代號 6 碼＋百元價格 8 碼（小數 3 位，四捨五入；100 元為 00100000），Windows 換行。發行者非金融機構（公司債）時銀行代號填 0000。</li></ul>
@@ -1095,8 +1095,20 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 <script>/* 公司債儀表板：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.9.4',APP_DATE='2026-12-01';
+const APP_VERSION='V1.9.5',APP_DATE='2026-12-15';
 const CHANGELOG=[
+  {v:'V1.9.5',d:'2026-12-15',t:['理論價格計算：選定的券有新報價（新資料日或同日更正）時，未手動修改就自動重新帶入；改過票面、付息次數、到期日、殖利率或百元價則保留輸入，紅字標示原帶入日期並提供「重新帶入最新報價」；提示文字改標實際帶入的資料日',
+    '理論價格計算：殖利率、百元價、票面利率、面額空白不再當成 0（原本清空殖利率會算出 108 元）；任何輸入錯誤都清掉衍生欄、結果卡、敏感度、現金流與比較區，不留前次結果',
+    '匯入交易資料（records.csv、中文欄名 CSV、xlsx）：幣別空白不再預設新台幣，改依券號以既有資料回填（B／G 開頭國內券為新台幣）；無法判定或與既有資料衝突的列隔離不匯入並列出行號',
+    '匯入交易資料：同一交易日、券號、市場別出現內容不同的列時中止匯入並列出行號（原本後列靜默覆蓋前列）；完全相同的重複列去除並計數；無效列計數並列出行號。資料檢核表改以來源列數為預期值，逐項列出套用、無效、重複、隔離列數',
+    '匯入公平價格 CSV：資料日只認檔內「日期 Date：」標題列，檔名日期須為有效日期才作後備、兩者不符即暫停（原本缺標題時會把到期日當成資料日）；到期日不晚於資料日的列略過並提示',
+    '匯入 JSON 備份：交易明細先依交易日、券號、市場別排序（順序顛倒的備份原本會抓錯「最近成交」）；公平價格同一資料日與券號重複時，完全相同者去除、內容不同者中止',
+    '匯入 JSON 備份：交易日終點比 HTML 內建資料新時保留備份的信評與對照資料（內建只補缺漏），較舊時才以內建為準，並在匯入訊息說明替換了多少券；備份沒帶公平價格才沿用目前頁面的，並註明',
+    '匯入或還原中途出錯時自動還原為匯入前的資料，不留半套狀態',
+    '匯入資料中的非官方網址（不是櫃買中心或公開資訊觀測站）改顯示「外部連結（實際網域）」，點擊前先確認；含帳號密碼的網址不顯示連結',
+    '匯入頁新增「清除本機記住的資料與金鑰」（一併刪除記住的資料與網頁管理者版金鑰，並讀回確認），並說明「記住本次資料」是明文存在瀏覽器、共用電腦請勿勾選',
+    '匯入檔大小改依格式設上限（JSON 150 MB、xlsx 60 MB、CSV 100 MB、批次清單 2 MB／5,000 檔），CSV 另限列數與單格長度',
+    '程式整理：移除重複宣告、不排除缺值的中位數函式']},
   {v:'V1.9.4',d:'2026-12-01',t:['櫃買日檔未公布殖利率的成交（日檔殖利率欄為「-」，多為外幣國際債）不再整筆排除：面額與筆數照常計入，殖利率欄標示「未公布」，加權平均殖利率、走勢與散布圖不納入；歷史資料已重抓回補（例：11/24、11/27 F07404、11/25 F02275 三筆美元債）',
     '幣別篩選拿掉「全部幣別」，一次只看一種幣別（不同幣別的原幣面額不能相加、殖利率不能混合加權）；選單依資料實際出現的幣別產生（含 CNY）',
     '面額未滿 0.01 億改以「萬」顯示（例：澳幣 4 萬，原本會顯示 0.00 億）',
@@ -1186,7 +1198,12 @@ const bp = function(v){return finite(v)?(v>0?'+':'')+v.toFixed(1):'—';};
 const localISO = function(){var d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
 const stamp = function(){return localISO().replace(/-/g,'');};
 const cssv = function(k){return getComputedStyle(document.documentElement).getPropertyValue(k).trim();};
-const safeUrl = function(v){try{var u=new URL(String(v));return u.protocol==='https:'?u.href:'';}catch(e){return '';}};
+const safeUrl = function(v){try{var u=new URL(String(v));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(e){return '';}};   // 只收 https、不收含帳密的網址
+/* 官方來源主機（update.py／corpdata.py 抓取的網站）；匯入資料可帶任意 https 網址，非官方者顯示實際網域、點擊前確認 */
+const OFFICIAL_HOSTS=['mopsov.twse.com.tw','mops.twse.com.tw','www.tpex.org.tw','tpex.org.tw'];
+const urlHost = function(v){try{return new URL(String(v)).hostname;}catch(e){return '';}};
+const isOfficialUrl = function(v){return OFFICIAL_HOSTS.indexOf(urlHost(v))>=0;};
+function extLink(url,officialLabel){return isOfficialUrl(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+officialLabel+'</a>':'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" data-ext="'+esc(urlHost(url))+'">外部連結（'+esc(urlHost(url))+'）</a>';}
 const isISO = function(d){
   if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
   var p=d.split('-').map(Number),t=new Date(Date.UTC(p[0],p[1]-1,p[2]));
@@ -1994,10 +2011,10 @@ function renderBond(){
     (ESG[b.code]?'<div class="metric"><div class="mk">ESG 債券</div><div class="mv">'+esc(ESG[b.code][0])+(ESG[b.code][1]?'（'+esc(ESG[b.code][1])+'）':'')+'</div></div>':'')+
     '<div class="metric"><div class="mk">券種／幣別</div><div class="mv">'+esc(b.type)+'｜'+esc(b.currency)+'</div></div>'+
     '<div class="metric"><div class="mk">發行／到期</div><div class="mv">'+esc(b.issueDate||'—')+' → '+esc(b.maturityDate||'—')+'</div></div>'+
-    '<div class="metric"><div class="mk">信評等級</div><div class="mv">'+ratingChip(b.rating)+(ratingUrl?' <a href="'+esc(ratingUrl)+'" target="_blank" rel="noopener noreferrer">來源</a>':'')+'</div></div>'+
+    '<div class="metric"><div class="mk">信評等級</div><div class="mv">'+ratingChip(b.rating)+(ratingUrl?' '+extLink(ratingUrl,'來源'):'')+'</div></div>'+
     '<div class="metric"><div class="mk">信評資料依據</div><div class="mv">'+esc(b.ratingBasis||b.ratingStatus||'未取得')+'</div></div>'+
     '<div class="metric"><div class="mk">評等機構／資料提供者</div><div class="mv">'+esc(b.agency||'—')+'｜'+esc(b.ratingDate||'—')+'</div></div>'+
-    '<div class="metric"><div class="mk">發行資料</div><div class="mv">'+(issueUrl?'<a href="'+esc(issueUrl)+'" target="_blank" rel="noopener noreferrer">開啟官方逐券頁</a>':'—')+'</div></div></div>';
+    '<div class="metric"><div class="mk">發行資料</div><div class="mv">'+(issueUrl?extLink(issueUrl,'開啟官方逐券頁'):'—')+'</div></div></div>';
   var face=rows.reduce(function(a,r){return a+r.face;},0),wy=wavg(rows,function(r){return r.yield;},function(r){return r.yf||0;}),last=rows.filter(function(r){return finite(r.yield);}).pop()||null,latestQuote=quotes[quotes.length-1]||null,exact=last?qmap.get(DATES[last.di]):null;   /* 最近一筆「有公布殖利率」的成交 */
   document.getElementById('bondKpis').innerHTML=
     '<div class="kpi"><div class="k">期間成交面額</div><div class="v">'+amtV(face)+'</div><div class="d">'+amtU(face)+'原幣</div></div>'+
@@ -2132,34 +2149,46 @@ function exportCSV(kind){
 }
 
 /* 匯入工具 */
+/* 每列帶 .ln（原檔行號，含標題列）供匯入時回報略過、重複的行；列數與單格長度設上限，避免異常檔案讓分頁卡住 */
+const CSV_LIMIT={rows:1500000,cell:5000};
 function parseCsvText(text){
   if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+  var tooMany=function(){return new Error('CSV 超過 '+CSV_LIMIT.rows.toLocaleString()+' 列上限');},tooLong=function(ln){return new Error('CSV 第 '+ln+' 行有超過 '+CSV_LIMIT.cell+' 字的欄位，不像本工具支援的檔案');};
   /* 整份檔案沒有半個雙引號時，欄位不可能含逗號或換行，可安全地用 split 快速解析
      （逐字元解析 30MB 要數十秒；快速路徑不到 1 秒） */
   if(text.indexOf('"')<0){
-    var out=[];text.split('\n').forEach(function(line){
+    var out=[];text.split('\n').forEach(function(line,li){
       if(line.charCodeAt(line.length-1)===13)line=line.slice(0,-1);
       if(!line)return;
       var cells=line.split(',');
-      for(var i=0;i<cells.length;i++)if(cells[i].trim()!==''){out.push(cells);return;}
+      if(line.length>CSV_LIMIT.cell&&cells.some(function(c){return c.length>CSV_LIMIT.cell;}))throw tooLong(li+1);
+      for(var i=0;i<cells.length;i++)if(cells[i].trim()!==''){if(out.length>=CSV_LIMIT.rows)throw tooMany();cells.ln=li+1;out.push(cells);return;}
     });
     return out;
   }
-  var rows=[],row=[],cell='',quoted=false;
+  var rows=[],row=[],cell='',quoted=false,ln=1,start=1;
+  function push(){row.ln=start;if(row.some(function(v){return String(v).trim()!=='';})){if(rows.length>=CSV_LIMIT.rows)throw tooMany();rows.push(row);}row=[];}
   for(var i=0;i<text.length;i++){
     var c=text[i];
+    if(c==='\n')ln++;
     if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else quoted=false;}else cell+=c;}
     else if(c==='"')quoted=true;
     else if(c===','){row.push(cell);cell='';}
-    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';}
+    else if(c==='\n'){row.push(cell);cell='';push();start=ln;}
     else if(c!=='\r')cell+=c;
+    if(cell.length>CSV_LIMIT.cell)throw tooLong(start);
   }
-  if(cell!==''||row.length){row.push(cell);rows.push(row);}
-  return rows.filter(function(r){return r.some(function(v){return String(v).trim()!=='';});});
+  if(cell!==''||row.length){row.push(cell);push();}
+  return rows;
 }
 function parseFairText(text,fileName){
-  var table=parseCsvText(text),rows=[],dateMatch=text.slice(0,5000).match(/(\d{4})\/(\d{2})\/(\d{2})/),fn=String(fileName||'').match(/(\d{4})(\d{2})(\d{2})/);
-  var day=dateMatch?dateMatch[1]+'-'+dateMatch[2]+'-'+dateMatch[3]:fn?fn[1]+'-'+fn[2]+'-'+fn[3]:null;
+  /* 資料日只認檔內「日期 Date：YYYY/MM/DD」標題列（官方檔第 2 列）；檔名日期須是有效日期才作後備，兩者不符即暫停。
+     V1.9.4 以前取檔內第一個斜線日期，缺標題的檔會把第一列的到期日當成資料日。 */
+  var table=parseCsvText(text),rows=[],expired=0,lab=text.slice(0,3000).match(/(?:日期|Date)\s*[:：]\s*(\d{4})\/(\d{2})\/(\d{2})/),fn=String(fileName||'').match(/(20\d{2})(\d{2})(\d{2})(?!\d)/);
+  var dIn=lab?lab[1]+'-'+lab[2]+'-'+lab[3]:null,dFn=fn?fn[1]+'-'+fn[2]+'-'+fn[3]:null;
+  if(dIn&&!isISO(dIn))dIn=null;if(dFn&&!isISO(dFn))dFn=null;
+  if(dIn&&dFn&&dIn!==dFn)throw new Error('檔內資料日 '+dIn+' 與檔名日期 '+dFn+' 不符，已暫停匯入，請確認檔案');
+  var day=dIn||dFn;
   /* update.py 累積的 data/quotes.csv（欄名 d,code,maturity,coupon,curve,fair,yld,name,issuer；可含多個資料日） */
   var qHead=table.length&&table[0].map(function(x){return String(x).trim();}),qi={};
   if(qHead)qHead.forEach(function(x,i){qi[x]=i;});
@@ -2169,11 +2198,11 @@ function parseFairText(text,fileName){
       if(!/^[BG][A-Z0-9]+$/.test(qcode))continue;
       var qd=String(qr[qi['d']]||'').trim(),qmat=String(qr[qi['maturity']]||'').trim();
       var qc=numReq(qr[qi['coupon']]),qf=numReq(qr[qi['fair']]),qy=numReq(qr[qi['yld']]);
-      if(isISO(qd)&&isISO(qmat)&&[qc,qf,qy].every(Number.isFinite))
-        rows.push([qd,qcode,qmat,qc,String(qr[qi['curve']]||'').trim(),qf,qy,clean(qr[qi['name']]||'',40),clean(qr[qi['issuer']]||'',100)]);
+      if(isISO(qd)&&isISO(qmat)&&[qc,qf,qy].every(Number.isFinite)){if(qmat<=qd){expired++;continue;}
+        rows.push([qd,qcode,qmat,qc,String(qr[qi['curve']]||'').trim(),qf,qy,clean(qr[qi['name']]||'',40),clean(qr[qi['issuer']]||'',100)]);}
     }
     if(!rows.length)throw new Error('quotes.csv 沒有可用的公平價格資料列');
-    return markFairImplied(rows);
+    rows.expired=expired;return markFairImplied(rows);
   }
   var headerIndex=table.findIndex(function(r){return r.map(function(x){return String(x).trim();}).indexOf('資料日')>=0&&r.map(function(x){return String(x).trim();}).indexOf('券號')>=0;});
   if(headerIndex>=0){
@@ -2183,17 +2212,19 @@ function parseFairText(text,fileName){
       if(!/^[BG][A-Z0-9]+$/.test(code))continue;
       var d=String(rr[H['資料日']]||day||'').trim(),maturity=String(rr[H['到期日']]||'').trim(),name=clean(rr[H['簡稱']]||'',40),issuer=clean(rr[H['發行公司']]||'',100);
       var coupon=numReq(rr[H['票面利率(%)']]),curve=String(rr[H['曲線級別']]||'').trim(),fair=numReq(rr[H['公平價格']]),y=numReq(rr[H['參考報價殖利率(%)']]);
-      if(isISO(d)&&isISO(maturity)&&[coupon,fair,y].every(Number.isFinite))rows.push([d,code,maturity,coupon,curve,fair,y,name,issuer]);
+      if(isISO(d)&&isISO(maturity)&&[coupon,fair,y].every(Number.isFinite)){if(maturity<=d){expired++;continue;}rows.push([d,code,maturity,coupon,curve,fair,y,name,issuer]);}
     }
   }else{
+    if(!day)throw new Error('找不到公平價格資料日：檔內沒有「日期 Date：」標題列，檔名也沒有有效日期');
     table.forEach(function(r){
       var code=String(r[0]||'').trim();if(!/^[BG][A-Z0-9]+$/.test(code)||r.length<7)return;
       var name=clean(r[1]||'',40),mat=String(r[2]||'').replace(/\D/g,''),coupon=numReq(r[3]),curve=String(r[4]||'').trim(),fair=numReq(r[5]),y=numReq(String(r[6]||'').replace(/[^0-9.+-]/g,''));
       var maturity=mat.length===8?mat.slice(0,4)+'-'+mat.slice(4,6)+'-'+mat.slice(6,8):'';
-      if(isISO(day)&&isISO(maturity)&&[coupon,fair,y].every(Number.isFinite))rows.push([day,code,maturity,coupon,curve,fair,y,name,'']);
+      if(isISO(day)&&isISO(maturity)&&[coupon,fair,y].every(Number.isFinite)){if(maturity<=day){expired++;return;}rows.push([day,code,maturity,coupon,curve,fair,y,name,'']);}
     });
   }
-  if(!rows.length)throw new Error('CSV 找不到可用的櫃買中心公平價格資料列');
+  if(!rows.length)throw new Error('CSV 找不到可用的櫃買中心公平價格資料列'+(expired?'（'+expired+' 筆到期日不晚於資料日，未匯入）':''));
+  rows.expired=expired;
   /* 官方殖利率一律保留；與「公平價格以一次還本公式反推」差超過 1 個百分點時，反推值放第 10 欄只作標示（⚠）。
      V1.9.3 以前會改用反推值，但分次還本券（例：B801AP）差距在 1% 上下游移，會把正確的官方數字換掉。 */
   return markFairImplied(rows);
@@ -2214,10 +2245,17 @@ function mergeQuotes(rows,source){
   var map=new Map(QUOTES.map(function(q){return[q[0]+'|'+q[1],q];}));
   var profiles=new Map(),IR=issuerRef().m;QUOTES.forEach(function(q){var p=profiles.get(q[1]);profiles.set(q[1],[q[7]||(p&&p[0])||'',q[8]||(p&&p[1])||'']);});BONDS.forEach(function(b){var p=profiles.get(b.code);if(!p)profiles.set(b.code,[b.name||'',b.issuer||'']);else{if(!p[0])p[0]=b.name||'';if(!p[1])p[1]=b.issuer||'';}});profiles.forEach(function(p,c){if(!p[1]&&IR&&IR.get(c))p[1]=IR.get(c);});
   rows.forEach(function(q){var p=profiles.get(q[1])||['',''],name=clean(q[7]||p[0],40),issuer=clean(q[8]||p[1],100);map.set(q[0]+'|'+q[1],[clean(q[0],10),clean(q[1],14),clean(q[2],10),+q[3],clean(q[4],20),+q[5],+q[6],name,issuer,finite(q[9])?+q[9]:null]);profiles.set(q[1],[name,issuer]);});
-  DATA.quotes=Array.from(map.values()).sort(function(a,b){return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);});
-  DATA.meta.importedAt=Date.now();DATA.meta.quoteRows=DATA.quotes.length;DATA.meta.quoteDate=DATA.quotes[DATA.quotes.length-1][0];DATA.meta.quoteSource=clean(source,140);
-  QUOTES=DATA.quotes;M=DATA.meta;rebuild();S.fairDate=DATA.meta.quoteDate;fillFairControls();calcOptions('');render();
-  if(BATCH.list)batchRecalc();
+  var prevQ=DATA.quotes,prevMeta=DATA.meta,prevFD=S.fairDate;
+  try{
+    DATA.quotes=Array.from(map.values()).sort(function(a,b){return a[0].localeCompare(b[0])||a[1].localeCompare(b[1]);});
+    DATA.meta=Object.assign({},prevMeta,{importedAt:Date.now(),quoteRows:DATA.quotes.length,quoteDate:DATA.quotes[DATA.quotes.length-1][0],quoteSource:clean(source,140)});
+    QUOTES=DATA.quotes;M=DATA.meta;rebuild();S.fairDate=DATA.meta.quoteDate;fillFairControls();calcOptions('');render();
+    if(BATCH.list)batchRecalc();
+  }catch(e){   // 中途失敗：還原匯入前的公平價格
+    DATA.quotes=prevQ;DATA.meta=prevMeta;QUOTES=prevQ;M=prevMeta;S.fairDate=prevFD;
+    try{rebuild();fillFairControls();calcOptions('');render();if(BATCH.list)batchRecalc();}catch(_){}
+    throw new Error('載入過程發生錯誤，已還原為匯入前的資料（'+(e&&e.message||e)+'）');
+  }
 }
 /* 瀏覽器 localStorage 約 5MB；資料量太大時直接略過，回傳 'ok'／'skip'／'fail'／'off' */
 function rememberData(){
@@ -2233,10 +2271,10 @@ async function importFairFile(file,msgId){
   if(!ADMIN)return;
   var msg=document.getElementById(msgId);msg.innerHTML='讀取中…';
   try{
-    if(file.size>150e6)throw new Error('檔案超過 150 MB 上限');
+    if(file.size>100e6)throw new Error('檔案超過 100 MB 上限');
     var rows=parseFairText(await decodeCsvFile(file),file.name);mergeQuotes(rows,file.name);
     var rem=rememberData(),qds=Array.from(new Set(rows.map(function(q){return q[0];}))).sort();
-    msg.innerHTML='<span class="ok">已載入 '+esc(file.name)+'：'+esc(qds.length>1?qds[0]+' ～ '+qds[qds.length-1]+'（'+qds.length+' 個資料日）':qds[0])+'，'+rows.length+' 筆參考報價。</span>'+
+    msg.innerHTML='<span class="ok">已載入 '+esc(file.name)+'：'+esc(qds.length>1?qds[0]+' ～ '+qds[qds.length-1]+'（'+qds.length+' 個資料日）':qds[0])+'，'+rows.length+' 筆參考報價。</span>'+(rows.expired?'<br><span class="bad">另有 '+rows.expired+' 筆到期日不晚於資料日，已略過未匯入。</span>':'')+
       (REMEMBER_NOTE[rem]?'<span class="muted"> '+REMEMBER_NOTE[rem]+'</span>':'');
   }catch(err){msg.innerHTML='<span class="bad">匯入失敗：'+esc(err.message)+'</span>';}
 }
@@ -2277,7 +2315,7 @@ const innerText=function(s){return s?unent(s.replace(/<[^>]+>/g,'')):'';};
 function sharedStrings(xml){if(!xml)return[];return(xml.match(tagRe('si'))||[]).map(function(si){return(si.match(tagRe('t'))||[]).map(innerText).join('');});}
 function colNum(ref){var n=0;String(ref).replace(/\d+/g,'').split('').forEach(function(ch){n=n*26+(ch.charCodeAt(0)-64);});return n-1;}
 function sheetRows(xml,sst){
-  var rows=[];(xml.match(tagRe('row'))||[]).forEach(function(rowXml){var cells=[],re=tagRe('c'),m;while((m=re.exec(rowXml))){var head=m[0].slice(0,m[0].indexOf('>')+1),ref=attr(head,'r');if(!ref)continue;var ci=colNum(ref),t=attr(head,'t'),body=m[1]||'',vt=body.match(tagRe('v','')),raw=vt?innerText(vt[0]):null,v=null;if(t==='s')v=raw!=null?sst[+raw]:null;else if(t==='inlineStr')v=(body.match(tagRe('t'))||[]).map(innerText).join('');else if(raw==null)v=null;else v=(t==='str'||isNaN(+raw))?raw:+raw;cells[ci]=v;}rows.push(cells);});return rows;
+  var rows=[];(xml.match(tagRe('row'))||[]).forEach(function(rowXml){var cells=[],re=tagRe('c'),m,rn=+attr(rowXml.slice(0,rowXml.indexOf('>')+1),'r');cells.ln=Number.isInteger(rn)&&rn>0?rn:rows.length+1;while((m=re.exec(rowXml))){var head=m[0].slice(0,m[0].indexOf('>')+1),ref=attr(head,'r');if(!ref)continue;var ci=colNum(ref),t=attr(head,'t'),body=m[1]||'',vt=body.match(tagRe('v','')),raw=vt?innerText(vt[0]):null,v=null;if(t==='s')v=raw!=null?sst[+raw]:null;else if(t==='inlineStr')v=(body.match(tagRe('t'))||[]).map(innerText).join('');else if(raw==null)v=null;else v=(t==='str'||isNaN(+raw))?raw:+raw;cells[ci]=v;}rows.push(cells);});return rows;
 }
 function excelDate(v){
   if(typeof v==='string'){var m=v.match(/^(\d{4})[-/](\d{2})[-/](\d{2})/);return m?m[1]+'-'+m[2]+'-'+m[3]:null;}
@@ -2292,8 +2330,30 @@ async function workbookSheet(zip,name){
   var xml=await zip.read('xl/'+path);if(!xml)throw new Error('讀不到「'+name+'」工作表內容');
   return sheetRows(xml,sharedStrings(await zip.read('xl/sharedStrings.xml')));
 }
-function payloadFromRows(rows,fileName){
-  var uniq=new Map();rows.forEach(function(r){uniq.set(r.day+'|'+r.code+'|'+r.market,r);});rows=Array.from(uniq.values());
+/* 幣別代碼：接受三碼代碼與常見中文名稱 */
+const CUR_ALIAS={'新台幣':'TWD','新臺幣':'TWD','台幣':'TWD','臺幣':'TWD','NTD':'TWD','NT$':'TWD','美元':'USD','美金':'USD','澳幣':'AUD','澳元':'AUD','人民幣':'CNY','歐元':'EUR','日圓':'JPY','日幣':'JPY'};
+function normCur(v){var t=String(v==null?'':v).trim(),u=t.toUpperCase();return CUR_ALIAS[t]||CUR_ALIAS[u]||(/^[A-Z]{3}$/.test(u)?u:t?'?':'');}
+/* 已知券號的幣別：HTML 內建資料，再以頁面目前資料覆蓋 */
+function knownCurrencies(){var m=new Map();[(typeof BUILTIN!=='undefined'&&BUILTIN&&BUILTIN.bonds)||[],(typeof BONDS!=='undefined'&&BONDS)||[]].forEach(function(list){list.forEach(function(b){if(b&&/^[A-Z]{3}$/.test(b.currency||''))m.set(b.code,b.currency);});});return m;}
+/* st＝{raw:來源資料列數, bad:[無效列行號]}。匯入列先判定幣別（檔內有效值 → 已知券號 → B／G 開頭國內券為 TWD；不明或衝突者隔離），
+   再分出完全重複（去除）與同鍵內容不同（中止匯入）；統計放 meta.importStats，供檢核表與匯入訊息逐項列出。 */
+function payloadFromRows(rows,fileName,st){
+  st=st||{raw:rows.length,bad:[]};
+  var known=knownCurrencies(),quar=[],why={},curOf=new Map(),kept=[];
+  function isolate(r,w){quar.push(r.line);why[w]=(why[w]||0)+1;}
+  rows.forEach(function(r){var ex=normCur(r.currency),ref=known.get(r.code);
+    if(ex==='?'){isolate(r,'幣別無法辨識');return;}
+    if(ex&&ref&&ex!==ref){isolate(r,'幣別與既有資料不符');return;}
+    var cur=ex||ref||(/^[BG]/.test(r.code)?'TWD':'');
+    if(!cur){isolate(r,'幣別不明');return;}
+    r.currency=cur;kept.push(r);var cs=curOf.get(r.code);if(!cs)curOf.set(r.code,cs=new Set());cs.add(cur);});
+  rows=kept.filter(function(r){if(curOf.get(r.code).size>1){isolate(r,'同券幣別不一致');return false;}return true;});
+  var uniq=new Map(),dup=[],conf=[],sig=function(r){return [r.face,r.amount,r.yield,r.ylo,r.yhi,r.price,r.rem,r.dur,r.trades,r.govSpread].map(function(v){return v==null?'':String(v);}).join('|');};
+  rows.forEach(function(r){var k=r.day+'|'+r.code+'|'+r.market,o=uniq.get(k);if(!o){uniq.set(k,r);return;}if(sig(o)===sig(r))dup.push(r.line);else conf.push([o.line,r.line,r.day,r.code,r.market]);});
+  if(conf.length)throw new Error('同一交易日、券號、市場別有 '+conf.length+' 組內容不同的資料，已停止匯入、未套用任何資料，請先核對來源檔：'+conf.slice(0,5).map(function(c){return '第 '+c[0]+'、'+c[1]+' 行（'+c[2]+' '+c[3]+' '+(['營業處所','等殖成交系統'][c[4]]||'')+'）';}).join('；')+(conf.length>5?'…':''));
+  rows=Array.from(uniq.values());
+  var stats={raw:st.raw,applied:rows.length,invalid:st.bad.length,invalidLines:st.bad.slice(0,20),dup:dup.length,dupLines:dup.slice(0,20),quar:quar.length,quarLines:quar.slice(0,20),quarWhy:Object.keys(why).map(function(k){return k+' '+why[k]+' 列';}).join('、')};
+  if(!rows.length)throw new Error('沒有可套用的交易資料列（來源 '+stats.raw+' 列：無效 '+stats.invalid+'、隔離 '+stats.quar+(stats.quarWhy?'〔'+stats.quarWhy+'〕':'')+'）');
   var dates=Array.from(new Set(rows.map(function(r){return r.day;}))).sort(),di=new Map(dates.map(function(d,i){return[d,i];})),codes=Array.from(new Set(rows.map(function(r){return r.code;}))).sort(),bi=new Map(codes.map(function(c,i){return[c,i];}));
   var bonds=codes.map(function(c){return{code:c,name:'',issuer:'',issuerStatus:'',type:c[0]==='B'?'公司債':c[0]==='G'?'金融債券':'國際債券',currency:'TWD',originalTenor:null,issueDate:null,maturityDate:null,issueUrl:'',marketUrl:'',rating:'',agency:'',ratingDate:null,ratingBasis:'',ratingStatus:'',ratingUrl:'',mopsBondRating:'',mopsIssuerRating:'',curveLevel:'',days:0,first:0,last:0,face:0,remaining:0,duration:0};});
   var seen=codes.map(function(){return new Set();}),last=codes.map(function(){return-1;}),recs=[];
@@ -2307,56 +2367,56 @@ function payloadFromRows(rows,fileName){
   bonds.forEach(function(b){var k=known.get(b.code);if(!k)return;
     ['name','issuer','issuerStatus','type','currency','originalTenor','issueDate','maturityDate','issueUrl','marketUrl','rating','agency','ratingDate','ratingBasis','ratingStatus','ratingUrl','mopsBondRating','mopsIssuerRating','curveLevel','coupon'].forEach(function(f){
       if((b[f]==null||b[f]==='')&&k[f]!=null&&k[f]!=='')b[f]=k[f];});});
-  return {meta:{src:fileName,generated:new Date().toISOString().slice(0,16).replace('T',' '),imported:true},dates:dates,markets:['營業處所','等殖成交系統'],bonds:bonds,recs:recs,quotes:DATA&&DATA.quotes?DATA.quotes:[],esg:(DATA&&DATA.esg)||undefined,mopsRating:(DATA&&DATA.mopsRating)||undefined,cocurve:(DATA&&DATA.cocurve)||undefined,issuerMap:(DATA&&DATA.issuerMap)||undefined};
+  return {meta:{src:fileName,generated:new Date().toISOString().slice(0,16).replace('T',' '),imported:true,importStats:stats},dates:dates,markets:['營業處所','等殖成交系統'],bonds:bonds,recs:recs,quotes:DATA&&DATA.quotes?DATA.quotes:[],esg:(DATA&&DATA.esg)||undefined,mopsRating:(DATA&&DATA.mopsRating)||undefined,cocurve:(DATA&&DATA.cocurve)||undefined,issuerMap:(DATA&&DATA.issuerMap)||undefined};
 }
 async function parseXlsx(buf,fileName){
   var zip=await openZip(buf),rows=await workbookSheet(zip,'交易明細'),hi=rows.findIndex(function(r){return r&&r.indexOf('交易日')>=0&&r.indexOf('債券代號')>=0;});
   if(hi<0)throw new Error('「交易明細」找不到標題列');
   var H={};rows[hi].forEach(function(x,i){if(x!=null)H[String(x).trim()]=i;});
   ['交易日','市場別','債券代號','債券簡稱','發行公司','債券類別','幣別','修正存續期間','剩餘年期','加權平均成交殖利率(%)','成交面額(億元原幣)'].forEach(function(k){if(H[k]==null)throw new Error('缺少必要欄位：'+k);});
-  var out=[],skipped=0;
+  var out=[],raw=0,bad=[];
   function g(r,k){return H[k]==null?null:r[H[k]];}
   for(var i=hi+1;i<rows.length;i++){
-    var r=rows[i];if(!r)continue;var rawFace=g(r,'成交面額(億元原幣)'),rawYield=g(r,'加權平均成交殖利率(%)'),rawRem=g(r,'剩餘年期'),day=excelDate(g(r,'交易日')),code=String(g(r,'債券代號')||'').trim(),market=['營業處所','等殖成交系統'].indexOf(String(g(r,'市場別')||'').trim()),face=rawFace==null?NaN:+rawFace,y=rawYield==null||String(rawYield).trim()===''||String(rawYield).trim()==='-'?null:+rawYield,rem=rawRem==null?NaN:+rawRem;
-    if(!day||!/^[BGF][A-Z0-9]+$/.test(code)||market<0||!(face>0)||!Number.isFinite(rem)||(y!==null&&!Number.isFinite(y))){skipped++;continue;}   /* 殖利率空白＝櫃買未公布，照收 */
+    var r=rows[i];if(!r||!r.some(function(v){return v!=null&&String(v).trim()!=='';}))continue;raw++;var rawFace=g(r,'成交面額(億元原幣)'),rawYield=g(r,'加權平均成交殖利率(%)'),rawRem=g(r,'剩餘年期'),day=excelDate(g(r,'交易日')),code=String(g(r,'債券代號')||'').trim(),market=['營業處所','等殖成交系統'].indexOf(String(g(r,'市場別')||'').trim()),face=rawFace==null?NaN:+rawFace,y=rawYield==null||String(rawYield).trim()===''||String(rawYield).trim()==='-'?null:+rawYield,rem=rawRem==null?NaN:+rawRem;
+    if(!day||!/^[BGF][A-Z0-9]+$/.test(code)||market<0||!(face>0)||!Number.isFinite(rem)||(y!==null&&!Number.isFinite(y))){bad.push(r.ln||i+1);continue;}   /* 殖利率空白＝櫃買未公布，照收 */
     var amountRaw=+g(r,'成交金額(原幣)');
-    out.push({day:day,code:code,market:market,face:face,amount:Number.isFinite(amountRaw)?amountRaw/1e8:0,yield:y,ylo:finite(numReq(g(r,'最低成交殖利率(%)')))?numReq(g(r,'最低成交殖利率(%)')):y,yhi:finite(numReq(g(r,'最高成交殖利率(%)')))?numReq(g(r,'最高成交殖利率(%)')):y,price:+g(r,'加權平均百元價')||0,rem:rem,dur:+g(r,'修正存續期間')||0,trades:+g(r,'成交筆數')||0,govSpread:g(r,'公債利差(bp)')!=null&&Number.isFinite(+g(r,'公債利差(bp)'))?+g(r,'公債利差(bp)'):null,name:clean(g(r,'債券簡稱'),40),issuer:clean(g(r,'發行公司'),80),issuerStatus:clean(g(r,'發行公司對照狀態'),80),type:clean(g(r,'債券類別'),20),currency:clean(g(r,'幣別'),8),originalTenor:g(r,'原始發行年期')!=null&&Number.isFinite(+g(r,'原始發行年期'))?+g(r,'原始發行年期'):null,issueDate:excelDate(g(r,'發行日')),maturityDate:excelDate(g(r,'到期日')),issueUrl:cleanUrl(g(r,'發行資料連結'),600),marketUrl:cleanUrl(g(r,'行情來源連結'),600),rating:clean(g(r,'等級／曲線級別'),24),agency:clean(g(r,'評等機構／資料提供者'),60),ratingDate:excelDate(g(r,'評等／觀察日期'))||clean(g(r,'評等／觀察日期'),16),ratingStatus:clean(g(r,'逐券資料狀態'),100),ratingBasis:clean(g(r,'信評資料依據')||g(r,'信評資料口徑'),160),ratingUrl:cleanUrl(g(r,'信評來源連結'),600),curveLevel:clean(g(r,'等級／曲線級別'),24)});
+    out.push({line:r.ln||i+1,day:day,code:code,market:market,face:face,amount:Number.isFinite(amountRaw)?amountRaw/1e8:0,yield:y,ylo:finite(numReq(g(r,'最低成交殖利率(%)')))?numReq(g(r,'最低成交殖利率(%)')):y,yhi:finite(numReq(g(r,'最高成交殖利率(%)')))?numReq(g(r,'最高成交殖利率(%)')):y,price:+g(r,'加權平均百元價')||0,rem:rem,dur:+g(r,'修正存續期間')||0,trades:+g(r,'成交筆數')||0,govSpread:g(r,'公債利差(bp)')!=null&&Number.isFinite(+g(r,'公債利差(bp)'))?+g(r,'公債利差(bp)'):null,name:clean(g(r,'債券簡稱'),40),issuer:clean(g(r,'發行公司'),80),issuerStatus:clean(g(r,'發行公司對照狀態'),80),type:clean(g(r,'債券類別'),20),currency:clean(g(r,'幣別'),8),originalTenor:g(r,'原始發行年期')!=null&&Number.isFinite(+g(r,'原始發行年期'))?+g(r,'原始發行年期'):null,issueDate:excelDate(g(r,'發行日')),maturityDate:excelDate(g(r,'到期日')),issueUrl:cleanUrl(g(r,'發行資料連結'),600),marketUrl:cleanUrl(g(r,'行情來源連結'),600),rating:clean(g(r,'等級／曲線級別'),24),agency:clean(g(r,'評等機構／資料提供者'),60),ratingDate:excelDate(g(r,'評等／觀察日期'))||clean(g(r,'評等／觀察日期'),16),ratingStatus:clean(g(r,'逐券資料狀態'),100),ratingBasis:clean(g(r,'信評資料依據')||g(r,'信評資料口徑'),160),ratingUrl:cleanUrl(g(r,'信評來源連結'),600),curveLevel:clean(g(r,'等級／曲線級別'),24)});
   }
   if(!out.length)throw new Error('「交易明細」沒有可用資料列');
-  var p=payloadFromRows(out,fileName);p.meta.skipped=skipped;return p;
+  return payloadFromRows(out,fileName,{raw:raw,bad:bad});
 }
 function parseTransactionCsv(text,fileName){
   var t=parseCsvText(text);if(!t.length)throw new Error('CSV 是空的');var h=t[0].map(function(x){return String(x).replace(/^'/,'').trim();}),H={};h.forEach(function(x,i){H[x]=i;});
   /* update.py 累積的 data/records.csv（欄名 d,code,name,cur,mk,face,amt,yavg,ylo,yhi,pavg,rem,dur,trades,spread） */
   if(['d','code','mk','face','yavg','rem'].every(function(k){return H[k]!=null;})){
-    var sOut=[];
+    var sOut=[],sRaw=0,sBad=[];
     function sc(r,k){return String(H[k]==null||r[H[k]]==null?'':r[H[k]]).trim();}
     for(var si=1;si<t.length;si++){
-      var sr=t[si],sday=sc(sr,'d'),scode=sc(sr,'code'),smk=+sc(sr,'mk'),sface=+sc(sr,'face'),sy=sc(sr,'yavg')===''?null:+sc(sr,'yavg'),srem=+sc(sr,'rem');
-      if(['mk','face','rem'].some(function(k){return sc(sr,k)==='';}))continue;   // 必要欄空白不可轉成 0；殖利率空白＝櫃買未公布，照收（面額計入、殖利率統計不納入）
-      if(!isISO(sday)||!/^[BGF][A-Z0-9]+$/.test(scode)||(smk!==0&&smk!==1)||!(sface>0)||!Number.isFinite(srem)||(sy!==null&&!Number.isFinite(sy)))continue;
+      var sr=t[si];sRaw++;var sday=sc(sr,'d'),scode=sc(sr,'code'),smk=+sc(sr,'mk'),sface=+sc(sr,'face'),sy=sc(sr,'yavg')===''?null:+sc(sr,'yavg'),srem=+sc(sr,'rem');
+      if(['mk','face','rem'].some(function(k){return sc(sr,k)==='';})){sBad.push(sr.ln);continue;}   // 必要欄空白不可轉成 0；殖利率空白＝櫃買未公布，照收（面額計入、殖利率統計不納入）
+      if(!isISO(sday)||!/^[BGF][A-Z0-9]+$/.test(scode)||(smk!==0&&smk!==1)||!(sface>0)||!Number.isFinite(srem)||(sy!==null&&!Number.isFinite(sy))){sBad.push(sr.ln);continue;}
       var ssp=sc(sr,'spread');
-      sOut.push({day:sday,code:scode,market:smk,face:sface,amount:+sc(sr,'amt')||0,yield:sy,
+      sOut.push({line:sr.ln,day:sday,code:scode,market:smk,face:sface,amount:+sc(sr,'amt')||0,yield:sy,
         ylo:Number.isFinite(+sc(sr,'ylo'))&&sc(sr,'ylo')!==''?+sc(sr,'ylo'):sy,
         yhi:Number.isFinite(+sc(sr,'yhi'))&&sc(sr,'yhi')!==''?+sc(sr,'yhi'):sy,
         price:+sc(sr,'pavg')||0,rem:srem,dur:+sc(sr,'dur')||0,trades:+sc(sr,'trades')||0,
         govSpread:ssp!==''&&Number.isFinite(+ssp)?+ssp:null,
         name:clean(sc(sr,'name'),40),issuer:'',
         type:scode[0]==='B'?'公司債':scode[0]==='G'?'金融債券':'國際債券',
-        currency:clean(sc(sr,'cur'),8)||'TWD',originalTenor:null,issueDate:null,maturityDate:null,
+        currency:clean(sc(sr,'cur'),8),   // 空白不預設 TWD：由 payloadFromRows 依券號回填，無法判定者隔離originalTenor:null,issueDate:null,maturityDate:null,
         rating:'',agency:'',ratingDate:null,ratingStatus:'',ratingBasis:'',ratingUrl:''});
     }
     if(!sOut.length)throw new Error('records.csv 沒有可用交易資料列');
-    return payloadFromRows(sOut,fileName);
+    return payloadFromRows(sOut,fileName,{raw:sRaw,bad:sBad});
   }
   ['交易日','市場別','債券代號','債券簡稱','發行公司','債券類別','幣別','剩餘年期','加權平均成交殖利率(%)','成交面額(億元原幣)'].forEach(function(k){if(H[k]==null)throw new Error('交易 CSV 缺少欄位：'+k);});
-  function c(r,k){return String(r[H[k]]==null?'':r[H[k]]).replace(/^'/,'').trim();}var out=[];
+  function c(r,k){return String(r[H[k]]==null?'':r[H[k]]).replace(/^'/,'').trim();}var out=[],raw=0,bad=[];
   for(var i=1;i<t.length;i++){
-    var r=t[i],day=c(r,'交易日'),code=c(r,'債券代號'),market=['營業處所','等殖成交系統'].indexOf(c(r,'市場別')),faceText=c(r,'成交面額(億元原幣)'),yieldText=c(r,'加權平均成交殖利率(%)'),remText=c(r,'剩餘年期'),face=faceText===''?NaN:+faceText,y=yieldText===''||yieldText==='-'?null:+yieldText,rem=remText===''?NaN:+remText;
-    if(!isISO(day)||!/^[BGF][A-Z0-9]+$/.test(code)||market<0||!(face>0)||!Number.isFinite(rem)||(y!==null&&!Number.isFinite(y)))continue;   /* 殖利率空白＝櫃買未公布，照收 */
-    out.push({day:day,code:code,market:market,face:face,amount:+c(r,'成交金額(億元原幣)')||0,yield:y,ylo:finite(numReq(c(r,'最低成交殖利率(%)')))?numReq(c(r,'最低成交殖利率(%)')):y,yhi:finite(numReq(c(r,'最高成交殖利率(%)')))?numReq(c(r,'最高成交殖利率(%)')):y,price:+c(r,'加權平均百元價')||0,rem:rem,dur:+c(r,'修正存續期間')||0,trades:+c(r,'成交筆數')||0,govSpread:c(r,'公債利差(bp)')!==''&&Number.isFinite(+c(r,'公債利差(bp)'))?+c(r,'公債利差(bp)'):null,name:clean(c(r,'債券簡稱'),40),issuer:clean(c(r,'發行公司'),80),type:clean(c(r,'債券類別'),20),currency:clean(c(r,'幣別'),8),originalTenor:+c(r,'原始發行年期')||null,issueDate:c(r,'發行日')||null,maturityDate:c(r,'到期日')||null,rating:clean(c(r,'等級／曲線級別'),24),agency:clean(c(r,'評等機構／資料提供者'),60),ratingDate:c(r,'評等／觀察日期')||null,ratingStatus:clean(c(r,'逐券資料狀態'),100),ratingBasis:clean(c(r,'信評資料依據')||c(r,'信評資料口徑'),160),ratingUrl:cleanUrl(c(r,'信評來源連結'),500)});
+    var r=t[i];raw++;var day=c(r,'交易日'),code=c(r,'債券代號'),market=['營業處所','等殖成交系統'].indexOf(c(r,'市場別')),faceText=c(r,'成交面額(億元原幣)'),yieldText=c(r,'加權平均成交殖利率(%)'),remText=c(r,'剩餘年期'),face=faceText===''?NaN:+faceText,y=yieldText===''||yieldText==='-'?null:+yieldText,rem=remText===''?NaN:+remText;
+    if(!isISO(day)||!/^[BGF][A-Z0-9]+$/.test(code)||market<0||!(face>0)||!Number.isFinite(rem)||(y!==null&&!Number.isFinite(y))){bad.push(r.ln);continue;}   /* 殖利率空白＝櫃買未公布，照收 */
+    out.push({line:r.ln,day:day,code:code,market:market,face:face,amount:+c(r,'成交金額(億元原幣)')||0,yield:y,ylo:finite(numReq(c(r,'最低成交殖利率(%)')))?numReq(c(r,'最低成交殖利率(%)')):y,yhi:finite(numReq(c(r,'最高成交殖利率(%)')))?numReq(c(r,'最高成交殖利率(%)')):y,price:+c(r,'加權平均百元價')||0,rem:rem,dur:+c(r,'修正存續期間')||0,trades:+c(r,'成交筆數')||0,govSpread:c(r,'公債利差(bp)')!==''&&Number.isFinite(+c(r,'公債利差(bp)'))?+c(r,'公債利差(bp)'):null,name:clean(c(r,'債券簡稱'),40),issuer:clean(c(r,'發行公司'),80),type:clean(c(r,'債券類別'),20),currency:clean(c(r,'幣別'),8),originalTenor:+c(r,'原始發行年期')||null,issueDate:c(r,'發行日')||null,maturityDate:c(r,'到期日')||null,rating:clean(c(r,'等級／曲線級別'),24),agency:clean(c(r,'評等機構／資料提供者'),60),ratingDate:c(r,'評等／觀察日期')||null,ratingStatus:clean(c(r,'逐券資料狀態'),100),ratingBasis:clean(c(r,'信評資料依據')||c(r,'信評資料口徑'),160),ratingUrl:cleanUrl(c(r,'信評來源連結'),500)});
   }
-  if(!out.length)throw new Error('CSV 沒有可用交易資料列');return payloadFromRows(out,fileName);
+  if(!out.length)throw new Error('CSV 沒有可用交易資料列');return payloadFromRows(out,fileName,{raw:raw,bad:bad});
 }
 /* 發行公司參照：HTML 內建的完整對照表（含尚未成交的券）＋內建逐券資料 */
 function issuerRef(){
@@ -2367,16 +2427,21 @@ function issuerRef(){
   var fam=new Map();m.forEach(function(v,k){var f=k.slice(0,4);if(!fam.has(f))fam.set(f,new Set());fam.get(f).add(v);});
   return issuerRef.c={m:m,fam:fam};
 }
-/* 信評以 HTML 內建資料為準：內建逐券信評來自公開資訊觀測站月報（update.py 產生 HTML 時最新），
-   匯入的 CSV／JSON 或先前記住的資料可能是舊快照，載入時覆蓋；信評歷史同樣沿用內建 */
-function refreshRatings(p){
-  if(!BUILTIN||!BUILTIN.bonds)return;
-  var ref=new Map(BUILTIN.bonds.map(function(b){return[b.code,b];}));
+/* 信評與對照資料：HTML 內建資料（update.py 產生時最新）與匯入資料比新舊——
+   匯入資料的交易日終點較新（例：較新的 JSON 備份或記住的資料）：保留匯入值，內建只補缺漏；
+   否則（較舊備份、CSV／xlsx 交易檔）：內建逐券信評、信評歷史、發行條件、參考利率、ESG、發行公司對照優先。回傳說明文字。 */
+const RATING_KEYS=['rating','agency','ratingDate','ratingBasis','ratingStatus','ratingUrl','mopsBondRating','mopsIssuerRating'];
+function refreshRatings(p,newer){
+  if(!BUILTIN||!BUILTIN.bonds)return '';
+  var ref=new Map(BUILTIN.bonds.map(function(b){return[b.code,b];})),replaced=0,filled=0,sv=function(v,k){v=v==null?'':String(v);return /Url$/.test(k)?cleanUrl(v,600):clean(v,180);};   // 兩邊用同樣的清理再比，避免 S&P 等符號差異被算成替換
   p.bonds.forEach(function(b){var r=ref.get(b.code);if(!r||!/公開資訊觀測站/.test(r.ratingStatus||''))return;
-    ['rating','agency','ratingDate','ratingBasis','ratingStatus','ratingUrl','mopsBondRating','mopsIssuerRating'].forEach(function(k){b[k]=r[k];});});
-  var h=BUILTIN.ratingHist||{};p.ratingHist=Object.assign({},p.ratingHist&&typeof p.ratingHist==='object'?p.ratingHist:{},h);
-  /* 觀測站發行條件、參考利率、ESG 名單、發行公司對照同樣以內建（較新）為準併入，舊快照只補內建沒有的鍵 */
-  ['mopsRating','cocurve','esg','issuerMap'].forEach(function(k){var o=p[k]&&typeof p[k]==='object'&&!Array.isArray(p[k])?p[k]:{};p[k]=Object.assign({},o,BUILTIN[k]||{});});
+    if(newer){if(!b.rating){RATING_KEYS.forEach(function(k){b[k]=r[k];});filled++;}return;}
+    if(RATING_KEYS.some(function(k){return sv(b[k],k)!==sv(r[k],k);}))replaced++;
+    RATING_KEYS.forEach(function(k){b[k]=r[k];});});
+  var obj=function(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{};};
+  ['ratingHist','mopsRating','cocurve','esg','issuerMap'].forEach(function(k){var o=obj(p[k]),h=obj(BUILTIN[k]);p[k]=newer?Object.assign({},h,o):Object.assign({},o,h);});
+  return newer?'匯入資料較 HTML 內建資料新，信評與對照資料保留匯入值'+(filled?'；'+filled+' 券缺信評以內建資料補上':'')+'。'
+    :replaced?'信評以 HTML 內建資料（觀測站月報）為準：'+replaced+' 券的信評與匯入檔不同，已改用內建值；信評歷史、發行條件、參考利率、ESG 名單、發行公司對照亦以內建為準，匯入檔只補內建沒有的券。':'';
 }
 /* 空白發行公司依序以：內建對照表 → 同券號前 4 碼家族 → 櫃買簡稱慣例（P＋年＋發行人簡稱＋期別）補上 */
 function fillIssuers(bonds){
@@ -2393,25 +2458,49 @@ function normalizePayload(p,source){
   if(!p||!Array.isArray(p.dates)||!Array.isArray(p.bonds)||!Array.isArray(p.recs)||!Array.isArray(p.markets)||!p.dates.length||!p.bonds.length||!p.recs.length)throw new Error('資料結構不完整');
   if(p.dates.length>20000||p.bonds.length>10000||p.recs.length>500000)throw new Error('資料量超過安全上限');
   if(!p.dates.every(isISO))throw new Error('交易日格式不正確');
+  var rawMeta=p.meta&&typeof p.meta==='object'&&!Array.isArray(p.meta)?p.meta:{},newer=!!(BUILTIN&&BUILTIN.meta&&isISO(rawMeta.end)&&rawMeta.end>BUILTIN.meta.end);
   for(var d=1;d<p.dates.length;d++)if(p.dates[d]<=p.dates[d-1])throw new Error('交易日必須遞增且不可重複');
   if(p.markets.length!==2||p.markets[0]!=='營業處所'||p.markets[1]!=='等殖成交系統')throw new Error('市場別結構不符');
-  var seen=new Set();p.bonds.forEach(function(b){if(!b||!/^[BGF][A-Z0-9]+$/.test(String(b.code||''))||seen.has(b.code))throw new Error('債券代號無效或重複');seen.add(b.code);['code','name','issuer','issuerStatus','type','currency','issueUrl','marketUrl','rating','agency','ratingBasis','ratingStatus','ratingUrl','curveLevel'].forEach(function(k){b[k]=k.toLowerCase().indexOf('url')>=0?cleanUrl(b[k],600):clean(b[k],k==='issuer'?100:180);});});
-  fillIssuers(p.bonds);refreshRatings(p);
+  var seen=new Set();p.bonds.forEach(function(b){if(!b||!/^[BGF][A-Z0-9]+$/.test(String(b.code||''))||seen.has(b.code))throw new Error('債券代號無效或重複');seen.add(b.code);['code','name','issuer','issuerStatus','type','currency','issueUrl','marketUrl','rating','agency','ratingBasis','ratingStatus','ratingUrl','curveLevel'].forEach(function(k){b[k]=k.toLowerCase().indexOf('url')>=0?cleanUrl(b[k],600):clean(b[k],k==='issuer'?100:180);});
+    /* 幣別不可空白（幣別篩選、原幣加總都靠它）：無效時以內建資料或 B／G 國內券推定，仍不明就拒絕 */
+    var cu=normCur(b.currency);if(!/^[A-Z]{3}$/.test(cu)){cu=knownCurrencies().get(b.code)||(/^[BG]/.test(b.code)?'TWD':'');if(!cu)throw new Error('債券 '+b.code+' 缺少或無法辨識幣別');}b.currency=cu;});
+  fillIssuers(p.bonds);var ratingNote=refreshRatings(p,newer);
   var agg=p.bonds.map(function(){return{days:new Set(),first:Infinity,last:-1,face:0,remaining:0,duration:0};});
   var rkeys=new Set();
+  /* 依交易日、券號、市場別排序：之後「最近成交」等都取每券最後一筆，順序顛倒的備份會抓錯 */
+  if(!p.recs.every(function(r){return Array.isArray(r)&&r.length>=13;}))throw new Error('交易明細索引無效');
+  p.recs.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];});
   p.recs.forEach(function(r){if(!Array.isArray(r)||r.length<13||!Number.isInteger(r[0])||r[0]<0||r[0]>=p.dates.length||!Number.isInteger(r[1])||r[1]<0||r[1]>=p.bonds.length||!Number.isInteger(r[2])||r[2]<0||r[2]>1)throw new Error('交易明細索引無效');for(var i=3;i<=11;i++){if(i>=5&&i<=7&&r[i]==null)continue;if(!finite(r[i]))throw new Error('交易明細含非數值欄位');}if(!(r[3]>0)||r[3]>1e7||(r[5]!=null&&(r[5]<-50||r[5]>100))||r[9]<0||r[9]>200)throw new Error('交易明細數值超出合理範圍');var rk=r[0]+'|'+r[1]+'|'+r[2];if(rkeys.has(rk))throw new Error('交易明細重複（同一交易日、券號、市場別出現兩次）');rkeys.add(rk);if(r[12]!=null&&!finite(r[12]))r[12]=null;var a=agg[r[1]];a.days.add(r[0]);a.face+=r[3];a.first=Math.min(a.first,r[0]);if(r[0]>=a.last){a.last=r[0];a.remaining=r[9];a.duration=r[10];}});
   p.bonds.forEach(function(b,i){var a=agg[i];if(a.last<0)throw new Error('有債券但沒有成交紀錄');b.days=a.days.size;b.first=a.first;b.last=a.last;b.face=+a.face.toFixed(5);b.remaining=a.remaining;b.duration=a.duration;});
   if(!Array.isArray(p.quotes))p.quotes=[];
-  p.quotes=p.quotes.filter(function(q){return Array.isArray(q)&&q.length>=7&&isISO(q[0])&&/^[BG][A-Z0-9]+$/.test(q[1])&&isISO(q[2])&&[q[3],q[5],q[6]].every(finite);}).map(function(q){return[clean(q[0],10),clean(q[1],14),clean(q[2],10),+q[3],clean(q[4],20),+q[5],+q[6],clean(q[7]||'',40),clean(q[8]||'',100),q.length>=10?(finite(q[9])?+q[9]:null):undefined];});var legacyQ=p.quotes.filter(function(q){return q[9]===undefined;});if(legacyQ.length)markFairImplied(legacyQ);   /* 舊版 9 欄備份：補算反推標示 */
+  p.quotes=p.quotes.filter(function(q){return Array.isArray(q)&&q.length>=7&&isISO(q[0])&&/^[BG][A-Z0-9]+$/.test(q[1])&&isISO(q[2])&&[q[3],q[5],q[6]].every(finite);}).map(function(q){return[clean(q[0],10),clean(q[1],14),clean(q[2],10),+q[3],clean(q[4],20),+q[5],+q[6],clean(q[7]||'',40),clean(q[8]||'',100),q.length>=10?(finite(q[9])?+q[9]:null):undefined];});if(p.quotes.length>1500000)throw new Error('公平價格資料量超過安全上限');
+  /* 資料日＋券號須唯一：完全相同者去除，內容不同者中止 */
+  var qm=new Map(),qconf=[];p.quotes.forEach(function(q){var k=q[0]+'|'+q[1],o=qm.get(k);if(!o){qm.set(k,q);return;}if(o.slice(0,7).join('|')!==q.slice(0,7).join('|'))qconf.push(k.replace('|',' '));});
+  if(qconf.length)throw new Error('公平價格同一資料日與券號有 '+qconf.length+' 組內容不同的資料（例：'+qconf.slice(0,3).join('、')+'），已停止匯入');
+  p.quotes=Array.from(qm.values()).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0;});
+  var legacyQ=p.quotes.filter(function(q){return q[9]===undefined;});if(legacyQ.length)markFairImplied(legacyQ);   /* 舊版 9 欄備份：補算反推標示 */
+  /* 匯入統計（CSV／xlsx 由 payloadFromRows 產生；之後記住或匯出 JSON 會沿用）：預期值用來源列數，不再拿處理後筆數自比 */
+  var ist=rawMeta.importStats,I=function(v){return Number.isInteger(v)&&v>=0?v:0;},L=function(a){return Array.isArray(a)?a.filter(function(x){return Number.isInteger(x)&&x>0;}).slice(0,20):[];},st=null;
+  if(ist&&typeof ist==='object')st={raw:I(ist.raw),applied:I(ist.applied),invalid:I(ist.invalid),invalidLines:L(ist.invalidLines),dup:I(ist.dup),dupLines:L(ist.dupLines),quar:I(ist.quar),quarLines:L(ist.quarLines),quarWhy:clean(ist.quarWhy||'',200)};
+  if(st&&st.applied!==p.recs.length)st=null;   // 統計與明細對不上（例：手改過的備份）就不採用
+  var lines=function(a,n){return a.length?'（第 '+a.join('、')+(n>a.length?'… 等':'')+' 行）':'';};
+  var checks=st?[
+    {item:'來源資料列數＝套用＋無效＋完全重複＋隔離',expected:st.raw,actual:st.applied+st.invalid+st.dup+st.quar,status:st.raw===st.applied+st.invalid+st.dup+st.quar?'PASS':'FAIL'},
+    {item:'套用交易明細列數',expected:st.raw,actual:p.recs.length,status:p.recs.length===st.raw?'PASS':'注意'},
+    {item:'略過的無效列'+lines(st.invalidLines,st.invalid),expected:0,actual:st.invalid,status:st.invalid?'注意':'PASS'},
+    {item:'完全重複列（已去除）'+lines(st.dupLines,st.dup),expected:0,actual:st.dup,status:st.dup?'注意':'PASS'},
+    {item:'隔離列'+(st.quarWhy?'：'+st.quarWhy:'')+lines(st.quarLines,st.quar),expected:0,actual:st.quar,status:st.quar?'注意':'PASS'}
+  ]:[{item:'交易明細列數（JSON 備份或記住的資料，沒有來源檔列數可比）',expected:'—',actual:p.recs.length,status:'—'}];
   var currencyFace={};p.recs.forEach(function(r){var c=p.bonds[r[1]].currency||'未標示';currencyFace[c]=(currencyFace[c]||0)+r[3];});
-  p.meta={start:p.dates[0],end:p.dates[p.dates.length-1],generated:new Date().toISOString().slice(0,16).replace('T',' '),src:clean(source||'瀏覽器匯入資料',140),rows:p.recs.length,nDays:p.dates.length,nBonds:p.bonds.length,nIssuers:new Set(p.bonds.map(function(b){return b.issuer;}).filter(Boolean)).size,currencyFace:currencyFace,quoteDate:p.quotes.length?p.quotes.map(function(q){return q[0];}).sort().pop():null,quoteRows:p.quotes.length,quoteSource:clean((p.meta&&p.meta.quoteSource)||'已匯入公平價格資料',140),checks:[{item:'交易明細列數',expected:p.recs.length,actual:p.recs.length,status:'PASS'},{item:'債券代號唯一性',expected:p.bonds.length,actual:seen.size,status:seen.size===p.bonds.length?'PASS':'FAIL'},{item:'交易日遞增且不重複',expected:'是',actual:'是',status:'PASS'}],imported:true,importedAt:Date.now()};
+  p.meta={start:p.dates[0],end:p.dates[p.dates.length-1],generated:new Date().toISOString().slice(0,16).replace('T',' '),src:clean(source||'瀏覽器匯入資料',140),rows:p.recs.length,nDays:p.dates.length,nBonds:p.bonds.length,nIssuers:new Set(p.bonds.map(function(b){return b.issuer;}).filter(Boolean)).size,currencyFace:currencyFace,quoteDate:p.quotes.length?p.quotes.map(function(q){return q[0];}).sort().pop():null,quoteRows:p.quotes.length,quoteSource:clean((p.meta&&p.meta.quoteSource)||'已匯入公平價格資料',140),importStats:st,ratingNote:clean(ratingNote,400),checks:checks.concat([{item:'債券代號唯一性',expected:p.bonds.length,actual:seen.size,status:seen.size===p.bonds.length?'PASS':'FAIL'},{item:'交易日遞增且不重複',expected:'是',actual:'是',status:'PASS'}]),imported:true,importedAt:Date.now()};
   return p;
 }
 async function importFile(file){
   if(!ADMIN)return;
   var msg=gid('impMsg');msg.innerHTML='讀取中…';
   try{
-    if(file.size>150e6)throw new Error('檔案超過 150 MB 上限');var p;
+    var isJson=/\.json$/i.test(file.name),lim=isJson?150e6:/\.xlsx$/i.test(file.name)?60e6:100e6;   // 各格式大小上限
+    if(file.size>lim)throw new Error('檔案超過 '+lim/1e6+' MB 上限');var p,qNote='';
     if(/\.xlsx$/i.test(file.name))p=await parseXlsx(await file.arrayBuffer(),file.name);
     else if(/\.json$/i.test(file.name))p=JSON.parse(await file.text());
     else if(/\.csv$/i.test(file.name)){
@@ -2419,10 +2508,15 @@ async function importFile(file){
       if(/bndcrvpx/i.test(file.name)||text.indexOf('Corporate Bond and Financial Debenture Fair Value')>=0||text.indexOf('公司債及金融債公平價格')>=0||/^\ufeff?d,code,maturity,/.test(text)||/^\ufeff?資料日,券號,/.test(text)){await importFairFile(file,'impMsg');return;}
       p=parseTransactionCsv(text,file.name);
     }else throw new Error('只支援 .xlsx、.csv 或 .json');
-    if(!p.quotes||!p.quotes.length)p.quotes=DATA.quotes;
-    p=normalizePayload(p,file.name);loadData(p);
-    var rem2=rememberData();
-    msg.innerHTML='<span class="ok">已載入 '+esc(file.name)+'：'+esc(p.meta.start)+' ～ '+esc(p.meta.end)+'，'+p.meta.nBonds+' 檔券、'+p.meta.rows+' 筆明細。</span>'+
+    /* 交易 CSV／xlsx 不含公平價格，沿用目前頁面的；JSON 備份帶了公平價格陣列（即使是空的）就照備份，沒帶才沿用並說明 */
+    if(isJson){if(!p||!Array.isArray(p.quotes)){if(p&&typeof p==='object')p.quotes=DATA.quotes;qNote='備份檔沒有公平價格資料，沿用目前頁面的公平價格。';}}
+    else if(!p.quotes||!p.quotes.length)p.quotes=DATA.quotes;
+    p=normalizePayload(p,file.name);loadSafely(p);
+    var rem2=rememberData(),st=p.meta.importStats,warn=[];
+    if(st){if(st.invalid)warn.push('略過無效列 '+st.invalid+' 列（第 '+st.invalidLines.join('、')+(st.invalid>st.invalidLines.length?'…':'')+' 行）');if(st.dup)warn.push('去除完全重複 '+st.dup+' 列');if(st.quar)warn.push('隔離 '+st.quar+' 列（'+st.quarWhy+'；第 '+st.quarLines.join('、')+(st.quar>st.quarLines.length?'…':'')+' 行）');}
+    msg.innerHTML='<span class="ok">已載入 '+esc(file.name)+'：'+esc(p.meta.start)+' ～ '+esc(p.meta.end)+'，'+p.meta.nBonds+' 檔券、'+p.meta.rows+' 筆明細'+(st?'（來源 '+st.raw+' 列）':'')+'。</span>'+
+      (warn.length?'<br><span class="bad">'+esc(warn.join('；'))+'。逐項見「資料說明與檢核」。</span>':'')+
+      (p.meta.ratingNote?'<br><span class="muted">'+esc(p.meta.ratingNote)+'</span>':'')+(qNote?'<br><span class="muted">'+esc(qNote)+'</span>':'')+
       (REMEMBER_NOTE[rem2]?'<span class="muted"> '+REMEMBER_NOTE[rem2]+'</span>':'');
   }catch(err){msg.innerHTML='<span class="bad">匯入失敗：'+esc(err.message)+'</span>';}
 }
@@ -2430,10 +2524,10 @@ async function importFile(file){
 /* 資料說明、版面與啟動 */
 function renderInfo(){
   var src=safeUrl(M.quoteSource);
-  document.getElementById('sourceDetail').innerHTML='<div>內建交易檔：'+esc(M.src||'—')+'</div><div>公平價格資料：'+(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">'+esc(M.quoteDate||'—')+' 官方 CSV</a>':esc(M.quoteSource||'—'))+'</div>';
+  document.getElementById('sourceDetail').innerHTML='<div>內建交易檔：'+esc(M.src||'—')+'</div><div>公平價格資料：'+(src?extLink(src,esc(M.quoteDate||'—')+' 官方 CSV'):esc(M.quoteSource||'—'))+'</div>';
   var checks=M.checks||[];
   gid('checkTable').innerHTML='<thead><tr><th class="l">檢核項目</th><th>來源預期值</th><th>工具計算值</th><th>狀態</th></tr></thead><tbody>'+
-    (checks.length?checks.map(function(c){return'<tr><td class="l">'+esc(c.item)+'</td><td>'+esc(c.expected==null?'—':c.expected)+'</td><td>'+esc(c.actual==null?'—':c.actual)+'</td><td class="'+(String(c.status).toUpperCase()==='PASS'?'ok':'bad')+'">'+esc(c.status)+'</td></tr>';}).join(''):'<tr><td class="l" colspan="4">沒有來源檢核資訊</td></tr>')+'</tbody>';
+    (checks.length?checks.map(function(c){return'<tr><td class="l">'+esc(c.item)+'</td><td>'+esc(c.expected==null?'—':c.expected)+'</td><td>'+esc(c.actual==null?'—':c.actual)+'</td><td class="'+(String(c.status).toUpperCase()==='PASS'?'ok':c.status==='—'?'':'bad')+'">'+esc(c.status)+'</td></tr>';}).join(''):'<tr><td class="l" colspan="4">沒有來源檢核資訊</td></tr>')+'</tbody>';
 }
 /* ── 批次估價匯出：讀券號清單 → 公平價格（上限 100）或依天期估算 → 銀行代號＋券號＋百元價格 ── */
 const BANKS=[[10,'中國輸出入銀行'],[76,'全國農業金庫'],[113,'臺灣銀行'],[124,'台北富邦商業銀行'],[135,'台灣土地銀行'],[146,'合作金庫商業銀行'],[157,'高雄銀行'],[191,'聯邦商業銀行'],[216,'遠東國際商業銀行'],[227,'大眾商業銀行'],[238,'元大商業銀行'],[249,'玉山商業銀行'],[250,'永豐商業銀行'],[261,'日盛國際商業銀行'],[308,'台新國際商業銀行'],[319,'第一商業銀行'],[320,'華南商業銀行'],[331,'彰化商業銀行'],[342,'兆豐國際商業銀行'],[353,'上海商業儲蓄銀行'],[375,'國泰世華商業銀行'],[386,'安泰商業銀行'],[397,'台灣新光商業銀行'],[412,'台灣中小企業銀行'],[445,'台中商業銀行'],[456,'京城商業銀行'],[490,'華泰商業銀行'],[504,'三信商業銀行'],[515,'陽信商業銀行'],[526,'板信商業銀行'],[548,'王道商業銀行'],[629,'中國信託商業銀行'],[685,'凱基商業銀行'],[917,'中華郵政'],[2601,'瑞興商業銀行'],[434,'渣打國際商業銀行'],[364,'花旗(台灣)商業銀行'],[696,'匯豐(台灣)銀行'],[2210,'星展(台灣)商業銀行'],[2221,'澳盛(台灣)商業銀行'],[1545,'法商興業銀行'],[1590,'法國巴黎銀行'],[1615,'法商東方匯理銀行'],[1833,'法商法國外貿銀行']];
@@ -2471,7 +2565,6 @@ function parseBatchList(text){
   });
   return out;
 }
-function median(a){var s=a.slice().sort(function(x,y){return x-y;}),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null;}
 /* 評等對照：櫃買公平價格依「曲線級別」（中華信評尺度）定價；無中華信評者以其他評等對照到中華信評尺度。
    惠譽台灣國內評等 XX(twn) 與中華信評同為台灣國內尺度，直接對應；國際評等依 S&P 國內尺度對照表
   （A+ 以上對 twAAA 有出處；A 以下取對照區間中較低者，屬保守推估）。穆迪先換成 S&P 符號。 */
@@ -2627,9 +2720,10 @@ async function importBatchFile(file){
   if(!ADMIN)return;
   var msg=gid('batchMsg');
   try{
+    if(file.size>2e6)throw new Error('清單檔超過 2 MB 上限');
     var buf=await file.arrayBuffer(),txt;
     try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){txt=new TextDecoder('big5').decode(buf);}
-    var list=parseBatchList(txt);if(!list.length)throw new Error('檔案裡找不到券號。');
+    var list=parseBatchList(txt);if(!list.length)throw new Error('檔案裡找不到券號。');if(list.length>5000)throw new Error('清單超過 5,000 檔上限');
     var dm=file.name.match(/(20\d{2})(\d{2})(\d{2})/);
     if(!QUOTES.length)throw new Error('目前沒有公平價格資料，請先更新或匯入公平價格 CSV。');
     BATCH.list=list;BATCH.date=dm?dm[1]+'-'+dm[2]+'-'+dm[3]:'';BATCH.src=file.name;
@@ -2711,7 +2805,7 @@ function cYieldFromPrice(C,f,pex,settle,maturity){
   return (lo+hi)/2;
 }
 function cReadInputs(){
-  var C=+cEl('cCoupon').value,f=+cEl('cFreq').value,mat=cEl('cMaturity').value,st=cEl('cSettle').value,face=+cEl('cFace').value;
+  var C=numReq(cEl('cCoupon').value),f=numReq(cEl('cFreq').value),mat=cEl('cMaturity').value,st=cEl('cSettle').value,face=numReq(cEl('cFace').value);   // 空白不可當 0；明確輸入的 0 照收
   var mode=document.querySelector('[name=cMode]:checked').value;
   if(!finite(C)||C<0||C>30)return {err:'票面利率須為 0～30 之數值。'};
   if([1,2,4].indexOf(f)<0)return {err:'年付息次數須為 1、2 或 4。'};
@@ -2725,21 +2819,26 @@ function cCalcNotice(msg){
   var el=cEl('cNotice');
   if(msg){el.style.display='';el.textContent=msg;}else{el.style.display='none';el.textContent='';}
 }
+/* 任何輸入錯誤：清掉衍生欄（殖利率模式的百元價／百元價模式的殖利率）、結果卡、敏感度、現金流與比較區，不留前次結果 */
+function cFail(msg){
+  cCalcNotice(msg);cEl('cKpis').innerHTML='';cEl('cLadder').innerHTML='';cEl('cFlows').innerHTML='';cEl('cCompareCard').style.display='none';
+  var m=(document.querySelector('[name=cMode]:checked')||{}).value;if(m==='Y')cEl('cPrice').value='';else if(m==='P')cEl('cYield').value='';
+}
 function renderCalc(){
   var inp=cReadInputs();
-  if(inp.err){cCalcNotice(inp.err);cEl('cKpis').innerHTML='';cEl('cLadder').innerHTML='';cEl('cFlows').innerHTML='';cEl('cCompareCard').style.display='none';return;}
+  if(inp.err){cFail(inp.err);return;}
   var rPct;
   if(inp.mode==='Y'){
-    rPct=+cEl('cYield').value;
-    if(!finite(rPct)||rPct<=-100||rPct>50){cCalcNotice('請輸入有效殖利率（%）。');return;}
+    rPct=numReq(cEl('cYield').value);
+    if(!finite(rPct)||rPct<=-100||rPct>50){cFail('請輸入有效殖利率（%，−100 以上、50 以下；空白不會當成 0）。');return;}
   }else{
-    var target=+cEl('cPrice').value;
-    if(!finite(target)||target<=0||target>=1000){cCalcNotice('請輸入有效除息百元價（0～1000）。');return;}
+    var target=numReq(cEl('cPrice').value);
+    if(!finite(target)||target<=0||target>=1000){cFail('請輸入有效除息百元價（0～1000）。');return;}
     rPct=cYieldFromPrice(inp.C,inp.f,target,inp.st,inp.mat);
-    if(rPct==null){cCalcNotice('於殖利率 −10%～50% 範圍內無法解出此百元價，請檢查輸入。');return;}
+    if(rPct==null){cFail('於殖利率 −10%～50% 範圍內無法解出此百元價，請檢查輸入。');return;}
   }
   var p=cPriceFromYield(inp.C,inp.f,rPct,inp.st,inp.mat);
-  if(!p){cCalcNotice('付息日程推導失敗，請檢查到期日與交割日。');return;}
+  if(!p){cFail('付息日程推導失敗，請檢查到期日與交割日。');return;}
   cCalcNotice('');
   if(inp.mode==='Y')cEl('cPrice').value=p.ex.toFixed(4);
   else cEl('cYield').value=rPct.toFixed(4);
@@ -2755,7 +2854,7 @@ function renderCalc(){
     kpi('交割價款',fmt(settleAmt,0),'除息價格＋應計利息−稅款')+
     kpi('修正存續期間',p.mod.toFixed(5),'Macaulay '+p.mac.toFixed(5)+' ÷ (1＋r/f)')+
     kpi('剩餘付息',p.n+' 次','上次 '+p.prev+'｜下次 '+p.next+'｜d/D＝'+p.d+'/'+p.D);
-  var step=+cEl('cStep').value;
+  var step=numReq(cEl('cStep').value);
   if(!finite(step)||step<=0)step=0.01;
   var rows=[];
   for(var i=-15;i<=15;i++){
@@ -2793,6 +2892,23 @@ function calcOptions(filter){
   QUOTES.forEach(function(q){if(q[0]===last)CALC.map.set(q[1],q);});
   if(CALC.sel&&!CALC.map.has(CALC.sel))CALC.sel='';
 }
+/* 報價簽章：資料日＋券號＋到期日＋票面＋曲線＋公平價格＋殖利率；換新資料日或同日更正都會改變 */
+function calcSig(q){return q?[q[0],q[1],q[2],q[3],q[4],q[5],q[6]].join('|'):'';}
+/* 試算分頁：選定的券有新報價時，未手動修改就重新帶入；改過就保留輸入、醒目標示帶入日期並提供重新帶入 */
+function renderCalcTab(){
+  var code=S.selCode,q=code?CALC.map.get(code):null,B=CALC.base;
+  if(q&&(CALC.sel!==code||!B||B.code!==code||(B.sig!==calcSig(q)&&!CALC.dirty)))calcPickBond(code);
+  else{if(!q)CALC.sel='';renderCalc();}
+  calcNote();
+}
+function calcNote(){
+  var el=document.getElementById('cSelNote'),code=S.selCode,q=code?CALC.map.get(code):null,B=CALC.base;
+  if(q&&B&&B.code===code&&CALC.sel===code){
+    if(B.sig===calcSig(q))el.textContent='已帶入 '+code+'（'+B.date+' 公平價格檔）'+(CALC.dirty?'；上方數值已手動修改':'');
+    else el.innerHTML='<span class="bad">上方數值由 '+esc(B.date)+' 公平價格檔帶入後經手動修改；'+esc(code)+' 報價已更新為 '+esc(q[0])+(q[0]===B.date?'（同日更正）':'')+'，下方比較以新報價計算</span> <button type="button" class="btn sm" data-calc-reload="1">重新帶入最新報價</button>';
+  }else if(code)el.textContent=code+' 不在最新公平價格檔'+(B&&B.code===code?'；上方數值為先前由 '+B.date+' 公平價格檔帶入，不是最新報價':'，下列為手動輸入值');
+  else el.textContent='手動輸入';
+}
 function calcPickBond(code){
   CALC.sel=code;
   var q=code?CALC.map.get(code):null;
@@ -2800,7 +2916,8 @@ function calcPickBond(code){
     cEl('cCoupon').value=(+q[3]).toFixed(4);
     cEl('cMaturity').value=q[2];
     var mf=((DATA&&DATA.mopsRating)||(BUILTIN&&BUILTIN.mopsRating)||{})[code];cEl('cFreq').value=mf&&[2,4].indexOf(+mf[6])>=0?String(+mf[6]):'1';   // 付息次數依觀測站
-    CALC.base={coupon:cEl('cCoupon').value,freq:cEl('cFreq').value,maturity:q[2]};   // 帶入值：比較卡片一律用原券參數，並判斷使用者是否改過
+    CALC.base={code:code,date:q[0],sig:calcSig(q),coupon:cEl('cCoupon').value,freq:cEl('cFreq').value,maturity:q[2]};   // 帶入值與報價簽章：比較卡片一律用原券參數；報價更新時據以判斷要不要重新帶入
+    CALC.dirty=false;
     cEl('cYield').value=(+q[6]).toFixed(4);
     document.querySelector('[name=cMode][value=Y]').checked=true;
   }
@@ -2966,11 +3083,13 @@ function render(){
   else if(S.tab==='tenor')renderTenor();
   else if(S.tab==='bond')renderBond();
   else if(S.tab==='fair')renderFair();
-  else if(S.tab==='calc'){var has=S.selCode&&CALC.map.has(S.selCode);document.getElementById('cSelNote').textContent=has?'已帶入 '+S.selCode+'（'+CALC.qdate+' 公平價格檔）':S.selCode?S.selCode+' 不在最新公平價格檔，下列為手動輸入值':'手動輸入';if(has&&CALC.sel!==S.selCode)calcPickBond(S.selCode);else{if(!has&&S.selCode)CALC.sel='';renderCalc();}}
+  else if(S.tab==='calc')renderCalcTab();
   else if(S.tab==='zero')renderZero();
   else if(S.tab==='info')renderInfo();
   else if(S.tab==='io')batchDateLabel();
 }
+/* 載入失敗時還原匯入前的資料：loadData 先換全域變數再重建、繪圖，中途例外會留下半套狀態 */
+function loadSafely(p){var prev=DATA;try{loadData(p);}catch(e){if(prev)try{loadData(prev);}catch(_){}throw new Error('載入過程發生錯誤，已還原為匯入前的資料（'+(e&&e.message||e)+'）');}}
 function loadData(payload){
   DATA=payload;M=payload.meta;DATES=payload.dates;BONDS=payload.bonds;RECS=payload.recs;QUOTES=payload.quotes||[];MK=payload.markets;ESG=payload.esg||(BUILTIN&&BUILTIN.esg)||{};
   RATING_HIST=payload.ratingHist||(BUILTIN&&BUILTIN.ratingHist)||{};rebuild();
@@ -3016,14 +3135,18 @@ function init(){
     var k=t.dataset.tenor,h=new Set(S.tenorHide||[]);if(h.has(k))h.delete(k);else h.add(k);S.tenorHide=Array.from(h);renderTenor();
   };
   document.getElementById('tenorLegend').onkeydown=function(e){var t=e.target.closest&&e.target.closest('[data-tenor],[data-tenor-all]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click();}};
-  ['cCoupon','cFreq','cMaturity','cSettle','cFace','cStep'].forEach(function(id){
+  /* 票面、付息次數、到期日、殖利率、百元價來自帶入的報價：使用者改過就記為「手動修改」，報價更新時不覆蓋 */
+  var calcEdited=function(){CALC.dirty=true;renderCalc();calcNote();};
+  ['cCoupon','cFreq','cMaturity'].forEach(function(id){document.getElementById(id).addEventListener('input',calcEdited);document.getElementById(id).addEventListener('change',calcEdited);});
+  ['cSettle','cFace','cStep'].forEach(function(id){
     document.getElementById(id).addEventListener('input',renderCalc);
     document.getElementById(id).addEventListener('change',renderCalc);
   });
-  document.getElementById('cYield').addEventListener('input',function(){document.querySelector('[name=cMode][value=Y]').checked=true;renderCalc();});
-  document.getElementById('cPrice').addEventListener('input',function(){document.querySelector('[name=cMode][value=P]').checked=true;renderCalc();});
+  document.getElementById('cYield').addEventListener('input',function(){document.querySelector('[name=cMode][value=Y]').checked=true;calcEdited();});
+  document.getElementById('cPrice').addEventListener('input',function(){document.querySelector('[name=cMode][value=P]').checked=true;calcEdited();});
   document.querySelectorAll('[name=cMode]').forEach(function(r){r.addEventListener('change',renderCalc);});
-  document.getElementById('cCompare').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&CALC.sel)calcPickBond(CALC.sel);});   // 還原原券帶入值
+  document.getElementById('cCompare').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&CALC.sel){calcPickBond(CALC.sel);calcNote();}});
+  document.getElementById('cSelNote').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&S.selCode&&CALC.map.has(S.selCode)){calcPickBond(S.selCode);calcNote();}});   // 還原原券帶入值
   (function(){
     var today=localISO();
     document.getElementById('cSettle').value=today;
@@ -3059,7 +3182,13 @@ function init(){
   if(location.protocol==='file:'){var af=gid('adminForget').parentElement;if(af)af.style.display='none';}   // 本機檔與網站不同源，這顆鈕只對網頁管理者版有效
   gid('adminForget').onclick=function(){['localStorage','sessionStorage'].forEach(function(n){try{window[n].removeItem('corpbond.admin.key');}catch(e){}});try{localStorage.setItem('corpbond.admin.revoked',String(Date.now()));}catch(e){}   /* 其他已解鎖分頁的 sessionStorage 金鑰也作廢（包裝頁比對解鎖時間） */
     gid('adminForgetMsg').textContent='已清除；下次開啟管理者版需重新輸入密碼。';};
-  gid('resetBtn').onclick=function(){LS.del();loadData(JSON.parse(JSON.stringify(BUILTIN)));gid('impMsg').innerHTML='<span class="ok">已還原為 HTML 內建資料。</span>';};
+  gid('resetBtn').onclick=function(){try{loadSafely(JSON.parse(JSON.stringify(BUILTIN)));LS.del();gid('impRemember').checked=false;gid('impMsg').innerHTML='<span class="ok">已還原為 HTML 內建資料。</span>';}catch(e){gid('impMsg').innerHTML='<span class="bad">'+esc(e.message)+'</span>';}};
+  /* 一次清除：記住的資料＋網頁管理者版金鑰，並讀回確認 */
+  gid('wipeBtn').onclick=function(){LS.del();['localStorage','sessionStorage'].forEach(function(n){try{window[n].removeItem('corpbond.admin.key');}catch(e){}});try{localStorage.setItem('corpbond.admin.revoked',String(Date.now()));}catch(e){}
+    gid('impRemember').checked=false;var left=[];
+    try{if(localStorage.getItem(LS_KEY)!=null)left.push('記住的資料');if(localStorage.getItem('corpbond.admin.key')!=null||sessionStorage.getItem('corpbond.admin.key')!=null)left.push('管理者金鑰');}catch(e){left.push('無法讀取瀏覽器儲存空間，請改用瀏覽器設定清除本網站資料');}
+    gid('impMsg').innerHTML=left.length?'<span class="bad">未能完全清除：'+esc(left.join('、'))+'</span>':'<span class="ok">已清除這個瀏覽器記住的資料與管理者金鑰，並讀回確認已刪除。目前畫面不受影響；重新整理後改用 HTML 內建資料。</span>';};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ext]');if(a&&!confirm('即將開啟非官方網站：'+a.dataset.ext+'\n這個連結來自匯入的資料，不是櫃買中心或公開資訊觀測站。確定要開啟？'))e.preventDefault();});
   if(ADMIN){var drop=gid('drop');addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('on');});addEventListener('dragleave',function(e){if(e.relatedTarget===null)drop.classList.remove('on');});addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');var f=e.dataTransfer.files[0];if(f){setTab('io');if(/bndcrvpx/i.test(f.name))importFairFile(f,'ioFairMsg');else if(/\.txt$/i.test(f.name))importBatchFile(f);else importFile(f);}});}   // 一般版不接受拖放匯入
   addEventListener('keydown',function(e){if(S.tab!=='daily'||['INPUT','SELECT'].indexOf(e.target.tagName)>=0)return;if(e.key==='ArrowLeft'&&S.date>0){S.date--;renderDaily();}if(e.key==='ArrowRight'&&S.date<ND-1){S.date++;renderDaily();}});
   var timer;addEventListener('resize',function(){if(PRINT_STATE)return;clearTimeout(timer);timer=setTimeout(render,160);});
