@@ -15792,5 +15792,32 @@
   "maturity": "2027-08-20",
   "tenor": 0.67,
   "coupon": 19.6
+ },
+ "G139AQ": {
+  "issuer": "遠東銀",
+  "issuerCode": "2845",
+  "name": "P15遠銀1",
+  "issue": "2026-12-22",
+  "maturity": "2033-12-22",
+  "tenor": 7.0,
+  "coupon": 3.25
+ },
+ "G12451": {
+  "issuer": "合庫",
+  "issuerCode": "5854",
+  "name": "P15合庫1",
+  "issue": "2026-12-15",
+  "maturity": "2029-12-15",
+  "tenor": 3.0,
+  "coupon": 2.25
+ },
+ "G13328": {
+  "issuer": "匯豐台灣",
+  "issuerCode": "5872",
+  "name": "P15匯豐銀2",
+  "issue": "2026-12-22",
+  "maturity": "2036-12-22",
+  "tenor": 10.0,
+  "coupon": 2.75
  }
 }
