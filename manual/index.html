@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>公司債儀表板 使用手冊 V1.3</title>
+<title>公司債儀表板 使用手冊 V1.4</title>
 <style>
 :root{
   --bg:#f4f6f9; --panel:#ffffff; --ink:#0f1b2d; --ink2:#3a4a60; --muted:#5b6b80; --line:#dbe2ec; --soft:#eef3f9;
@@ -171,7 +171,7 @@ table.t td.n{font-family:var(--num);text-align:right;white-space:nowrap}
 <body>
 <div class="wrap">
 <aside>
-  <div class="brand"><b>公司債儀表板 使用手冊</b><small>手冊 V1.3（2026-12-01）・對應網站 V1.9.4</small></div>
+  <div class="brand"><b>公司債儀表板 使用手冊</b><small>手冊 V1.4（2026-12-15）・對應網站 V1.9.5</small></div>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input type="search" id="q" placeholder="搜尋手冊，例如：公平價格、列印、信評" aria-label="搜尋手冊內容" autocomplete="off">
@@ -550,6 +550,8 @@ table.t td.n{font-family:var(--num);text-align:right;white-space:nowrap}
 </figure>
 <ol class="steps">
 <li>在上方「選擇債券」選好券，切到<b>理論價格計算</b>。票面利率、到期日與公平殖利率會從最新公平價格檔自動帶入；各欄都可以手動改。年付息次數依公開資訊觀測站資料帶入，查不到時預設 1 次（年付息），每次試算前都請核對。先看最上方的帶入說明：若寫「已帶入 券號」才是自動帶入；不在最新公平價格檔的券（例如已到期）不會帶入，欄位可能還是上一檔券的值，要自行核對票面利率、付息次數與到期日。手動改過欄位後想還原成該券的帶入值，按「與櫃買中心公平價格比較」卡片裡的 <span class="ui">重新帶入此券參數</span>。</li>
+<li>公平價格每天更新。網頁換上新報價（含櫃買同日更正）時：如果您沒有改過票面利率、付息次數、到期日、殖利率或百元價，會自動帶入新報價，帶入說明的日期跟著更新；如果改過，網頁<b>保留您輸入的值</b>，帶入說明改成紅字「上方數值由某日公平價格檔帶入後經手動修改；報價已更新為某日」，要改用新報價請按旁邊的 <span class="ui">重新帶入最新報價</span>。</li>
+<li>殖利率、百元價、票面利率或面額留空白時不會當成 0 計算，畫面會顯示錯誤提示並清空結果；要算 0% 請明確輸入 0。</li>
 <li>確認<b>交割日</b>（預設是今天）與<b>面額</b>（萬元，預設 5,000 萬元）；「對照表增率 %」決定下方對照表每一階差多少（預設 0.01%）。</li>
 <li>選「由殖利率求價格」輸入殖利率，或選「由除息百元價求殖利率」輸入百元價。</li>
 <li>看結果：<span class="term" data-t="百元價">除息百元價</span>、<span class="term" data-t="應計利息">應計利息</span>、利息累計稅款、<b>交割價款</b>與<span class="term" data-t="修正存續期間">修正存續期間</span>。</li>
@@ -749,6 +751,7 @@ table.t td.n{font-family:var(--num);text-align:right;white-space:nowrap}
 <h3>手冊版本</h3>
 <table class="t">
 <tr><th>手冊版本</th><th>日期</th><th>對應網站版本</th><th>說明</th></tr>
+<tr><td>V1.4</td><td>2026-12-15</td><td>V1.9.5</td><td>配合網站 V1.9.5：理論價格計算遇到報價更新時的帶入規則（未修改自動帶入、修改過保留並紅字提示），以及空白欄位不當 0 計算。截圖沿用（畫面相同）。</td></tr>
 <tr><td>V1.3</td><td>2026-12-01</td><td>V1.9.4</td><td>配合網站 V1.9.4：幣別篩選拿掉「全部幣別」、小額面額以「萬」顯示、未公布殖利率的成交與參考報價殖利率 ⚠ 標示的說明。截圖沿用 V1.9.3（畫面相同）。</td></tr>
 <tr><td>V1.2</td><td>2026-11-30</td><td>V1.9.3</td><td>網站更名為「公司債儀表板」：手冊標題、封面與側欄改名，封面加一行更名說明；重拍截圖（資料日 2026-11-30）。</td></tr>
 <tr><td>V1.1</td><td>2026-11-30</td><td>V1.9.2</td><td>配合網站 V1.9.2 更新截圖與說明：發行公司名稱統一為全名、發行公司總覽補列券的等級改為信評、理論價格比較卡片改用原券參數並可一鍵重新帶入、月統計表可用鍵盤選月份、外幣小額面額多顯示小數位。</td></tr>

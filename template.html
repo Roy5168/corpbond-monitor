@@ -1397,7 +1397,7 @@ function aggregateDay(rows){
   var by=new Map();rows.forEach(function(o){var r=by.get(o.bi)||{bi:o.bi,face:0,amount:0,ys:0,ylo:Infinity,yhi:-Infinity,ps:0,rem:o.rem,dur:o.dur,trades:0,markets:new Set(),gov:[]};r.face+=o.face;r.amount+=o.amount;if(finite(o.yield)){r.ys+=o.yield*o.face;r.yf=(r.yf||0)+o.face;}if(finite(o.ylo))r.ylo=Math.min(r.ylo,o.ylo);if(finite(o.yhi))r.yhi=Math.max(r.yhi,o.yhi);r.ps+=o.price*o.face;r.rem=o.rem;r.dur=o.dur;r.trades+=o.trades;r.markets.add(MK[o.mi]);if(finite(o.govSpread))r.gov.push(o.govSpread);by.set(o.bi,r);});
   return Array.from(by.values()).map(function(r){r.yield=r.yf?r.ys/r.yf:null;if(!finite(r.ylo))r.ylo=null;if(!finite(r.yhi))r.yhi=null;r.price=r.ps/r.face;r.market=Array.from(r.markets).join('＋');r.govSpread=median(r.gov);return r;});
 }
-function gotoBond(bi){if(!BONDS[bi])return;S.bond=bi;S.selCode=BONDS[bi].code;var q=document.getElementById('bSearch');if(q.value){q.value='';}bondOptions('');setTab('bond');}
+function gotoBond(bi){if(!BONDS[bi])return;S.bond=bi;S.selCode=BONDS[bi].code;S.selAuto=false;var q=document.getElementById('bSearch');if(q.value){q.value='';}bondOptions('');setTab('bond');}
 
 
 /* ── 月統計：投資等級 3 年期／5 年期加權平均成交殖利率 ── */
@@ -3109,7 +3109,9 @@ function render(){
   else if(S.tab==='io')batchDateLabel();
 }
 /* 載入失敗時還原匯入前的資料：loadData 先換全域變數再重建、繪圖，中途例外會留下半套狀態 */
-function loadSafely(p){var prev=DATA,snap=JSON.parse(JSON.stringify(S));try{loadData(p);}catch(e){if(prev)try{loadData(prev);Object.assign(S,snap);render();}catch(_){}throw new Error('載入過程發生錯誤，已還原為匯入前的資料（'+(e&&e.message||e)+'）');}}
+/* 回滾後讓上方篩選、選券選單與小月曆跟還原後的 S 一致 */
+function syncControls(){[['fMarket','market'],['fType','type'],['fEsg','esg']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.value=String(S[x[1]]);});fillCurrency();calRefresh('dPick');bondOptions(document.getElementById('bSearch').value);fillFairControls();}
+function loadSafely(p){var prev=DATA,snap=JSON.parse(JSON.stringify(S));try{loadData(p);}catch(e){if(prev)try{loadData(prev);Object.assign(S,snap);syncControls();render();}catch(_){}throw new Error('載入過程發生錯誤，已還原為匯入前的資料（'+(e&&e.message||e)+'）');}}
 function loadData(payload){
   DATA=payload;M=payload.meta;DATES=payload.dates;BONDS=payload.bonds;RECS=payload.recs;QUOTES=payload.quotes||[];MK=payload.markets;ESG=payload.esg||(BUILTIN&&BUILTIN.esg)||{};
   RATING_HIST=payload.ratingHist||(BUILTIN&&BUILTIN.ratingHist)||{};rebuild();
@@ -3166,7 +3168,7 @@ function init(){
   document.getElementById('cPrice').addEventListener('input',function(){document.querySelector('[name=cMode][value=P]').checked=true;calcEdited();});
   document.querySelectorAll('[name=cMode]').forEach(function(r){r.addEventListener('change',renderCalc);});
   document.getElementById('cCompare').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&CALC.sel){calcPickBond(CALC.sel);calcNote();}});
-  document.getElementById('cSelNote').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&S.selCode&&CALC.map.has(S.selCode)){calcPickBond(S.selCode);calcNote();}});   // 還原原券帶入值
+  document.getElementById('cSelNote').addEventListener('click',function(e){if(e.target.closest('[data-calc-reload]')&&S.selCode&&CALC.map.has(S.selCode)){S.selAuto=false;calcPickBond(S.selCode);calcNote();}});   // 還原原券帶入值
   (function(){
     var today=localISO();
     document.getElementById('cSettle').value=today;
@@ -3212,13 +3214,13 @@ function init(){
   if(ADMIN){var drop=gid('drop');addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('on');});addEventListener('dragleave',function(e){if(e.relatedTarget===null)drop.classList.remove('on');});addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');var f=e.dataTransfer.files[0];if(f){setTab('io');if(/bndcrvpx/i.test(f.name))importFairFile(f,'ioFairMsg');else if(/\.txt$/i.test(f.name))importBatchFile(f);else importFile(f);}});}   // 一般版不接受拖放匯入
   addEventListener('keydown',function(e){if(S.tab!=='daily'||['INPUT','SELECT'].indexOf(e.target.tagName)>=0)return;if(e.key==='ArrowLeft'&&S.date>0){S.date--;renderDaily();}if(e.key==='ArrowRight'&&S.date<ND-1){S.date++;renderDaily();}});
   var timer;addEventListener('resize',function(){if(PRINT_STATE)return;clearTimeout(timer);timer=setTimeout(render,160);});
-  var boot=JSON.parse(JSON.stringify(BUILTIN)),note='',saved=ADMIN?LS.get():null;   // 一般版不讀記住的資料（同網域與管理者版共用 localStorage）
+  var boot=JSON.parse(JSON.stringify(BUILTIN)),note='',saved=ADMIN?LS.get():null,fromSaved=false;   // 一般版不讀記住的資料（同網域與管理者版共用 localStorage）
   /* 記住的資料只在「確實比 HTML 內建資料新」時才採用：交易日較新；或同日但公平價格較新；
      或兩者皆同但匯入時間晚於 HTML 產生時間。舊版規則在兩者同日時一律採用記住的資料，
      會讓先前匯入的舊資料（例如缺新券發行公司）蓋過剛用 update.py 重新產生的 HTML。 */
   if(saved)try{var raw=JSON.parse(saved),savedAt=(raw.meta&&raw.meta.importedAt)||0,p=normalizePayload(raw,'先前記住的資料'),pq=String(p.meta.quoteDate||''),bq=String(BUILTIN.meta.quoteDate||'');
-    if(p.meta.end>BUILTIN.meta.end||(p.meta.end===BUILTIN.meta.end&&(pq>bq||savedAt>(BUILTIN.meta.builtAt||0)))){boot=p;gid('impRemember').checked=true;}else{LS.del();note='HTML 內建資料較新，已改用內建資料。';}}catch(e){LS.del();note='先前記住的資料損毀或不符規格，已刪除並改用內建資料。';}
-  try{loadData(boot);}catch(e){if(boot===BUILTIN||!saved)throw e;LS.del();gid('impRemember').checked=false;note='先前記住的資料載入時發生錯誤（'+(e&&e.message||e)+'），已刪除並改用內建資料。';loadData(JSON.parse(JSON.stringify(BUILTIN)));}
+    if(p.meta.end>BUILTIN.meta.end||(p.meta.end===BUILTIN.meta.end&&(pq>bq||savedAt>(BUILTIN.meta.builtAt||0)))){boot=p;fromSaved=true;gid('impRemember').checked=true;}else{LS.del();note='HTML 內建資料較新，已改用內建資料。';}}catch(e){LS.del();note='先前記住的資料損毀或不符規格，已刪除並改用內建資料。';}
+  try{loadData(boot);}catch(e){if(!fromSaved)throw e;LS.del();gid('impRemember').checked=false;note='先前記住的資料載入時發生錯誤（'+(e&&e.message||e)+'），已刪除並改用內建資料。';loadData(JSON.parse(JSON.stringify(BUILTIN)));}
   if(note)gid('impMsg').innerHTML='<span class="ok">'+esc(note)+'</span>';setTab('daily');
   var hm=location.hash.match(/^#print-week(?::(\d{4}-\d{2}-\d{2}))?$/);   // 例：#print-week:2026-09-07 直接開週報列印版
   if(hm){if(hm[1])S.weekKey=isoMon(hm[1]);setTab('week');enterPrint();}
