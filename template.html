@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>公司債儀表板 V1.11</title>
+<title>公司債儀表板 V1.12</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -493,6 +493,12 @@ body[data-section="debt"] .filters{display:none}      /* 市場別、券種、�
 #holdInput{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--ink);
   font:calc(13px*var(--fz,1))/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;min-height:7.5em}
 #holdInput:focus{outline:2px solid color-mix(in oklab,var(--accent) 55%,transparent);outline-offset:1px}
+.hold-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--a-debt,var(--accent)) 6%,transparent)}
+.hold-pick input{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+#holdPickQ{width:22em;max-width:70vw}#holdPickFace{width:8em;text-align:right}#holdPickAcct{width:9em}
+.hold-lh{margin-top:12px}.hold-lh+#holdInput{margin-top:4px}
+#holdPickInfo{flex-basis:100%;margin:0}#holdPickInfo .err{color:var(--crit);font-weight:600}
+@media print{.hold-pick{display:none}}
 .hold-h{font-size:calc(14px*var(--fz,1));margin:14px 0 4px}
 #holdTable tr.hold-m td{font-weight:700;background:var(--surface2);border-top:1px solid var(--axis)}
 #holdTable tr.dtot td,#holdSumTable tr.dtot td{font-weight:700;border-top:1px solid var(--axis)}
@@ -947,6 +953,12 @@ body[data-section="debt"] .filters{display:none}      /* 市場別、券種、�
 #holdInput{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--ink);
   font:calc(13px*var(--fz,1))/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;min-height:7.5em}
 #holdInput:focus{outline:2px solid color-mix(in oklab,var(--accent) 55%,transparent);outline-offset:1px}
+.hold-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--a-debt,var(--accent)) 6%,transparent)}
+.hold-pick input{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+#holdPickQ{width:22em;max-width:70vw}#holdPickFace{width:8em;text-align:right}#holdPickAcct{width:9em}
+.hold-lh{margin-top:12px}.hold-lh+#holdInput{margin-top:4px}
+#holdPickInfo{flex-basis:100%;margin:0}#holdPickInfo .err{color:var(--crit);font-weight:600}
+@media print{.hold-pick{display:none}}
 .hold-h{font-size:calc(14px*var(--fz,1));margin:14px 0 4px}
 #holdTable tr.hold-m td{font-weight:700;background:var(--surface2);border-top:1px solid var(--axis)}
 #holdTable tr.dtot td,#holdSumTable tr.dtot td{font-weight:700;border-top:1px solid var(--axis)}
@@ -1212,12 +1224,21 @@ body.printing #debtPrint .dp-foot{font-size:calc(6.6pt*var(--pz,1));color:var(--
   </div>
   <div class="card" id="holdCard">
     <div class="cardhead"><h2>持有部位還本付息試算</h2><div class="row"><button class="btn sm" id="holdImportBtn" title="匯入 CSV 或文字檔（UTF-8 或 Big5 皆可）：欄位為債券代號、持有剩餘面額，可再加帳戶或備註；第一列可為欄名">匯入 CSV</button><input type="file" id="holdFile" accept=".csv,.txt,text/csv,text/plain" hidden><button class="btn sm" id="holdSample">下載範例 CSV</button><button class="btn sm" id="holdClear">清除</button><button class="btn sm" id="holdCsv">下載明細 CSV</button><button class="btn sm" id="holdSumCsv">下載部位彙總 CSV</button><button class="btn sm" id="holdPrint" title="列印目前的試算結果：逐筆還本付息（按月小計）與各部位彙總，A4 直式；可選「儲存為 PDF」">列印／存成 PDF</button></div></div>
-    <div class="sub" style="margin-top:8px">每列輸入一筆部位：<b>債券代號</b>、<b>持有剩餘面額</b>，可再加帳戶或備註；以逗號、Tab 或空白分隔，可直接從 Excel 複製貼上，或匯入 CSV（第一列可為欄名）。面額指<b>基準日當天、付款前</b>仍持有的剩餘本金（分次還本的券要扣掉已還的部分）。輸入的部位只在這個網頁中計算，<b>不會上傳，也不會保存</b>；重新整理或關閉頁面就清除。</div>
+    <div class="sub" style="margin-top:8px">兩種輸入方式：① 用下方「逐筆加入」選擇債券、輸入面額後按「加入並試算」；② 在部位清單中每列輸入一筆部位（<b>債券代號</b>、<b>持有剩餘面額</b>，可再加帳戶或備註；以逗號、Tab 或空白分隔），可直接從 Excel 複製貼上，或匯入 CSV（第一列可為欄名；檔案只在這個網頁中讀取）。面額指<b>基準日當天、付款前</b>仍持有的剩餘本金（分次還本的券要扣掉已還的部分）。輸入的部位只在這個網頁中計算，<b>不會上傳，也不會保存</b>；重新整理或關閉頁面就清除。</div>
     <div class="row" style="margin-top:10px">
       <label class="lab">面額單位 <select id="holdUnit"><option value="1">元</option><option value="10000">萬元</option></select></label>
       <label class="lab">基準日 <input type="date" id="holdFrom" autocomplete="off"></label>
       <label class="lab">迄日 <input type="date" id="holdTo" autocomplete="off"></label><span class="sub">迄日空白＝算到到期；基準日當天的付款會列入。</span>
     </div>
+    <div class="hold-pick" id="holdPick">
+      <b class="hold-pk">逐筆加入</b>
+      <label class="lab">債券 <input id="holdPickQ" list="holdPickList" autocomplete="off" spellcheck="false" placeholder="輸入代號、簡稱或發行公司" aria-label="債券：輸入代號、簡稱或發行公司後從清單選擇"></label><datalist id="holdPickList"></datalist>
+      <label class="lab">持有剩餘面額 <input id="holdPickFace" inputmode="decimal" autocomplete="off" placeholder="例：1000" aria-label="持有剩餘面額"> <select id="holdPickUnit" aria-label="面額單位"><option value="10000">萬元</option><option value="1">元</option></select></label>
+      <label class="lab">帳戶或備註 <input id="holdPickAcct" autocomplete="off" placeholder="可空白" aria-label="帳戶或備註"></label>
+      <button class="btn sm" id="holdPickAdd">加入並試算</button>
+      <div class="sub" id="holdPickInfo"></div>
+    </div>
+    <div class="sub hold-lh">部位清單（可直接編輯、貼上；要刪除某一筆，刪掉那一列即可）</div>
     <textarea id="holdInput" rows="6" spellcheck="false" autocomplete="off" aria-label="持有部位清單：每列債券代號、持有剩餘面額、帳戶或備註" placeholder="B50180, 10000000, 自營部&#10;G11475&#9;5000000&#9;債券部"></textarea>
     <div class="sub" id="holdSub" style="margin-top:8px"></div>
     <div class="dnote warn" id="holdIssues" hidden></div>
@@ -1278,8 +1299,9 @@ body.printing #debtPrint .dp-foot{font-size:calc(6.6pt*var(--pz,1));color:var(--
 <script>/* 公司債儀表板：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.11',APP_DATE='2026-12-25';
+const APP_VERSION='V1.12',APP_DATE='2026-12-25';
 const CHANGELOG=[
+  {v:'V1.12',d:'2026-12-25',t:['持有部位還本付息試算新增「逐筆加入」：從清單選擇債券（可打代號、簡稱或發行公司搜尋），輸入持有剩餘面額與帳戶後按「加入並試算」，即列出未來每一筆還本、付息的日期與金額；不必準備或匯入檔案。原有的貼上與匯入 CSV 照常可用']},
   {v:'V1.11',d:'2026-12-25',t:['還本付息分頁新增「持有部位還本付息試算」：自行輸入或匯入 CSV（債券代號、持有剩餘面額、帳戶或備註），依持有比例列出每一筆還本、付息的日期與金額（元），附各部位彙總與按月小計；可下載明細與彙總 CSV、列印或存成 PDF（A4 直式一欄）。一般版與管理者版都有；輸入的部位只在瀏覽器中計算，不上傳、不保存']},
   {v:'V1.10.1',d:'2026-12-25',t:['還本付息日報列印改為一欄寬版：多列類別、票面利率、到期日、合計與註記，發行公司與簡稱不再截斷',
     '新增「未來一週還本付息」：畫面在每日明細下方列出所選日期之後 7 天的逐日筆數、還本、付息與還本的券（點選日期看逐筆）；日報列印同時附上這一週依日期分組的逐筆明細；管理者版可匯出 CSV']},
@@ -3528,7 +3550,7 @@ function holdCompute(text,unit,from,to){
   var byB={},overB=[];ok.forEach(function(r){var o=byB[r.code]=byB[r.code]||{code:r.code,out:r.out,face:0,ln:[]};o.face+=r.face;o.ln.push(r.ln);});
   Object.keys(byB).forEach(function(k){var o=byB[k];if(o.ln.length>1&&o.face>o.out)overB.push(o);});
   overB.forEach(function(o){ok.forEach(function(r){if(r.code===o.code)r.overB=true;});});
-  return{rows:rows,flows:flows,from:from,to:to,unit:unit,hu:Object.keys(hus).length>1?-1:hu,cut:cut,open:RS.open,hchg:hchg,overB:overB,nOk:ok.length,
+  return{tail:{hdr:!!hdr,col:col,n:hdr?hdr.length:0},rows:rows,flows:flows,from:from,to:to,unit:unit,hu:Object.keys(hus).length>1?-1:hu,cut:cut,open:RS.open,hchg:hchg,overB:overB,nOk:ok.length,
     p:rows.reduce(function(a,r){return a+r.p;},0),i:rows.reduce(function(a,r){return a+r.i;},0),face:ok.reduce(function(a,r){return a+r.face;},0)};
 }
 function holdStText(r){
@@ -3544,6 +3566,72 @@ function holdStText(r){
 }
 function holdTagShort(t){return t.map(function(x){return x==='分期還本'?'分期':x==='可提前贖回'?'贖':x==='推估'?'估':x==='浮動利率'?'浮':x==='提前清償'?'清':x;}).join('');}
 function holdMonths(R){var m={},a=[];R.flows.forEach(function(f){var ym=f.d.slice(0,7);if(!m[ym]){m[ym]={ym:ym,n:0,p:0,i:0};a.push(m[ym]);}m[ym].n++;m[ym].p+=f.p;m[ym].i+=f.i;});return a;}
+/* 逐筆加入：選債券＋面額 → 在部位清單末端加一列（Tab 分隔、面額帶「元」），之後的試算、CSV、列印都沿用部位清單 */
+var HOLD_PK={key:'',ev:null,list:[],exact:{}};
+function holdOutAt(bi,from){return(holdIndex().ev[bi]||[]).reduce(function(a,x){return x[0]>=from?a+Math.round(x[2]*1e8):a;},0);}
+function holdPickFrom(){var v=(document.getElementById('holdFrom')||{}).value;return/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:debtToday();}
+function holdPickBuild(from){
+  var key=from+'\u0001'+DEBT.ev.length;if(HOLD_PK.key===key&&HOLD_PK.ev===DEBT.ev)return;
+  var list=[],exact={};
+  DEBT.bonds.forEach(function(b,i){var O=holdOutAt(i,from);if(O>0){var v=b[0]+' '+b[1]+'｜'+instShort(b[2])+'｜'+(+b[4]).toFixed(4).replace(/\.?0+$/,'')+'%｜'+b[7]+' 到期';list.push({i:i,v:v,s:holdHalf(v).replace(/\s+/g,'').toLowerCase()});exact[holdHalf(v).trim()]=i;}});
+  list.sort(function(a,b){var x=DEBT.bonds[a.i][0],y=DEBT.bonds[b.i][0];return x<y?-1:x>y?1:0;});
+  HOLD_PK={key:key,ev:DEBT.ev,list:list,exact:exact};
+  var dl=document.getElementById('holdPickList');if(dl)dl.innerHTML=list.map(function(o){return'<option value="'+esc(o.v)+'"></option>';}).join('');
+}
+function holdPickResolve(q){
+  var t=holdHalf(q).trim();if(!t)return{};
+  if(HOLD_PK.exact[t]!=null)return{bi:HOLD_PK.exact[t]};
+  var m=t.toUpperCase().match(/^[A-Z0-9]+/),bi=m?holdIndex().code[m[0]]:null;if(bi!=null)return{bi:bi};
+  var k=t.replace(/\s+/g,'').toLowerCase(),hit=HOLD_PK.list.filter(function(o){return o.s.indexOf(k)>=0;});
+  if(hit.length===1)return{bi:hit[0].i};
+  return{err:hit.length?'符合「'+t+'」的有 '+hit.length+' 檔，請從清單中選一檔。':'找不到「'+t+'」：請輸入債券代號、簡稱或發行公司後從清單選擇（外幣券、國際債、可轉債、私募不在收錄範圍；已無流通餘額的券不列入）。'};
+}
+function holdPickState(){
+  var g=function(id){return document.getElementById(id);},from=holdPickFrom(),r=holdPickResolve(g('holdPickQ').value),ft=g('holdPickFace').value.trim(),st={from:from,r:r};
+  if(r.bi!=null){st.b=DEBT.bonds[r.bi];st.O=holdOutAt(r.bi,from);if(st.O<1)st.err='基準日 '+from+' 起已無流通餘額（已到期或已全數還本），無法試算。';}
+  else if(r.err)st.err=r.err;
+  if(ft){st.face=holdFace(ft,+g('holdPickUnit').value||1);
+    if(!(st.face>0))st.ferr='面額看不懂（'+ft+'）：請輸入數字，例如 1000 或 1,000（以右邊選的單位計），換算後須為整數元。';
+    else if(st.O>0&&st.face>st.O)st.ferr='面額 '+fmt(st.face,0)+' 元大於這檔券基準日的流通餘額 '+fmt(st.O,0)+' 元，請確認單位。';}
+  return st;
+}
+function holdPickInfo(msg){
+  var el=document.getElementById('holdPickInfo');if(!el)return;
+  if(!DEBT.bonds.length){el.innerHTML='';return;}
+  var st=holdPickState(),out=[];
+  if(st.b&&!st.err){var b=st.b;out.push('<b>'+esc(b[0]+' '+b[1])+'</b>｜'+esc(instShort(b[2]))+'｜'+esc(b[3])+'｜票面利率 '+esc((+b[4]).toFixed(4).replace(/\.?0+$/,''))+'%｜每年付息 '+esc(b[5])+' 次｜到期 '+esc(b[7])+'｜基準日流通餘額 '+fmt(st.O/1e8,2)+' 億元');}
+  if(st.err)out.push('<span class="err">'+esc(st.err)+'</span>');
+  if(st.ferr)out.push('<span class="err">'+esc(st.ferr)+'</span>');
+  else if(st.face>0)out.push('持有面額 ＝ <b>'+fmt(st.face,0)+'</b> 元');
+  if(msg)out.push(msg);
+  el.innerHTML=out.length?out.join('｜'):'選擇債券並輸入持有剩餘面額（基準日當天、付款前），按「加入並試算」後，下方會列出未來每一筆還本、付息的日期與金額；可重複加入多檔。';
+}
+function holdPickAdd(){
+  var g=function(id){return document.getElementById(id);},st=holdPickState(),q=g('holdPickQ'),fi=g('holdPickFace');
+  if(!DEBT.bonds.length)return;
+  if(st.b==null&&!st.err){holdPickInfo('<span class="err">請先選擇債券。</span>');q.focus();return;}
+  if(st.err){holdPickInfo();q.focus();return;}
+  if(!fi.value.trim()){holdPickInfo('<span class="err">請輸入持有剩餘面額。</span>');fi.focus();return;}
+  if(st.ferr){holdPickInfo();fi.focus();return;}
+  var inp=g('holdInput'),txt=inp.value;
+  if(holdRecords(txt).open){holdPickInfo('<span class="err">部位清單中有雙引號沒有成對，加入的列會被吃進去：請先修正清單（見下方提示）再加入。</span>');return;}
+  var acct=g('holdPickAcct').value.replace(/[\t\r\n]+/g,' ').trim(),fs=String(st.face).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'元',code=st.b[0],pre='',line;
+  if(/^[\s\u3000]|"/.test(acct))acct='"'+acct.replace(/"/g,'""')+'"';
+  var T=txt.trim()?holdCompute(txt,+g('holdUnit').value||1,st.from,'').tail:null;
+  if(T&&T.hdr&&!(T.col.a<0&&acct)){   /* 清單有欄名列：依它的欄位順序填 */
+    var c=T.col,a=new Array(Math.max(T.n,c.c+1,c.f+1,c.a+1)).fill('');a[c.c]=code;a[c.f]=fs;if(c.a>=0)a[c.a]=acct;
+    while(a.length>1&&a[a.length-1]==='')a.pop();line=a.join('\t');
+  }else{
+    if(T&&T.hdr)pre='債券代號\t持有剩餘面額(元)\t帳戶或備註\n';   /* 原欄名沒有帳戶欄：另起一段標準欄名 */
+    line=code+'\t'+fs+(acct?'\t'+acct:'');
+  }
+  var nt=txt+(txt&&!/[\r\n]$/.test(txt)?'\n':'')+pre+line;
+  HOLD.gen++;clearTimeout(HOLD.t);inp.value=nt;renderHold();
+  var ln=nt.split(/\r\n|\r|\n/).length;
+  q.value='';fi.value='';
+  holdPickInfo('已加入部位清單第 '+ln+' 列：'+esc(code+' '+st.b[1])+'，面額 '+fmt(st.face,0)+' 元'+(acct?'（'+esc(g('holdPickAcct').value.trim())+'）':'')+'；結果見下方表格。');
+  q.focus();
+}
 function holdSample(){
   var X=holdIndex(),fv=document.getElementById('holdFrom').value,from=/^\d{4}-\d{2}-\d{2}$/.test(fv)?fv:debtToday();
   var outOf=function(i){return(X.ev[i]||[]).filter(function(x){return x[0]>=from;}).reduce(function(a,x){return a+Math.round(x[2]*1e8);},0);};
@@ -3564,7 +3652,9 @@ function renderHold(){
   if(none||bad||!txt.trim()){HOLD.res=null;HOLD.key='';}
   else if(key!==HOLD.key||HOLD.ev!==DEBT.ev){HOLD.res=holdCompute(txt,unit,from,to);HOLD.key=key;HOLD.ev=DEBT.ev;HOLD.drawn='';}
   var R=HOLD.res;
-  [inp,fromI,toI,el('holdUnit'),el('holdImportBtn'),el('holdSample')].forEach(function(e){e.disabled=none;});
+  [inp,fromI,toI,el('holdUnit'),el('holdImportBtn'),el('holdSample'),el('holdPickQ'),el('holdPickFace'),el('holdPickUnit'),el('holdPickAcct'),el('holdPickAdd')].forEach(function(e){e.disabled=none;});
+  if(!none)holdPickBuild(from);
+  holdPickInfo();
   el('holdClear').disabled=none||!txt;
   ['holdCsv','holdSumCsv','holdPrint'].forEach(function(id){el(id).disabled=!R||!R.rows.length;});
   var iss=el('holdIssues');
@@ -3903,6 +3993,10 @@ function init(){
     ['holdUnit','holdFrom','holdTo'].forEach(function(id){g(id).onchange=renderHold;});
     g('holdClear').onclick=function(){HOLD.gen++;clearTimeout(HOLD.t);g('holdInput').value='';HOLD.src=null;g('holdSumTable').innerHTML='';g('holdTable').innerHTML='';HOLD.drawn='';renderHold();g('holdInput').focus();};
     g('holdSample').onclick=holdSample;
+    g('holdPickAdd').onclick=holdPickAdd;
+    g('holdPickQ').oninput=function(){var v=holdHalf(this.value).trim();holdPickInfo();if(HOLD_PK.exact[v]!=null&&!g('holdPickFace').value.trim())g('holdPickFace').focus();};
+    ['holdPickFace','holdPickAcct'].forEach(function(id){g(id).oninput=function(){holdPickInfo();};g(id).onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();holdPickAdd();}};});
+    g('holdPickUnit').onchange=function(){holdPickInfo();};
     g('holdCsv').onclick=function(){holdCsv('detail');};
     g('holdSumCsv').onclick=function(){holdCsv('sum');};
     g('holdPrint').onclick=function(){clearTimeout(HOLD.t);renderHold();var R=HOLD.res;if(!R||!R.rows.length)return;var n=R.flows.length+R.rows.length;
