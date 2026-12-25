@@ -20,7 +20,10 @@ import hashlib
 import json
 import re
 from datetime import datetime
+from datetime import date as _date_cls
 from pathlib import Path
+
+import debt as _debt
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template.html"
@@ -491,9 +494,20 @@ def read_rating_months(folder: Path = MOPS_DIR):
 def write_rating_month(ym, rows, folder: Path = MOPS_DIR):
     folder.mkdir(parents=True, exist_ok=True)
     from datetime import date as _date
-    data = {"_meta": {"ym": ym, "fetched": _date.today().isoformat(), "count": len(rows)}}
+    # 還本付息欄位（餘額、幣別、掛牌、還本敘述全文）確實有抓到才標 schema 2；觀測站改版缺欄時維持舊版，下次自動重抓
+    ents = [e for e in rows.values() if isinstance(e, dict)]
+    full = bool(ents) and all(all(k in e for k in ("bal", "cur", "listed", "repayText")) for e in ents)   # 每一批都要有
+    old = folder / f"{ym}.json"
+    if not full and old.exists():              # 缺欄的下載不覆蓋既有的完整快照
+        try:
+            if json.loads(old.read_text(encoding="utf-8")).get("_meta", {}).get("schema", 1) >= MOPS_SCHEMA:
+                return False
+        except (OSError, ValueError):
+            pass
+    data = {"_meta": {"ym": ym, "fetched": _date.today().isoformat(), "count": len(rows), "schema": MOPS_SCHEMA if full else 1}}
     data.update(dict(sorted(rows.items())))
     write_text_atomic(folder / f"{ym}.json", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    return True
 
 
 def read_ratings(months=None):
@@ -512,7 +526,12 @@ def read_ratings(months=None):
 def _mops_date(s):
     s = (s or "").strip()
     m = re.match(r"^(\d{4})/(\d{1,2})/(\d{1,2})$", s)
-    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else None
+    if not m:
+        return None
+    try:                                       # 曆法上不存在的日期（例：2027/02/30）視同空白
+        return _date_cls(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+    except ValueError:
+        return None
 
 
 def parse_mops_bonds(blob: bytes):
@@ -567,7 +586,24 @@ def parse_mops_bonds(blob: bytes):
                 if v in ("0", "", "無", "NA", "N/A", "-", "－", "未評等"):   # 同 g()：MOPS 的空白記號轉成空字串
                     v = ""
                 out[code][key] = _mops_date(v) if key == "issue" else v
+        # 還本付息統計用（schema 2）：發行額、月底餘額、本月實際還本、幣別、掛牌、期限、還本說明全文、下次還本日
+        e = out[code]
+        for key, h in (("name", "債券簡稱"), ("amt", "發行總額"), ("bal", "本月底發行餘額"),
+                       ("paid", "本月償還本金金額"), ("cur", "發行幣別"), ("listed", "上市櫃否"),
+                       ("tenorY", "發行期限年"), ("tenorM", "發行期限月"), ("calc", "計付息方式"),
+                       ("nextRepay", "(下一次賣回權日期)最近一次還本日期"), ("call", "債券買回權條件"),
+                       ("chgDate", "最近發行餘額變動日期"), ("chgWhy", "最近發行餘額變動原因")):
+            if h in head:
+                v = c[head.index(h)].strip()
+                blank = ("NA", "N/A", "-", "－") + (("0", "無") if key in ("call", "chgWhy", "calc") else ())   # 文字欄的空白記號
+                e[key] = _mops_date(v) if key in ("nextRepay", "chgDate") else ("" if v in blank else v[:120])
+        rep = [k for k, x in enumerate(head) if x == "還本敘述"]
+        if len(rep) >= 2:                     # 第一欄是類別（到期一次還本／滿x年開始…），第二欄才是全文
+            e["repayText"] = c[rep[1]].strip()
     return out
+
+
+MOPS_SCHEMA = 2   # 2：含還本付息欄位（發行額、餘額、還本說明全文）
 
 
 def mops_bond_url(code, e):
@@ -968,6 +1004,7 @@ def build_payload(records, quotes, bondmeta, src_label,
                                 e.get("maturity", "") or "", e.get("coupon", "")]
                             for c, e in ratings.items() if not c.startswith("_") and c[:1] in "BG"},
                 cocurve=read_cocurves({r[0] for r in qrows}),
+                debt=_debt.build_debt(rating_months),
                 ratingHist=rating_history(rating_months, codes, bondmeta))
 
 

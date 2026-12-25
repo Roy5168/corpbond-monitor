@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--__CSP__-->
-<title>公司債儀表板 V1.9.5</title>
+<title>公司債儀表板 V1.10</title>
 <style id="screenStyle">
 /* ── 設計語彙：資料終端 × 量化研究台 ───────────────────────
    深色玻璃面板、細格網底、HUD 角標、等寬數字；色彩只標示分頁與資料。 */
@@ -20,7 +20,7 @@
   --a-calc:#e879f9;  --a-zero:#22d3ee;  --a-week:#f472b6;  --a-month:#a3e635;
   --b-daily:#0284c7; --b-tenor:#059669; --b-bond:#ea580c;
   --b-cold:#d97706;  --b-io:#7c3aed;    --b-info:#64748b;
-  --b-calc:#c026d3;  --b-zero:#0891b2;  --b-week:#db2777;  --b-month:#65a30d;
+  --b-calc:#c026d3;  --b-zero:#0891b2;  --b-week:#db2777;  --b-month:#65a30d;  --a-debt:#818cf8;  --b-debt:#4f46e5;
   --accent:var(--a-daily); --accent2:var(--b-daily); --on-accent:#03101b;
   --band:color-mix(in oklab,var(--accent) 22%,transparent);
   --s1:#3b8ff0; --s2:#f0703a; --s3:#22c08a; --s4:#f2b01e; --s8:#ef5b5b;
@@ -45,7 +45,7 @@
   --a-calc:#a21caf;  --a-zero:#0e7490;  --a-week:#be185d;  --a-month:#4d7c0f;
   --b-daily:#0ea5e9; --b-tenor:#10b981; --b-bond:#f97316;
   --b-cold:#eab308;  --b-io:#8b5cf6;    --b-info:#64748b;
-  --b-calc:#d946ef;  --b-zero:#06b6d4;  --b-week:#ec4899;  --b-month:#84cc16;
+  --b-calc:#d946ef;  --b-zero:#06b6d4;  --b-week:#ec4899;  --b-month:#84cc16;  --a-debt:#4338ca;  --b-debt:#6366f1;
   --on-accent:#fff;
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s8:#e34948;
   --s5:#8064a9; --s6:#6e7f8f; --s7:#b75b86;
@@ -480,6 +480,49 @@ body.printing .kpi{border-radius:0;border:0;border-right:1px solid var(--grid);b
 body.printing .scrollx,body.printing .scrolly{border:0;border-radius:0}
 body.printing th{background:#fff}
 @media print{.wrap{display:block}}
+/* ── 還本付息 ───────────────────────────────────────── */
+body[data-section="debt"]{--accent:var(--a-debt);--accent2:var(--b-debt)}
+body[data-section="debt"] .filters{display:none}      /* 市場別、券種、幣別、ESG 篩選與還本付息無關 */
+.tab[data-tab="debt"]{--tc:var(--a-debt)}
+#debtKpis{grid-template-columns:repeat(auto-fit,minmax(calc(200px*var(--fz,1)),1fr))}
+#debtKpis .v{white-space:nowrap}
+#debtMonthTable>tbody>tr[data-ym],#debtYearTable>tbody>tr[data-y]{cursor:pointer}
+#debtMonthTable>tbody>tr[data-ym]>td:first-child::before{content:"▸";display:inline-block;width:1.1em;color:var(--accent)}
+#debtMonthTable>tbody>tr[data-ym][aria-expanded="true"]>td:first-child::before{content:"▾"}
+#debtMonthTable>tbody>tr[aria-expanded="true"]>td,#debtYearTable>tbody>tr.on>td{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+#debtMonthTable>tbody>tr.dopen>td{padding:6px 0 12px;text-align:left;white-space:normal;background:var(--surface2)}
+#debtMonthTable tr.dtot>td,#debtYearTable tr.dtot>td{font-weight:700;border-top:1px solid var(--axis)}
+.ditem{padding:4px 12px}
+.ditem h3{font-size:calc(14px*var(--fz,1));margin:0}
+.dscroll{max-height:520px;overflow:auto;margin-top:8px}
+td.dk-ok{color:var(--good)} td.dk-bad{color:var(--crit);font-weight:600}
+.dnote{margin-top:12px;font-size:calc(12px*var(--fz,1));color:var(--ink2);line-height:1.75;padding:9px 12px;border-left:3px solid var(--accent);background:var(--wash);overflow-wrap:anywhere}
+.dnote.warn{border-left-color:var(--warn)}
+.dtag{display:inline-block;margin-right:3px;padding:0 6px;border-radius:99px;border:1px solid var(--border);font-size:calc(10.5px*var(--fz,1));line-height:1.5;white-space:nowrap;color:var(--ink2)}
+.dtag.e{border-color:var(--warn);color:var(--ink)}
+#debtPrint{display:none}
+body.printing #tab-debt>:not(#debtPrint){display:none!important}
+body.printing #debtPrint{display:block}
+body.printing #debtPrint .dp-page{break-after:page}
+body.printing #debtPrint .dp-page:last-child{break-after:auto}
+body.printing #debtPrint .printhead{border-bottom-color:var(--a-debt);margin-bottom:2mm;padding-bottom:1.4mm}
+body.printing #debtPrint .ph-kicker{color:var(--a-debt)}
+body.printing #debtPrint .ph-title small{font-size:.72em;font-weight:600;margin-left:1mm}
+body.printing #debtPrint .dp-cols{display:grid;align-items:start}
+body.printing #debtPrint table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+body.printing #debtPrint th,body.printing #debtPrint td{height:4.2mm;padding:0 .8mm;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:calc(7.6pt*var(--pz,1));border-bottom:.3pt solid #dfe3e8;text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+body.printing #debtPrint th{font-size:calc(7pt*var(--pz,1));color:var(--ink2);border-bottom:.75pt solid var(--ink2);font-weight:600}
+body.printing #debtPrint .l{text-align:left}
+body.printing #debtPrint tr.dp-g td{font-weight:700;background:#eceef6;border-bottom:.5pt solid var(--axis)}
+body.printing #debtPrint tr.dp-due td{font-weight:700}
+body.printing #debtPrint .dp-t{font-size:calc(6.2pt*var(--pz,1));color:var(--ink2);margin-left:.6mm;font-weight:400}
+body.printing #debtPrint .dp-sum{margin-bottom:2.4mm;border-top:.75pt solid var(--ink2)}
+body.printing #debtPrint .dp-sum th,body.printing #debtPrint .dp-sum td{height:4.6mm;font-size:calc(8pt*var(--pz,1))}
+body.printing #debtPrint .dp-sum tr.t td{font-weight:700;border-top:.75pt solid var(--ink2);border-bottom:.75pt solid var(--ink2)}
+body.printing #debtPrint .dp-h{font-size:calc(8.4pt*var(--pz,1));font-weight:700;margin:1.2mm 0 1mm}
+body.printing #debtPrint .dp-run{font-size:calc(7.6pt*var(--pz,1));color:var(--ink2);border-bottom:.75pt solid var(--a-debt);padding-bottom:1mm;margin-bottom:1.6mm}
+body.printing #debtPrint .dp-foot{font-size:calc(6.6pt*var(--pz,1));color:var(--ink2);line-height:1.45;margin-top:1.6mm}
 </style>
 <!-- 週報列印專用：沿用 V1.6 原版樣式，PDF 版面與字級維持不變（enterPrint 時切換） -->
 <style id="printStyle" media="not all">
@@ -497,7 +540,7 @@ body.printing th{background:#fff}
   --a-calc:#8c2f5c;  --a-zero:#146b80;  --a-week:#9b2d3a;  --a-month:#4f6b16;
   --b-daily:#3f8fd0; --b-tenor:#46b08c; --b-bond:#d98a4a;
   --b-cold:#c9a13c;  --b-io:#8f7bd8;    --b-info:#7d8b98;
-  --b-calc:#c76ea0;  --b-zero:#55a9c0;  --b-week:#dc6b6f;  --b-month:#95b347;
+  --b-calc:#c76ea0;  --b-zero:#55a9c0;  --b-week:#dc6b6f;  --b-month:#95b347;  --a-debt:#3f4a9b;  --b-debt:#7c86d8;
   --accent:var(--a-daily); --accent2:var(--b-daily); --on-accent:#fff;
   --band:linear-gradient(105deg,#0e1319 0%,#17222e 38%,var(--accent) 100%);
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s8:#e34948;
@@ -520,7 +563,7 @@ body.printing th{background:#fff}
     --a-calc:#dd8db6;  --a-zero:#6cc3d8;  --a-week:#ec8a8e;  --a-month:#b3cf6c;
     --b-daily:#3d6fae; --b-tenor:#2b7f66; --b-bond:#b05f3e;
     --b-cold:#9a7420;  --b-io:#6a56b0;    --b-info:#5d6c79;
-    --b-calc:#a04d78;  --b-zero:#2b7f94;  --b-week:#a8434d;  --b-month:#62802a;
+    --b-calc:#a04d78;  --b-zero:#2b7f94;  --b-week:#a8434d;  --b-month:#62802a;  --a-debt:#9aa3e8;  --b-debt:#4d57b0;
     --on-accent:#0f1318;
     --band:linear-gradient(105deg,#0a0d10 0%,#141d26 42%,var(--b-daily) 100%);
     --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s8:#e66767;
@@ -537,7 +580,7 @@ body.printing th{background:#fff}
   --a-calc:#dd8db6;  --a-zero:#6cc3d8;  --a-week:#ec8a8e;  --a-month:#b3cf6c;
   --b-daily:#3d6fae; --b-tenor:#2b7f66; --b-bond:#b05f3e;
   --b-cold:#9a7420;  --b-io:#6a56b0;    --b-info:#5d6c79;
-  --b-calc:#a04d78;  --b-zero:#2b7f94;  --b-week:#a8434d;  --b-month:#62802a;
+  --b-calc:#a04d78;  --b-zero:#2b7f94;  --b-week:#a8434d;  --b-month:#62802a;  --a-debt:#9aa3e8;  --b-debt:#4d57b0;
   --on-accent:#0f1318;
   --band:linear-gradient(105deg,#0a0d10 0%,#141d26 42%,var(--b-daily) 100%);
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s8:#e66767;
@@ -574,7 +617,7 @@ header{position:relative;margin:16px 0 20px;padding:26px 28px 22px;border-radius
 /* 上緣的章節索引色帶 */
 header::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
   background:linear-gradient(90deg,var(--a-daily) 0 10%,var(--a-week) 0 20%,var(--a-month) 0 30%,var(--a-tenor) 0 40%,var(--a-bond) 0 50%,
-    var(--a-cold) 0 60%,var(--a-calc) 0 70%,var(--a-zero) 0 80%,var(--a-io) 0 90%,var(--a-info) 0 100%)}
+    var(--a-cold) 0 60%,var(--a-calc) 0 70%,var(--a-zero) 0 80%,var(--a-debt) 0 85%,var(--a-io) 0 92%,var(--a-info) 0 100%)}
 /* 右下角的淡色光暈，讓色帶不死板 */
 header::after{content:"";position:absolute;right:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);pointer-events:none}
@@ -873,6 +916,51 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 .calcmode label{display:flex;gap:6px;align-items:center;font-size:calc(13px*var(--fz,1));color:var(--ink2);cursor:pointer}
 .calcmode input[type=number]{width:168px}
 .calcmode .picked{color:var(--ink);font-weight:600}
+/* ── 還本付息 ───────────────────────────────────────── */
+body[data-section="debt"]{--accent:var(--a-debt);--accent2:var(--b-debt)}
+body[data-section="debt"] .filters{display:none}      /* 市場別、券種、幣別、ESG 篩選與還本付息無關 */
+.tab[data-tab="debt"]{--tc:var(--a-debt)}
+.tab[data-tab="debt"]::before{color:var(--a-debt)}
+.tab[data-tab="debt"][aria-selected="true"]{background:linear-gradient(135deg,var(--a-debt),var(--b-debt))}
+#debtKpis{grid-template-columns:repeat(auto-fit,minmax(calc(200px*var(--fz,1)),1fr))}
+#debtKpis .v{white-space:nowrap}
+#debtMonthTable>tbody>tr[data-ym],#debtYearTable>tbody>tr[data-y]{cursor:pointer}
+#debtMonthTable>tbody>tr[data-ym]>td:first-child::before{content:"▸";display:inline-block;width:1.1em;color:var(--accent)}
+#debtMonthTable>tbody>tr[data-ym][aria-expanded="true"]>td:first-child::before{content:"▾"}
+#debtMonthTable>tbody>tr[aria-expanded="true"]>td,#debtYearTable>tbody>tr.on>td{background:color-mix(in oklab,var(--accent) 12%,transparent)}
+#debtMonthTable>tbody>tr.dopen>td{padding:6px 0 12px;text-align:left;white-space:normal;background:var(--surface2)}
+#debtMonthTable tr.dtot>td,#debtYearTable tr.dtot>td{font-weight:700;border-top:1px solid var(--axis)}
+.ditem{padding:4px 12px}
+.ditem h3{font-size:calc(14px*var(--fz,1));margin:0}
+.dscroll{max-height:520px;overflow:auto;margin-top:8px}
+td.dk-ok{color:var(--good)} td.dk-bad{color:var(--crit);font-weight:600}
+.dnote{margin-top:12px;font-size:calc(12px*var(--fz,1));color:var(--ink2);line-height:1.75;padding:9px 12px;border-left:3px solid var(--accent);background:var(--wash);overflow-wrap:anywhere}
+.dnote.warn{border-left-color:var(--warn)}
+.dtag{display:inline-block;margin-right:3px;padding:0 6px;border-radius:99px;border:1px solid var(--border);font-size:calc(10.5px*var(--fz,1));line-height:1.5;white-space:nowrap;color:var(--ink2)}
+.dtag.e{border-color:var(--warn);color:var(--ink)}
+#debtPrint{display:none}
+body.printing #tab-debt>:not(#debtPrint){display:none!important}
+body.printing #debtPrint{display:block}
+body.printing #debtPrint .dp-page{break-after:page}
+body.printing #debtPrint .dp-page:last-child{break-after:auto}
+body.printing #debtPrint .printhead{border-bottom-color:var(--a-debt);margin-bottom:2mm;padding-bottom:1.4mm}
+body.printing #debtPrint .ph-kicker{color:var(--a-debt)}
+body.printing #debtPrint .ph-title small{font-size:.72em;font-weight:600;margin-left:1mm}
+body.printing #debtPrint .dp-cols{display:grid;align-items:start}
+body.printing #debtPrint table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+body.printing #debtPrint th,body.printing #debtPrint td{height:4.2mm;padding:0 .8mm;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:calc(7.6pt*var(--pz,1));border-bottom:.3pt solid #dfe3e8;text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+body.printing #debtPrint th{font-size:calc(7pt*var(--pz,1));color:var(--ink2);border-bottom:.75pt solid var(--ink2);font-weight:600}
+body.printing #debtPrint .l{text-align:left}
+body.printing #debtPrint tr.dp-g td{font-weight:700;background:#eceef6;border-bottom:.5pt solid var(--axis)}
+body.printing #debtPrint tr.dp-due td{font-weight:700}
+body.printing #debtPrint .dp-t{font-size:calc(6.2pt*var(--pz,1));color:var(--ink2);margin-left:.6mm;font-weight:400}
+body.printing #debtPrint .dp-sum{margin-bottom:2.4mm;border-top:.75pt solid var(--ink2)}
+body.printing #debtPrint .dp-sum th,body.printing #debtPrint .dp-sum td{height:4.6mm;font-size:calc(8pt*var(--pz,1))}
+body.printing #debtPrint .dp-sum tr.t td{font-weight:700;border-top:.75pt solid var(--ink2);border-bottom:.75pt solid var(--ink2)}
+body.printing #debtPrint .dp-h{font-size:calc(8.4pt*var(--pz,1));font-weight:700;margin:1.2mm 0 1mm}
+body.printing #debtPrint .dp-run{font-size:calc(7.6pt*var(--pz,1));color:var(--ink2);border-bottom:.75pt solid var(--a-debt);padding-bottom:1mm;margin-bottom:1.6mm}
+body.printing #debtPrint .dp-foot{font-size:calc(6.6pt*var(--pz,1));color:var(--ink2);line-height:1.45;margin-top:1.6mm}
 </style>
 </head>
 <body data-section="daily">
@@ -906,8 +994,9 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
   <button class="tab" role="tab" id="tabbtn-tenor" aria-controls="tab-tenor" data-tab="tenor" data-no="04" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6.5 16.5c3-1 5-6 8-8s4-2 6.5-2"/><circle cx="14.5" cy="8.5" r="1.5"/></svg></span><span class="tt">天期走勢</span><span class="te">Tenor Trend</span></button>
   <button class="tab" role="tab" id="tabbtn-bond" aria-controls="tab-bond" data-tab="bond" data-no="05" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><span class="tt">個券與公平價格</span><span class="te">Bond · Fair Value</span></button>
   <button class="tab" role="tab" id="tabbtn-zero" aria-controls="tab-zero" data-tab="zero" data-no="06" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 18l5-7 4 3 7-9"/><circle cx="9" cy="11" r="1.5"/><circle cx="13" cy="14" r="1.5"/><circle cx="20" cy="5" r="1.5"/></svg></span><span class="tt">隱含零息曲線</span><span class="te">Implied Zero Curve</span></button>
-<!--ADMIN{-->  <button class="tab" role="tab" id="tabbtn-io" aria-controls="tab-io" data-tab="io" data-no="07" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13m-4-4 4 4 4-4M17 20V7m-4 4 4-4 4 4"/></svg></span><span class="tt">匯出／匯入</span><span class="te">Export / Import</span></button><!--}ADMIN-->
-  <button class="tab" role="tab" id="tabbtn-info" aria-controls="tab-info" data-tab="info" data-no="08" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="tt">資料說明與檢核</span><span class="te">Data &amp; Validation</span></button>
+  <button class="tab" role="tab" id="tabbtn-debt" aria-controls="tab-debt" data-tab="debt" data-no="07" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.6"/><path d="M3.5 9.5h17M8 2.8v4M16 2.8v4"/><path d="M9.6 12.4l2.4 2.8 2.4-2.8M12 15.2v3M10 16.4h4"/></svg></span><span class="tt">還本付息</span><span class="te">Debt Service</span></button>
+<!--ADMIN{-->  <button class="tab" role="tab" id="tabbtn-io" aria-controls="tab-io" data-tab="io" data-no="08" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13m-4-4 4 4 4-4M17 20V7m-4 4 4-4 4 4"/></svg></span><span class="tt">匯出／匯入</span><span class="te">Export / Import</span></button><!--}ADMIN-->
+  <button class="tab" role="tab" id="tabbtn-info" aria-controls="tab-info" data-tab="info" data-no="09" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="tt">資料說明與檢核</span><span class="te">Data &amp; Validation</span></button>
 </div>
 
 <section id="tab-daily" role="tabpanel" aria-labelledby="tabbtn-daily">
@@ -1072,6 +1161,44 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
     <li>本曲線為「與櫃買公平價格一致」之擬合曲線，非市場成交之即期利率；實際成交偏離請參照每日總覽與「個券與公平價格」分頁之成交－參考利差。</li>
   </ul></div>
 </section>
+<section id="tab-debt" class="hidden" role="tabpanel" aria-labelledby="tabbtn-debt">
+  <div id="debtPrint"></div>
+  <div class="card">
+    <div class="cardhead"><h2>公司債還本付息</h2><div class="seg" id="debtCls" role="group" aria-label="債券類別"><span class="lab">類別</span><button class="btn sm" data-cls="*">公司債＋金融債</button><button class="btn sm" data-cls="公司債">公司債</button><button class="btn sm" data-cls="金融債">金融債</button></div></div>
+    <div class="sub" style="margin:6px 0 10px">新台幣、在櫃買掛牌的國內普通公司債與金融債券，依公開資訊觀測站月報的發行條件逐券推算；不含外幣券與外國發行人國際債。</div>
+    <div class="kpis" id="debtKpis"></div>
+  </div>
+  <div class="card" id="debtDayCard">
+    <div class="cardhead"><h2>每日還本付息</h2><div class="row"><button class="btn sm" id="debtDPrev">← 前一付款日</button><span id="debtPick"></span><button class="btn sm" id="debtDNext">下一付款日 →</button><button class="btn sm" id="debtDToday">今天起最近一天</button><button class="btn sm" id="debtDPrint" title="列印這一天的逐筆還本付息：A4 直式、兩欄緊湊排版；可選「儲存為 PDF」">列印當日</button><!--ADMIN{--><button class="btn sm" data-export="debtDay">匯出 CSV</button><!--}ADMIN--></div></div>
+    <div class="sub" id="debtDaySub" style="margin-top:8px"></div>
+    <div class="scrollx dscroll"><table id="debtDayTable"></table></div>
+  </div>
+  <div class="card" id="debtMonthCard">
+    <div class="cardhead"><h2>按月還本付息統計</h2><div class="row"><label class="sub">期間 <select id="debtRange" class="btn sm"></select></label><button class="btn sm" id="debtPPrint" title="列印目前期間：上方 12 個月統計，下方三欄列出每個付款日的還本、付息合計；A4 直式，可選「儲存為 PDF」">列印月統計</button><!--ADMIN{--><button class="btn sm" data-export="debtMonth">匯出 CSV</button><!--}ADMIN--></div></div>
+    <div class="sub" id="debtMonthSub" style="margin-top:8px"></div>
+    <div class="legend compact" id="debtLegend"></div>
+    <div class="chart" id="debtMonthChart"></div>
+    <div class="scrollx"><table id="debtMonthTable"></table></div>
+    <div class="dnote" id="debtCheck"></div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><h2>各年度還本付息</h2><!--ADMIN{--><button class="btn sm" data-export="debtYear">匯出 CSV</button><!--}ADMIN--></div>
+    <div class="sub">單位億元；點選年度可把上方月統計切換到該年。</div>
+    <div class="chart" id="debtYearChart"></div>
+    <div class="scrollx"><table id="debtYearTable"></table></div>
+  </div>
+  <div class="card"><h2>還本付息編製說明</h2><ul class="doc">
+    <li>範圍：在櫃買中心掛牌、以新台幣發行的國內普通公司債（券號 B 開頭）與金融債券（G 開頭）；不含外幣計價券、外國發行人國際債、私募未掛牌公司債與可轉換公司債。不受上方市場別、券種、幣別、ESG 篩選與「匯入」檔案影響。</li>
+    <li>資料來源：公開資訊觀測站「債券發行資訊查詢」每月申報（發行日、到期日、票面利率、付息次數、發行總額、月底發行餘額、還本敘述），隨每日自動更新一併下載。當月申報要到次月才完整，所以「流通餘額」為最新完整月份的月底數。</li>
+    <li>付息日＝自發行日起每 12 ÷ 付息次數 個月的同一日（該月沒有這一天取月底），以<b>名目日期</b>歸日、歸月；實際付款遇例假日依發行辦法順延至次一營業日，金額不變。</li>
+    <li>每期利息＝付息前流通餘額 × 票面利率 ÷ 付息次數；到期前最後一段不足一期（例：5 年 6 個月期）按實際天數 ÷ 365；在非付息日分期還本者，已還部分自上一付息日起的利息隨本金一起付。浮動利率券以最新申報的票面利率估算。</li>
+    <li>分期還本依「還本敘述」解析（例：屆滿第六、七年各還本二分之一；每半年還本 2 億元分五期）。敘述寫「詳見發行辦法」者，以月報「最近一次還本日期」判定（等於到期日即到期一次還本）；附提前贖回權者到期一次還本；仍無法判定者以「最近一次還本日期」起每滿一年及到期日平均分攤（沒有該日期就到期一次還本），標示「推估」。贖回權是發行人的選擇權，敘述中「得提前贖回」的條款不列為還本。</li>
+    <li>附提前贖回權的券（多為金融債、壽險次順位債）一律算到到期日。實際提前贖回或買回後，月報餘額減少：已過的月份依月報補記「已提前清償」，之後各期依實際餘額調整、清償完畢者不再列入。</li>
+    <li>已過月份以月報月底餘額的減少數逐月核對計算的還本（觀測站申報偶有晚報數月，已配對校正）；付息沒有官方彙總數可核對。</li>
+    <li>金額：統計為億元（小數兩位）、逐筆明細為萬元（整數），四捨五入，合計可能有尾差。</li>
+  </ul></div>
+</section>
+
 <!--ADMIN{--><section id="tab-io" class="hidden" role="tabpanel" aria-labelledby="tabbtn-io">
   <div class="card"><h2>資料更新</h2><div class="sub">每個營業日下午 5 點起，GitHub 自動向櫃買中心與公開資訊觀測站抓取當日資料並更新網頁版（<a href="https://roy5168.github.io/corpbond-monitor/" target="_blank" rel="noopener noreferrer">roy5168.github.io/corpbond-monitor</a>）；櫃買較晚發布時會在 17:30、18:00、19:00 再試。本機的 HTML 由排程自動取回同一份資料後重新產生。</div><ul class="doc"><li>本機手動更新：<code>bash ~/scripts/corpbond_update.sh</code>（觸發 GitHub 更新、等它完成後取回資料並重產本機 HTML）。只想重新產生本機 HTML 而不連網：<code>python3 ~/Documents/CorpBond/update.py --rebuild</code>。</li><li>補抓特定期間：在 GitHub 的 Actions 頁手動執行「每日更新並發布」並填入期間（例：<code>2026-08-01 2026-08-27</code>）。</li><li>抓的是櫃買買賣斷日檔 <code>BDdcs001</code>（營業處所，含幣別與公債利差欄）與 <code>BDdys01a</code>（等殖成交系統），只留非公債（券號 B／G／F 開頭），並排除處所檔中的附條件交易表；公平價格抓官方 <code>bndcrvpx_YYYYMMDD.csv</code>（Big5）。</li><li>休市日、尚未發布的日子沒有日檔，會自動略過；同一天重抓會覆蓋原值，不會產生重複資料。</li><li>累積資料存在 <code>data/</code>：records.csv（交易明細）、quotes_YYYY.csv（公平價格全歷史，依年份分檔；頁面只內嵌最近 10 個資料日）、bonds.json（逐券信評與發行資料底稿）。</li><li>若之前勾過「記住本次資料」，只要新產生的內建資料比較新，本頁會自動改用新的。</li></ul><div class="row" style="margin-top:10px"><button class="btn sm" id="adminForget">網頁管理者版：忘記這台裝置的密碼</button><span class="sub" id="adminForgetMsg"></span></div></div>
   <div class="card"><h2>匯入交易與信評資料</h2><div class="sub">支援本工具的 JSON 備份、CSV 原始明細、<code>update.py</code> 累積的 <code>data/records.csv</code>（信評與發行資料會自動以本頁現有資料回填），以及附件相同格式且含「交易明細」與「信評對照」工作表的 xlsx。</div><div class="row" style="margin-top:12px"><button class="btn" id="impBtn">選擇交易資料</button><input type="file" id="impFile" accept=".xlsx,.csv,.json" hidden><label title="完整資料以明文存在這個瀏覽器；共用電腦請勿勾選"><input type="checkbox" id="impRemember"> 記住本次資料</label><button class="btn danger" id="resetBtn">還原 HTML 內建資料</button><button class="btn sm" id="wipeBtn">清除本機記住的資料與金鑰</button></div><div class="hint">「記住本次資料」會把完整資料以明文存在這個瀏覽器（同一網站的其他頁面也讀得到），共用電腦請勿勾選；取消勾選即刪除。「清除本機記住的資料與金鑰」一併刪除記住的資料與網頁管理者版金鑰，並讀回確認。</div><div class="notice" id="impMsg">尚未匯入其他資料。</div></div>
@@ -1095,8 +1222,13 @@ input[type=file]{font-size:calc(12px*var(--fz,1));max-width:100%}.danger{border-
 <script>/* 公司債儀表板：所有資料與運算均在瀏覽器本機完成。 */
 /* 版本控管：每次修改程式都要調整 APP_VERSION／APP_DATE、在 CHANGELOG 最前面加一筆，並同步 <title>。
    功能或資料格式變動進第二位（V1.2→V1.3），僅文字、外觀調整加第三位（V1.2→V1.2.1）。 */
-const APP_VERSION='V1.9.5',APP_DATE='2026-12-15';
+const APP_VERSION='V1.10',APP_DATE='2026-12-25';
 const CHANGELOG=[
+  {v:'V1.10',d:'2026-12-25',t:['新增「還本付息」分頁（07）：新台幣、在櫃買掛牌的國內普通公司債與金融債，依公開資訊觀測站債券月報的發行條件逐券推算每天的還本與付息；含每日逐筆明細（可切換日期、點選債券進入個券）、未來 12 個月或指定年度的按月統計（點選月份就地展開明細）、各年度統計',
+    '還本付息列印：當日逐筆、單月逐筆（依付息日分組）、期間月統計＋每日合計三種，A4 直式緊湊多欄排版，續欄補「（續）」小標',
+    '已過月份逐券以月報月底餘額的減少數核對計算的還本，提前贖回或買回依月報補記「提前清償」、之後各期依實際餘額調整；觀測站晚報數月的情形已配對校正',
+    '分頁編號：匯出／匯入改為 08、資料說明改為 09（一般版資料說明為 08）',
+    'Codex＋Antigravity 三輪交叉檢查後修正：未來分期各期不再放大、月底發行券正常期不誤判畸零期、月中抓的當月月報不當完整月報、「得提前贖回」條款不列為還本、同月提前清償後不重複計息、單券資料有誤只略過該券；「下一付款日」沒有後續付款時顯示「已無後續付款」，流通餘額取最新完整月份月底數']},
   {v:'V1.9.5',d:'2026-12-15',t:['理論價格計算：選定的券有新報價（新資料日或同日更正）時，未手動修改就自動重新帶入；改過票面、付息次數、到期日、殖利率或百元價則保留輸入，紅字標示原帶入日期並提供「重新帶入最新報價」；提示文字改標實際帶入的資料日',
     '理論價格計算：殖利率、百元價、票面利率、面額空白不再當成 0（原本清空殖利率會算出 108 元）；任何輸入錯誤都清掉衍生欄、結果卡、敏感度、現金流與比較區，不留前次結果',
     '匯入交易資料（records.csv、中文欄名 CSV、xlsx）：幣別空白不再預設新台幣，改依券號以既有資料回填（B／G 開頭國內券為新台幣）；無法判定或與既有資料衝突的列隔離不匯入並列出行號',
@@ -1780,10 +1912,10 @@ function textZoom(){
   document.body.append(svg,sp);var r=1;try{var bw=t.getBBox().width;if(bw>0)r=sp.getBoundingClientRect().width/bw;}catch(e){}
   svg.remove();sp.remove();return (r>0.5&&r<4)?r:1;
 }
-/* 列印模式：只在週報分頁啟用；強制淺色、以 A4 紙寬重畫週報 */
+/* 列印模式：週報與還本付息分頁啟用；強制淺色、以 A4 紙寬重畫 */
 var PRINT_STATE=null;
 function enterPrint(){
-  if(PRINT_STATE||S.tab!=='week')return;
+  if(PRINT_STATE||(S.tab!=='week'&&S.tab!=='debt'))return;
   PRINT_STATE={theme:document.documentElement.getAttribute('data-theme')};
   document.getElementById('screenStyle').media='not all';document.getElementById('printStyle').media='all';
   if(CAL.open)CAL.open();
@@ -1791,13 +1923,13 @@ function enterPrint(){
   document.body.classList.add('printing');
   // 瀏覽器「只放大文字」會放大 HTML 字、不放大 SVG 字，版面會撐破紙寬：量出倍率反向縮回
   var z=textZoom();document.body.style.setProperty('--pz',z>1.03?(1/z).toFixed(3):'1');
-  hideTip();renderWeek();
+  hideTip();if(S.tab==='debt')renderDebtPrint();else renderWeek();
 }
 function exitPrint(){
   if(!PRINT_STATE)return;var t=PRINT_STATE.theme;PRINT_STATE=null;
   if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');
   document.getElementById('printStyle').media='not all';document.getElementById('screenStyle').media='all';
-  document.body.classList.remove('printing');document.body.style.removeProperty('--pz');render();
+  document.body.classList.remove('printing');document.body.style.removeProperty('--pz');S.debt.print='period';var dp=document.getElementById('debtPrint');if(dp)dp.innerHTML='';render();
 }
 function weekSummaryText(){
   var st=weekState();if(!st)return '';var W=st.W,lines=[];
@@ -2107,6 +2239,17 @@ function download(name,text,mime){
 function exportCSV(kind){
   if(!ADMIN)return;   // 一般版不提供匯出（介面已移除，這裡再擋直接呼叫）
   var tag=stamp();
+  if(kind.indexOf('debt')===0){
+    var D=debtModel(),cn={'*':'全部','公司債':'公司債','金融債':'金融債'}[S.debt.cls];
+    var itemCsv=function(items){return items.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.b[0]<b.b[0]?-1:1;}).map(function(o){var b=o.b;return[o.d,'週'+wdOf(o.d),b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7],Math.round(o.p*1e8),Math.round(o.i*1e8),Math.round((o.p+o.i)*1e8),debtTags(o).join('、')];});};
+    var itemHead=['名目付息日','星期','債券代號','債券簡稱','發行公司','類別','票面利率(%)','每年付息次數','發行日','到期日','還本(元)','付息(元)','合計(元)','註記'];
+    if(kind==='debtDay'){if(!S.debt.day)return;download('公司債_還本付息_'+S.debt.day+'_'+cn+'.csv',toCSV(itemHead,itemCsv(D.byD[S.debt.day]||[])));}
+    else if(kind==='debtItems'){if(!S.debt.ym)return;download('公司債_還本付息明細_'+S.debt.ym+'_'+cn+'.csv',toCSV(itemHead,itemCsv(D.month(S.debt.ym).items)));}
+    else if(kind==='debtMonth'){var ms=debtMonths(D);download('公司債_還本付息月統計_'+(S.debt.range==='next'?'未來12個月':S.debt.range+'年')+'_'+cn+'_'+tag+'.csv',toCSV(['月份','還本(億元)','付息(億元)','合計(億元)','還本筆數','付息筆數','月報餘額減少(億元)','核對'],
+      ms.map(function(m){var a=debtActual(m.ym),st=debtStatus(m);return[m.ym,+m.p.toFixed(6),+m.i.toFixed(6),+(m.p+m.i).toFixed(6),m.np,m.ni,a==null?'':+a.toFixed(6),st.t];})));}
+    else if(kind==='debtYear'){download('公司債_還本付息年統計_'+cn+'_'+tag+'.csv',toCSV(['年度','還本(億元)','付息(億元)','合計(億元)','到期檔數','付息筆數'],debtYears(D).map(function(o){return[o.y,+o.p.toFixed(6),+o.i.toFixed(6),+(o.p+o.i).toFixed(6),o.nm,o.ni];})));}
+    return;
+  }
   if(kind==='daily'){
     var rows=dailyRows().map(function(r){var b=BONDS[r.bi];return[DATES[S.date],b.code,b.name,b.issuer,b.type,b.currency,b.rating,b.coupon==null?'':b.coupon,b.ratingBasis,tenorOf(r.rem).k,r.rem,r.dur,r.yield,r.ylo,r.yhi,r.face,r.amount,r.price,r.market,r.govSpread];});
     download('公司債_每日成交明細_'+DATES[S.date]+'.csv',toCSV(['交易日','債券代號','債券簡稱','發行公司','債券類別','幣別','等級／曲線級別','票面利率(%)','信評資料依據','天期分類','剩餘年期','修正存續期間','加權平均成交殖利率(%)','最低成交殖利率(%)','最高成交殖利率(%)','成交面額(億元原幣)','成交金額(億元原幣)','加權平均百元價','市場別','公債利差(bp)'],rows));
@@ -3095,6 +3238,222 @@ function setTab(t){
   document.querySelectorAll('#bondSub [data-sub]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.sub===t);});
   render();
 }
+/* ── 還本付息：新台幣、在櫃買掛牌的普通公司債＋金融債 ──
+   底稿只取自本頁內建的公開資訊觀測站月報（debt.py 的 build_debt），匯入檔案不影響這一頁。 */
+var DEBT=(typeof BUILTIN!=='undefined'&&BUILTIN&&BUILTIN.debt)||{bonds:[],ev:[],actual:[],diffs:[],odd:[],estimated:[],notes:[],updated:'',lastMonth:''};
+['bonds','ev','actual','diffs','odd','estimated','notes'].forEach(function(k){if(!Array.isArray(DEBT[k]))DEBT[k]=[];});
+S.debt={cls:'*',range:'next',ym:'',day:'',sort:{k:'d',dir:1},daySort:{k:'sum',dir:-1},print:'period'};
+var DEBT_CLS={'*':'公司債＋金融債','公司債':'公司債','金融債':'金融債'};
+function debtToday(){try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});
+  var t=o.year+'-'+o.month+'-'+o.day;if(/^\d{4}-\d{2}-\d{2}$/.test(t))return t;}catch(e){}return localISO();}   /* 台北日期，自行組 YYYY-MM-DD，不依賴地區格式 */
+function ymAdd(ym,k){var y=+ym.slice(0,4),m=+ym.slice(5,7)-1+k;y+=Math.floor(m/12);m=(m%12+12)%12;return y+'-'+String(m+1).padStart(2,'0');}
+function ymLabel(ym){return ym.slice(0,4)+' 年 '+(+ym.slice(5,7))+' 月';}
+function dLabel(d){return d.slice(5).replace('-','/')+'（'+wdOf(d)+'）';}
+function wan(v){return v?fmt(v*1e4,0):'—';}                    // 億元 → 萬元整數
+function yi(v){return fmt(v||0,2);}                            // 億元兩位
+var debtMemo={};
+function debtModel(){
+  var cls=S.debt.cls;if(debtMemo[cls])return debtMemo[cls];
+  var byM={},byD={},memo={};
+  DEBT.ev.forEach(function(x){var b=DEBT.bonds[x[1]];if(!b||(cls!=='*'&&b[3]!==cls))return;var o={d:x[0],bi:x[1],b:b,p:x[2],i:x[3],r:x[4]==='R'},ym=o.d.slice(0,7);(byM[ym]=byM[ym]||[]).push(o);(byD[o.d]=byD[o.d]||[]).push(o);});
+  function month(ym){if(memo[ym])return memo[ym];var a=byM[ym]||[],r={ym:ym,items:a,p:0,i:0,np:0,ni:0,nm:0};a.forEach(function(o){r.p+=o.p;r.i+=o.i;if(o.p)r.np++;if(o.i)r.ni++;if(o.p&&o.d===o.b[7])r.nm++;});return memo[ym]=r;}
+  return debtMemo[cls]={byD:byD,days:Object.keys(byD).sort(),yms:Object.keys(byM).sort(),month:month};
+}
+function debtSum(ms){return ms.reduce(function(a,m){return{p:a.p+m.p,i:a.i+m.i,np:a.np+m.np,ni:a.ni+m.ni,nm:a.nm+m.nm};},{p:0,i:0,np:0,ni:0,nm:0});}
+function debtMonths(D){
+  var y0=S.debt.range==='next'?debtToday().slice(0,7):S.debt.range+'-01';
+  return Array.from({length:12},function(_,k){return D.month(ymAdd(y0,k));});
+}
+function debtYears(D){
+  if(!D.yms.length)return[];var y0=+D.yms[0].slice(0,4),y1=+D.yms[D.yms.length-1].slice(0,4),out=[];
+  for(var y=y0;y<=y1;y++){var s=debtSum(Array.from({length:12},function(_,k){return D.month(y+'-'+String(k+1).padStart(2,'0'));}));s.y=y;out.push(s);}
+  return out;
+}
+function debtActual(ym){
+  for(var k=0;k<DEBT.actual.length;k++){var a=DEBT.actual[k];if(a[0]===ym){var c=S.debt.cls;return c==='公司債'?a[1]:c==='金融債'?a[3]:a[1]+a[3];}}
+  return null;
+}
+function debtStatus(m){
+  var a=debtActual(m.ym);
+  if(a==null)return m.ym>DEBT.lastMonth?{t:'預定',c:''}:{t:'—',c:''};
+  var d=m.p-a;return Math.abs(d)<0.005?{t:'相符',c:'dk-ok'}:{t:'月報 '+yi(a)+'（差 '+(d>0?'+':'')+yi(d)+'）',c:'dk-bad'};
+}
+function debtTags(o){
+  var b=o.b,f=b[11]||'',t=[];
+  if(o.r)t.push('提前清償');else if(o.p&&o.d===b[7])t.push('到期');else if(o.p)t.push('分期還本');
+  if(f.indexOf('E')>=0)t.push('推估');if(f.indexOf('C')>=0)t.push('可提前贖回');if(f.indexOf('F')>=0)t.push('浮動利率');
+  return t;
+}
+function debtRow(o){var b=o.b;return{bi:bondByCode.has(b[0])?bondByCode.get(b[0]):-1,d:o.d,code:b[0],name:b[1],inst:b[2],type:b[3],cpn:b[4],p:o.p,i:o.i,sum:o.p+o.i,tags:debtTags(o)};}
+function debtCols(withDate){
+  var c=[];
+  if(withDate)c.push({k:'d',label:'付息日',l:true,fmt:function(r){return dLabel(r.d);}});
+  return c.concat([
+    {k:'code',label:'券號',l:true},{k:'name',label:'簡稱',l:true},{k:'inst',label:'發行公司',l:true},{k:'type',label:'類別',l:true},
+    {k:'cpn',label:'票面利率',fmt:function(r){return(+r.cpn).toFixed(4).replace(/0{1,2}$/,'')+'%';}},
+    {k:'p',label:'還本（萬元）',fmt:function(r){return wan(r.p);}},{k:'i',label:'付息（萬元）',fmt:function(r){return wan(r.i);}},
+    {k:'sum',label:'合計（萬元）',fmt:function(r){return wan(r.sum);}},
+    {k:'tags',label:'註記',l:true,html:true,fmt:function(r){return r.tags.map(function(t){return'<span class="dtag'+(t==='推估'||t==='提前清償'?' e':'')+'">'+esc(t)+'</span>';}).join('');}}
+  ]);
+}
+function debtNextDay(D){var t=debtToday();for(var k=0;k<D.days.length;k++)if(D.days[k]>=t)return D.days[k];return'';}
+function debtDefaultDay(D){return debtNextDay(D)||D.days[D.days.length-1]||'';}   /* 沒有後續付款時，日明細停在最近一筆 */
+function renderDebtDay(D){
+  var el=function(id){return document.getElementById(id);};
+  if(!S.debt.day||!D.byD[S.debt.day])S.debt.day=debtDefaultDay(D);
+  var day=S.debt.day,items=(D.byD[day]||[]),s=debtSum([{p:items.reduce(function(a,o){return a+o.p;},0),i:items.reduce(function(a,o){return a+o.i;},0),np:0,ni:0,nm:0}]);
+  calRefresh('debtPick');
+  el('debtDaySub').innerHTML=day?'<b>'+esc(day)+'（'+wdOf(day)+'）</b>'+(day<debtToday()?'（已過）':'')+'｜'+esc(DEBT_CLS[S.debt.cls])+'共 <b>'+items.length+'</b> 筆：還本 <b>'+yi(s.p)+'</b> 億元、付息 <b>'+yi(s.i)+'</b> 億元、合計 <b>'+yi(s.p+s.i)+'</b> 億元。<span class="noprint">逐筆金額單位萬元；點選欄名可排序，點選有成交紀錄的債券可進入個券檢視。</span>':'目前類別沒有還本付息資料。';
+  sortableTable(el('debtDayTable'),debtCols(false),items.map(debtRow),S.debt.daySort,function(bi){gotoBond(bi);});
+}
+function debtPickMonth(ym){
+  S.debt.ym=S.debt.ym===ym?'':ym;renderDebt();
+  var tr=document.querySelector('#debtMonthTable tr[data-ym="'+ym+'"]');if(tr){tr.focus({preventScroll:true});if(S.debt.ym)tr.scrollIntoView({block:'start',behavior:'smooth'});}
+}
+var debtShown='';
+function renderDebt(){
+  debtShown=debtToday();
+  var el=function(id){return document.getElementById(id);},D=debtModel(),S2=S.debt,today=debtShown,cur=today.slice(0,7);
+  document.querySelectorAll('#debtCls [data-cls]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cls===S2.cls));});
+  var none=!DEBT.bonds.length;el('tab-debt').classList.toggle('nodata',none);
+  document.querySelectorAll('#tab-debt .cardhead .btn:not([data-cls])').forEach(function(b){b.disabled=none;});
+  if(none){el('debtKpis').innerHTML='<div class="empty" style="grid-column:1/-1">這份頁面還沒有還本付息資料：公開資訊觀測站債券月報尚未更新為含發行餘額與還本敘述的格式，下次每日自動更新後就會出現。</div>';
+    ['debtMonthTable','debtYearTable','debtDayTable','debtMonthChart','debtYearChart','debtLegend'].forEach(function(i){el(i).innerHTML='';});el('debtCheck').innerHTML='';el('debtDaySub').innerHTML='';el('debtMonthSub').innerHTML='';return;}
+  /* 總覽 */
+  var lm=DEBT.lastMonth.replace('-','');
+  var live=DEBT.bonds.filter(function(b){return(S2.cls==='*'||b[3]===S2.cls)&&b[10]===lm&&b[9]>0;});   /* 餘額為該月底月報數，不隨檢視日變動 */
+  var bal=live.reduce(function(a,b){return a+b[9];},0),wc=bal?live.reduce(function(a,b){return a+b[9]*b[4];},0)/bal:null;
+  var cm=D.month(cur),nx=debtSum(Array.from({length:12},function(_,k){return D.month(ymAdd(cur,k));}));
+  var nd=debtNextDay(D),ndi=D.byD[nd]||[],nds=ndi.reduce(function(a,o){return a+o.p+o.i;},0);
+  var k=function(t,v,u,d){return'<div class="kpi"><div class="k">'+t+'</div><div class="v">'+v+(u?' <small style="font-size:calc(15px*var(--fz,1))">'+u+'</small>':'')+'</div><div class="d">'+d+'</div></div>';};
+  el('debtKpis').innerHTML=k('本月還本付息｜'+ymLabel(cur),yi(cm.p+cm.i),'億元','還本 '+yi(cm.p)+'｜付息 '+yi(cm.i)+'｜'+cm.items.length+' 筆')+
+    k('未來 12 個月（'+cur.replace('-','/')+' 起）',yi(nx.p+nx.i),'億元','還本 '+yi(nx.p)+'｜付息 '+yi(nx.i))+
+    k('下一付款日'+(nd===today?'（今天）':''),nd?nd.slice(5).replace('-','/')+'（'+wdOf(nd)+'）':'—','',nd?ndi.length+' 筆｜合計 '+yi(nds)+' 億元':'已無後續付款')+
+    k('流通餘額｜'+esc(DEBT.lastMonth)+' 月底',fmt(bal,0),'億元',live.length+' 檔｜加權平均票面利率 '+(wc==null?'—':wc.toFixed(3)+'%'));
+  /* 每日 */
+  renderDebtDay(D);
+  /* 按月 */
+  var ys=debtYears(D),opts=[['next','未來 12 個月']].concat(ys.map(function(o){return[String(o.y),o.y+' 年（民國 '+(o.y-1911)+' 年）'];}));
+  if(!opts.some(function(o){return o[0]===S2.range;}))S2.range='next';
+  el('debtRange').innerHTML=opts.map(function(o){return'<option value="'+o[0]+'"'+(o[0]===S2.range?' selected':'')+'>'+esc(o[1])+'</option>';}).join('');
+  var ms=debtMonths(D),tot=debtSum(ms);
+  if(S2.ym&&!ms.some(function(m){return m.ym===S2.ym;}))S2.ym='';
+  el('debtMonthSub').innerHTML=(S2.range==='next'?'未來 12 個月（'+esc(ms[0].ym)+'～'+esc(ms[11].ym)+'）':esc(S2.range)+' 年')+'｜'+esc(DEBT_CLS[S2.cls])+'：還本 <b>'+yi(tot.p)+'</b> 億元、付息 <b>'+yi(tot.i)+'</b> 億元、合計 <b>'+yi(tot.p+tot.i)+'</b> 億元。<span class="noprint">點選月份（表格列或長條）可在該列下方展開逐筆明細。</span>';
+  el('debtLegend').innerHTML=legendHtml([{name:'還本',color:'--s2'},{name:'付息',color:'--s1'}]);
+  weekBars(el('debtMonthChart'),ms.map(function(m,i){return{label:(i===0||m.ym.slice(5)==='01'?m.ym.slice(2,4)+'/':'')+(+m.ym.slice(5))+'月',v:[m.p,m.i],hl:m.ym===S2.ym,ym:m.ym};}),
+    {colors:['--s2','--s1'],labels:true,h:240,lw:44,tip:function(c){var m=D.month(c.ym);return'<b>'+esc(ymLabel(c.ym))+'</b><br>還本 '+yi(m.p)+' 億元<br>付息 '+yi(m.i)+' 億元<br>合計 '+yi(m.p+m.i)+' 億元';},click:function(c){debtPickMonth(c.ym);}});
+  el('debtMonthTable').innerHTML='<thead><tr><th class="l">月份</th><th>還本（億元）</th><th>付息（億元）</th><th>合計（億元）</th><th>還本筆數</th><th>付息筆數</th><th class="l">與月報餘額核對</th></tr></thead><tbody>'+
+    ms.map(function(m){var st=debtStatus(m),on=m.ym===S2.ym;return'<tr data-ym="'+m.ym+'" tabindex="0" role="button" aria-expanded="'+on+'"><td class="l">'+esc(ymLabel(m.ym))+(m.ym===cur?' <span class="dtag">本月</span>':'')+'</td><td>'+yi(m.p)+'</td><td>'+yi(m.i)+'</td><td>'+yi(m.p+m.i)+'</td><td>'+(m.np||'—')+'</td><td>'+(m.ni||'—')+'</td><td class="l '+st.c+'">'+esc(st.t)+'</td></tr>';}).join('')+
+    '<tr class="dtot"><td class="l">合計</td><td>'+yi(tot.p)+'</td><td>'+yi(tot.i)+'</td><td>'+yi(tot.p+tot.i)+'</td><td>'+tot.np+'</td><td>'+tot.ni+'</td><td></td></tr></tbody>';
+  el('debtMonthTable').querySelectorAll('tr[data-ym]').forEach(function(tr){tr.onclick=function(){debtPickMonth(tr.dataset.ym);};tr.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();debtPickMonth(tr.dataset.ym);}};});
+  if(S2.ym){
+    var m=D.month(S2.ym),tr=el('debtMonthTable').querySelector('tr[data-ym="'+S2.ym+'"]'),row=document.createElement('tr');row.className='dopen';
+    row.innerHTML='<td colspan="7"><div class="ditem"><div class="cardhead"><h3>'+esc(ymLabel(S2.ym))+'還本付息明細（'+m.items.length+' 筆）</h3><div class="row"><button class="btn sm" id="debtMPrint">列印本月明細</button>'+(ADMIN?'<button class="btn sm" data-export="debtItems" id="debtMExport">匯出 CSV</button>':'')+'</div></div>'+
+      '<div class="sub">還本 '+yi(m.p)+' 億元、付息 '+yi(m.i)+' 億元；逐筆金額單位萬元。付息日為名目日期，遇例假日順延至次一營業日付款。</div><div class="dscroll"><table id="debtItemTable"></table></div></div></td>';
+    tr.after(row);
+    sortableTable(el('debtItemTable'),debtCols(true),m.items.map(debtRow),S2.sort,function(bi){gotoBond(bi);});
+    el('debtMPrint').onclick=function(){debtPrint('month');};
+    if(ADMIN)el('debtMExport').onclick=function(){exportCSV('debtItems');};
+  }
+  /* 核對與資料說明 */
+  var diffs=DEBT.diffs.filter(function(x){return S2.cls==='*'||(S2.cls==='公司債'?x[1][0]==='B':x[1][0]==='G');});
+  var bad=ms.filter(function(m){return debtStatus(m).c==='dk-bad';}).length,acts=DEBT.actual.map(function(a){return a[0];});
+  var warn=bad>0||DEBT.estimated.length>0;
+  el('debtCheck').className='dnote'+(warn?' warn':'');
+  el('debtCheck').innerHTML='資料：公開資訊觀測站債券發行資訊月報，最新完整月份 <b>'+esc(DEBT.lastMonth)+'</b>（'+esc(DEBT.updated||'—')+' 下載）；收錄 '+DEBT.bonds.length+' 檔（公司債 '+DEBT.bonds.filter(function(b){return b[3]==='公司債';}).length+'、金融債 '+DEBT.bonds.filter(function(b){return b[3]==='金融債';}).length+'）。'+
+    (acts.length?'<br>逐月核對（'+esc(acts[0])+'～'+esc(acts[acts.length-1])+'）：計算的還本與各券月報月底餘額減少數逐券比對；餘額減少多於排程者（提前贖回、買回）已補記為「提前清償」，觀測站晚報的月份已配對校正。'+(diffs.length?'排程應還本、月報餘額卻未減少 <b>'+diffs.length+'</b> 筆（多為發行公司未更新申報，仍以排程計）：'+diffs.slice(0,10).map(function(x){return esc(x[1])+' '+esc(x[0])+'（月報 '+wan(x[2])+'／計算 '+wan(x[3])+' 萬元）';}).join('、')+(diffs.length>10?' 等':''):'全部相符。'):'')+
+    (DEBT.estimated.length?'<br><b>推估還本日程 '+DEBT.estimated.length+' 檔</b>（還本敘述無法判讀，以月報最近一次還本日起每滿一年及到期日平均分攤）：'+DEBT.estimated.map(esc).join('、'):'')+
+    (DEBT.odd.length?'<br>月報「最近一次還本日期」與還本敘述不一致、以還本敘述為準 '+DEBT.odd.length+' 檔：'+DEBT.odd.map(function(x){return esc(x[0])+'（'+esc(x[1])+'）';}).join('、'):'')+
+    (DEBT.notes.length?'<br>'+DEBT.notes.map(esc).join('；'):'');
+  /* 年度 */
+  weekBars(el('debtYearChart'),ys.map(function(o){return{label:String(o.y).slice(2)+'年',v:[o.p,o.i],hl:String(o.y)===S2.range,y:o.y};}),
+    {colors:['--s2','--s1'],labels:false,h:200,lw:34,tip:function(c){var o=ys.filter(function(x){return x.y===c.y;})[0];return'<b>'+c.y+' 年</b><br>還本 '+yi(o.p)+' 億元<br>付息 '+yi(o.i)+' 億元';},click:function(c){debtPickYear(c.y);}});
+  var yt=debtSum(ys);
+  el('debtYearTable').innerHTML='<thead><tr><th class="l">年度</th><th>還本（億元）</th><th>付息（億元）</th><th>合計（億元）</th><th>到期檔數</th><th>付息筆數</th></tr></thead><tbody>'+
+    ys.map(function(o){return'<tr data-y="'+o.y+'" tabindex="0" role="button" style="cursor:pointer"'+(String(o.y)===S2.range?' class="on"':'')+'><td class="l">'+o.y+' 年'+(o.y===+today.slice(0,4)?' <span class="dtag">今年</span>':'')+'</td><td>'+yi(o.p)+'</td><td>'+yi(o.i)+'</td><td>'+yi(o.p+o.i)+'</td><td>'+(o.nm||'—')+'</td><td>'+(o.ni||'—')+'</td></tr>';}).join('')+
+    '<tr class="dtot"><td class="l">合計</td><td>'+yi(yt.p)+'</td><td>'+yi(yt.i)+'</td><td>'+yi(yt.p+yt.i)+'</td><td>'+yt.nm+'</td><td>'+yt.ni+'</td></tr></tbody>';
+  el('debtYearTable').querySelectorAll('tr[data-y]').forEach(function(tr){tr.onclick=function(){debtPickYear(+tr.dataset.y);};tr.onkeydown=function(e){if(e.key==='Enter'){debtPickYear(+tr.dataset.y);}};});
+}
+function debtPickYear(y){S.debt.range=String(y);S.debt.ym='';renderDebt();var c=document.getElementById('debtMonthCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});}
+
+/* 列印：period＝期間月統計＋每日合計；month＝單月逐筆明細；day＝單日逐筆。版面依實際量到的列高分頁、分欄。 */
+var DEBT_RUN='';
+function instShort(s){return String(s||'').replace(/股份有限公司|有限公司/g,'').replace(/商業銀行$/,'銀行')||String(s||'');}
+function debtPrint(mode){S.debt.print=mode;enterPrint();print();}
+function debtPaged(host,firstHtml,colsN,thead,rows,widths,footHtml){
+  /* rows：[{h:html, g:是否為日期小計列}]；量出表頭與每列高度，算每頁每欄容量 */
+  var mm=96/25.4,pageH=275*mm,gap='4mm';
+  var colg='<colgroup>'+widths.map(function(w){return'<col style="width:'+w+'%">';}).join('')+'</colgroup>';
+  host.innerHTML='<div class="dp-page">'+firstHtml+'<div class="dp-cols" style="grid-template-columns:repeat('+colsN+',1fr);column-gap:'+gap+'"><table>'+colg+'<thead>'+thead+'</thead><tbody>'+(rows[0]?rows[0].h:'<tr><td>—</td></tr>')+'</tbody></table></div></div>';
+  var pg=host.firstChild,tb=pg.querySelector('.dp-cols table'),headH=tb.tHead.getBoundingClientRect().height,rowH=Math.max(8,tb.tBodies[0].rows[0].getBoundingClientRect().height),
+      firstH=pg.getBoundingClientRect().height-tb.getBoundingClientRect().height,footH=footHtml?18*mm:0;
+  var cap1=Math.max(3,Math.floor((pageH-firstH-headH-4)/rowH)),capN=Math.max(3,Math.floor((pageH-8*mm-headH-4)/rowH));   /* 8mm：續頁小標 */
+  /* 依容量分欄：日期小計列不放欄底；欄首若接續前一組，補一列「（續）」小標 */
+  var fill=function(src,capOf){
+    var out=[],k=0;
+    while(k<src.length){
+      var cap=capOf(out.length),c=[];
+      if(!src[k].g&&src[k].cont)c.push({g:true,h:src[k].cont,x:1});
+      while(k<src.length&&c.length<cap){if(src[k].g&&c.length===cap-1)break;c.push(src[k]);k++;}
+      out.push(c);
+    }
+    return out.length?out:[[]];
+  };
+  var cols=fill(rows,function(n){return n<colsN?cap1:capN;});
+  var pages=[];for(var i=0;i<cols.length;i+=colsN)pages.push(cols.slice(i,i+colsN));
+  /* 最後一頁各欄平均分配，註腳才放得進同一頁 */
+  var lr=[].concat.apply([],pages[pages.length-1]).filter(function(r){return!r.x;});
+  var lastCap=pages.length===1?cap1:capN;
+  if(lr.length>colsN){var per=Math.min(lastCap,Math.ceil(lr.length/colsN)+1),nc=fill(lr,function(){return per;});if(nc.length<=colsN)pages[pages.length-1]=nc;}
+  var lastRows=Math.max.apply(null,pages[pages.length-1].map(function(c){return c.length;}));
+  var footOwn=footH&&(lastCap-lastRows)*rowH<footH;
+  host.innerHTML=pages.map(function(p,pi){
+    return'<div class="dp-page">'+(pi===0?firstHtml:'<div class="dp-run">'+esc(DEBT_RUN)+'｜第 '+(pi+1)+' 頁</div>')+
+      '<div class="dp-cols" style="grid-template-columns:repeat('+colsN+',1fr);column-gap:'+gap+'">'+p.map(function(c){return'<table>'+colg+'<thead>'+thead+'</thead><tbody>'+c.map(function(r){return r.h;}).join('')+'</tbody></table>';}).join('')+'</div>'+
+      (pi===pages.length-1&&!footOwn?footHtml:'')+'</div>';
+  }).join('')+(footOwn?'<div class="dp-page">'+footHtml+'</div>':'');
+}
+function renderDebtPrint(){
+  var D=debtModel(),S2=S.debt,mode=S2.print,host=document.getElementById('debtPrint'),cls=DEBT_CLS[S2.cls],today=debtToday();
+  renderDebt();
+  if(!DEBT.bonds.length){host.innerHTML='<div class="empty">這份頁面還沒有還本付息資料，沒有可列印的內容。</div>';return;}
+  var meta='類別：'+esc(cls)+'<br>資料：公開資訊觀測站債券月報（至 '+esc(DEBT.lastMonth)+' 月底）<br>列印日：'+esc(today);
+  var head=function(title){return'<div class="printhead" style="display:flex"><div><div class="ph-kicker">Taiwan Corporate Bond Dashboard · Debt Service</div><div class="ph-title">'+title+'</div></div><div class="ph-meta">'+meta+'</div></div>';};
+  var foot='<div class="dp-foot">範圍：在櫃買中心掛牌、以新台幣發行之國內普通公司債與金融債券。付息日為名目日期（自發行日起每期同一日），遇例假日依發行辦法順延至次一營業日付款、金額不變；利息＝付息前流通餘額×票面利率÷付息次數。分期還本依觀測站「還本敘述」，附提前贖回權者一律算至到期日；實際提前清償後依月報餘額調整。金額四捨五入，合計可能有尾差。</div>';
+  var itemRows=function(items,groupByDay){
+    var out=[],last='',cont='';
+    items.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:(b.p+b.i)-(a.p+a.i);}).forEach(function(o){
+      if(groupByDay&&o.d!==last){last=o.d;var di=items.filter(function(x){return x.d===o.d;});cont='<tr class="dp-g"><td class="l" colspan="5">'+esc(dLabel(o.d))+'（續）</td></tr>';
+        out.push({g:true,h:'<tr class="dp-g"><td class="l" colspan="3">'+esc(dLabel(o.d))+'　'+di.length+' 筆</td><td>'+wan(di.reduce(function(a,x){return a+x.p;},0))+'</td><td>'+wan(di.reduce(function(a,x){return a+x.i;},0))+'</td></tr>'});}
+      var t=debtTags(o).filter(function(x){return x!=='分期還本';});
+      out.push({cont:cont,h:'<tr'+(o.p&&o.d===o.b[7]?' class="dp-due"':'')+'><td class="l">'+esc(o.b[0])+'</td><td class="l">'+esc(o.b[1])+(t.filter(function(x){return x!=='到期';}).length?'<span class="dp-t">'+esc(t.filter(function(x){return x!=='到期';}).map(function(x){return x==='可提前贖回'?'贖':x==='推估'?'估':x==='浮動利率'?'浮':x==='提前清償'?'清':x;}).join(''))+'</span>':'')+'</td><td class="l">'+esc(instShort(o.b[2]))+'</td><td>'+wan(o.p)+'</td><td>'+wan(o.i)+'</td></tr>'});
+    });
+    return out;
+  };
+  var iHead='<tr><th class="l">券號</th><th class="l">簡稱</th><th class="l">發行公司</th><th>還本（萬元）</th><th>付息（萬元）</th></tr>',iW=[15,26,23,18,18];
+  var legend='<div class="dp-foot" style="margin-top:0">粗體＝到期還本；簡稱後小字：贖＝附提前贖回權（算至到期日）、估＝還本日程推估、浮＝浮動利率（以最新票面利率估算）、清＝提前清償或買回（依月報餘額減少補記）。</div>';
+  if(mode==='day'){
+    var day=S2.day,items=D.byD[day]||[],p=items.reduce(function(a,o){return a+o.p;},0),i=items.reduce(function(a,o){return a+o.i;},0);
+    DEBT_RUN='公司債還本付息　'+day;
+    debtPaged(host,head('公司債還本付息日報　<small>'+esc(day)+'（'+wdOf(day)+'）</small>')+'<div class="dp-h">共 '+items.length+' 筆｜還本 '+yi(p)+' 億元｜付息 '+yi(i)+' 億元｜合計 '+yi(p+i)+' 億元</div>'+legend,2,iHead,itemRows(items,false),iW,foot);
+  }else if(mode==='month'&&S2.ym){
+    var m=D.month(S2.ym);DEBT_RUN='公司債還本付息　'+ymLabel(S2.ym)+'明細';
+    debtPaged(host,head('公司債還本付息月報　<small>'+esc(ymLabel(S2.ym))+'</small>')+'<div class="dp-h">共 '+m.items.length+' 筆｜還本 '+yi(m.p)+' 億元（'+m.np+' 筆，其中到期 '+m.nm+' 檔）｜付息 '+yi(m.i)+' 億元｜合計 '+yi(m.p+m.i)+' 億元</div>'+legend,2,iHead,itemRows(m.items,true),iW,foot);
+  }else{
+    var ms=debtMonths(D),tot=debtSum(ms),per=S2.range==='next'?'未來 12 個月（'+ms[0].ym+'～'+ms[11].ym+'）':S2.range+' 年';
+    DEBT_RUN='公司債還本付息　'+per;
+    var sum='<table class="dp-sum"><colgroup><col style="width:17%"><col><col><col><col style="width:10%"><col style="width:10%"><col style="width:24%"></colgroup><thead><tr><th class="l">月份</th><th>還本（億元）</th><th>付息（億元）</th><th>合計（億元）</th><th>還本筆數</th><th>付息筆數</th><th class="l">與月報餘額核對</th></tr></thead><tbody>'+
+      ms.map(function(m){var st=debtStatus(m);return'<tr><td class="l">'+esc(ymLabel(m.ym))+'</td><td>'+yi(m.p)+'</td><td>'+yi(m.i)+'</td><td>'+yi(m.p+m.i)+'</td><td>'+(m.np||'—')+'</td><td>'+(m.ni||'—')+'</td><td class="l">'+esc(st.t)+'</td></tr>';}).join('')+
+      '<tr class="t"><td class="l">合計</td><td>'+yi(tot.p)+'</td><td>'+yi(tot.i)+'</td><td>'+yi(tot.p+tot.i)+'</td><td>'+tot.np+'</td><td>'+tot.ni+'</td><td></td></tr></tbody></table>';
+    var days=[];ms.forEach(function(m){var seen={};m.items.forEach(function(o){(seen[o.d]=seen[o.d]||[]).push(o);});Object.keys(seen).sort().forEach(function(d){days.push([d,seen[d]]);});});
+    var drows=[],lm='';
+    days.forEach(function(x){var d=x[0],it=x[1],p=it.reduce(function(a,o){return a+o.p;},0),i=it.reduce(function(a,o){return a+o.i;},0);
+      if(d.slice(0,7)!==lm){lm=d.slice(0,7);drows.push({g:true,h:'<tr class="dp-g"><td class="l" colspan="4">'+esc(ymLabel(lm))+'</td></tr>'});}
+      drows.push({cont:'<tr class="dp-g"><td class="l" colspan="4">'+esc(ymLabel(lm))+'（續）</td></tr>',h:'<tr><td class="l">'+esc(dLabel(d))+'</td><td>'+it.length+'</td><td>'+(p?yi(p):'—')+'</td><td>'+yi(i)+'</td></tr>'});});
+    debtPaged(host,head('公司債還本付息統計　<small>'+esc(per)+'</small>')+sum+'<div class="dp-h">每日還本付息合計（億元）</div>',3,'<tr><th class="l">付息日</th><th>筆數</th><th>還本</th><th>付息</th></tr>',drows,[34,12,27,27],foot);
+  }
+}
+
 function render(){
   updateFilterNote();
   if(S.tab==='daily')renderDaily();
@@ -3105,6 +3464,7 @@ function render(){
   else if(S.tab==='fair')renderFair();
   else if(S.tab==='calc')renderCalcTab();
   else if(S.tab==='zero')renderZero();
+  else if(S.tab==='debt')renderDebt();
   else if(S.tab==='info')renderInfo();
   else if(S.tab==='io')batchDateLabel();
 }
@@ -3127,7 +3487,7 @@ function loadData(payload){
 }
 function init(){
   if(!ADMIN)document.querySelectorAll('[data-tab="io"],#tab-io,[data-export],#drop,#fairImportBtn,#fairFile').forEach(function(e){e.remove();});
-  if(!ADMIN){var ib=document.getElementById('tabbtn-info');if(ib){ib.dataset.no='07';ib.innerHTML=ib.innerHTML.replace('資料說明與檢核','資料說明');}}
+  if(!ADMIN){var ib=document.getElementById('tabbtn-info');if(ib){ib.dataset.no='08';ib.innerHTML=ib.innerHTML.replace('資料說明與檢核','資料說明');}}
   document.getElementById('fMarket').onchange=function(e){S.market=+e.target.value;S.date=latestDateForFilter();bondOptions(document.getElementById('bSearch').value);render();};
   document.getElementById('fEsg').onchange=function(e){S.esg=e.target.value;S.date=latestDateForFilter();bondOptions(document.getElementById('bSearch').value);render();};
   document.getElementById('fType').onchange=function(e){S.type=e.target.value;S.date=latestDateForFilter();bondOptions(document.getElementById('bSearch').value);render();};
@@ -3187,6 +3547,15 @@ function init(){
   document.querySelectorAll('#mdTenor [data-t]').forEach(function(b){b.onclick=function(){S.mdTenor=b.dataset.t;renderMonth();};});
   var mdt;document.getElementById('mdSearch').oninput=function(e){clearTimeout(mdt);var v=e.target.value;mdt=setTimeout(function(){S.mdSearch=v;renderMonth();},150);};
   document.getElementById('wPrint').onclick=function(){enterPrint();print();};
+  /* 還本付息 */
+  document.querySelectorAll('#debtCls [data-cls]').forEach(function(b){b.onclick=function(){S.debt.cls=b.dataset.cls;renderDebt();};});
+  document.getElementById('debtRange').onchange=function(e){S.debt.range=e.target.value;renderDebt();};
+  mountCal('debtPick',{dates:function(){return debtModel().days;},value:function(){return S.debt.day;},onPick:function(d){S.debt.day=d;renderDebtDay(debtModel());}});
+  document.getElementById('debtDPrev').onclick=function(){var D=debtModel(),i=D.days.indexOf(S.debt.day);if(i>0){S.debt.day=D.days[i-1];renderDebtDay(D);}};
+  document.getElementById('debtDNext').onclick=function(){var D=debtModel(),i=D.days.indexOf(S.debt.day);if(i>=0&&i<D.days.length-1){S.debt.day=D.days[i+1];renderDebtDay(D);}};
+  document.getElementById('debtDToday').onclick=function(){S.debt.day='';renderDebtDay(debtModel());};
+  document.getElementById('debtDPrint').onclick=function(){if(S.debt.day)debtPrint('day');};
+  document.getElementById('debtPPrint').onclick=function(){debtPrint('period');};
   addEventListener('beforeprint',enterPrint);addEventListener('afterprint',exitPrint);
   document.querySelectorAll('[data-export]').forEach(function(b){b.onclick=function(){exportCSV(b.dataset.export);};});
   /* 字級切換：CSS 由 html[data-fs] 改 --fz，圖表由 SCREEN_FZ 重畫；只記偏好，不涉資料 */

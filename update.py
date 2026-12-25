@@ -342,7 +342,8 @@ def refresh_ratings_if_needed(records, force=False):
     for m in want + [date.today().strftime("%Y%m")]:      # 半成品檢查涵蓋所有月份（久未執行時不會漏補）
         fetched_on = months.get(m, {}).get("_meta", {}).get("fetched", "")
         partial = fetched_on[:7].replace("-", "") <= m < date.today().strftime("%Y%m")   # 該月還沒過完時抓的，跨月後要補抓完整版
-        if m in months and m not in todo and (partial or (m in recent and (force or fetched_on <= stale_cut))):
+        old = months.get(m, {}).get("_meta", {}).get("schema", 1) < cd.MOPS_SCHEMA   # 舊格式缺還本付息欄位，重抓一次
+        if m in months and m not in todo and (old or partial or (m in recent and (force or fetched_on <= stale_cut))):
             todo.append(m)
     # 本月申報可能已經出來（例：月中）：試一次，沒有就算了
     cur = date.today().strftime("%Y%m")
@@ -350,14 +351,18 @@ def refresh_ratings_if_needed(records, force=False):
         todo.append(cur)
     if not todo:
         return False
-    print(f"向公開資訊觀測站抓債券信評月報（{len(todo)} 個月：{todo[0]}～{todo[-1]}）…")
+    print(f"向公開資訊觀測站抓債券信評月報（{len(todo)} 個月：{min(todo)}～{max(todo)}）…")
     before = cd.read_ratings(months)
-    got = 0
-    for ym in sorted(set(todo)):
+    got = fails = 0
+    for ym in sorted(set(todo), reverse=True):   # 新月份先抓：舊月份回補失敗時不影響最新資料
         rows = fetch_mops_month(ym)
         if rows is None:
             NET_ISSUES.append(f"公開資訊觀測站信評月報 {ym}")
-            break
+            fails += 1
+            if fails >= 3:                     # 連續 3 個月失敗多半是網路或觀測站故障，今天先停
+                break
+            continue
+        fails = 0
         if not rows:
             if ym != cur:
                 print(f"  {ym} 尚無申報資料")
