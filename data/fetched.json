@@ -3123,6 +3123,7 @@
 "rows": 0,
 "fair": 0,
 "mk": 0,
-"checked": "2026-12-31"
+"checked": "2026-12-31",
+"failed": true
 }
 }
